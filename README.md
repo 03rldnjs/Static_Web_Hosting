@@ -94,7 +94,7 @@ Static_Web_Hosting/
 ├── .github/workflows/           # 배포 자동화 워크플로
 ├── site/                        # S3로 배포되는 사이트 소스
 ├── AWS_Certificate_Studynote/   # 상세 개발 기록
-└── docs/images/                 # README용 스크린샷
+└── docs/images/                 # README용 스냅샷
 ```
 
 ## 앞으로의 계획
