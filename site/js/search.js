@@ -2,6 +2,7 @@
 /*
  * search.js
  * AWS 학습 노트 통합 검색 기능
+ * Phase 9 - Search Experience Enhancement
  */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -28,6 +29,20 @@ document.addEventListener("DOMContentLoaded", () => {
         };
     });
 
+    // 검색 범위 관련 HTML 요소
+    const studyPage = document.getElementById("study-page");
+    const searchScope = document.getElementById("search-scope");
+    const scopeDescription = document.getElementById(
+        "search-scope-description"
+    );
+
+    const domainNames = {
+        "1": "클라우드 개념",
+        "2": "보안 및 규정 준수",
+        "3": "클라우드 기술 및 서비스",
+        "4": "요금 및 지원"
+    };
+
     // ==============================
     // 2. 검색어 정규화
     // ==============================
@@ -40,10 +55,64 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ==============================
-    // 3. 검색 결과 미리보기 생성
+    // 3. 검색 범위 안내 문구
+    // ==============================
+
+    function updateScopeDescription() {
+
+        if (!searchScope || !scopeDescription) {
+            return;
+        }
+
+        if (searchScope.value === "all") {
+            scopeDescription.textContent =
+                "전체 학습 노트에서 검색합니다.";
+            return;
+        }
+
+        const mode = studyPage?.dataset.currentMode;
+
+        if (mode === "advanced") {
+            scopeDescription.textContent =
+                "Advanced Topics의 심화 콘텐츠에서 검색합니다.";
+            return;
+        }
+
+        const domainName = domainNames[mode];
+
+        scopeDescription.textContent = domainName
+            ? `현재 학습 영역(Domain ${mode}: ${domainName})에서 검색합니다.`
+            : "현재 선택한 학습 영역에서 검색합니다.";
+    }
+
+    // 학습 영역이 변경되면 안내 문구와 검색 결과 갱신
+    if (studyPage) {
+        const modeObserver = new MutationObserver(() => {
+            updateScopeDescription();
+
+            const searchInput = document.getElementById("site-search");
+
+            if (searchInput?.value.trim()) {
+                search(
+                    searchInput.value,
+                    document.getElementById("search-results"),
+                    searchInput
+                );
+            }
+        });
+
+        modeObserver.observe(studyPage, {
+            attributes: true,
+            attributeFilter: ["data-current-mode"]
+        });
+    }
+
+    // ==============================
+    // 4. 검색 결과 미리보기 생성
     // ==============================
 
     function createSnippet(content, keywords) {
+
         const normalizedContent = normalize(content);
 
         let matchIndex = -1;
@@ -72,10 +141,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ==============================
-    // 4. 검색 결과 출력
+    // 5. 검색 결과 출력
     // ==============================
 
-    function renderResults(results, keywords, resultsContainer, searchInput) {
+    function renderResults(
+        results,
+        keywords,
+        resultsContainer,
+        searchInput,
+        showFallback,
+        onFallback
+    ) {
 
         resultsContainer.replaceChildren();
 
@@ -86,11 +162,36 @@ document.addEventListener("DOMContentLoaded", () => {
         resultsContainer.appendChild(count);
 
         if (results.length === 0) {
+
             const message = document.createElement("p");
             message.className = "search-empty";
             message.textContent = "검색 결과가 없습니다.";
 
             resultsContainer.appendChild(message);
+
+            // 현재 학습 영역에서 결과가 없으면
+            // 전체 검색으로 전환할 수 있는 안내 표시
+            if (showFallback) {
+
+                const fallback = document.createElement("div");
+                fallback.className = "search-fallback";
+
+                const description = document.createElement("p");
+                description.textContent =
+                    "전체 학습 노트에서 다시 검색해 볼까요?";
+
+                const button = document.createElement("button");
+                button.type = "button";
+                button.textContent = "전체 학습 노트에서 검색";
+
+                button.addEventListener("click", onFallback);
+
+                fallback.appendChild(description);
+                fallback.appendChild(button);
+
+                resultsContainer.appendChild(fallback);
+            }
+
             return;
         }
 
@@ -137,7 +238,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ==============================
-    // 5. 검색 실행
+    // 6. 검색 실행
     // ==============================
 
     function search(query, resultsContainer, searchInput) {
@@ -152,8 +253,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const keywords = normalizedQuery.split(" ");
 
-        // 모든 검색어가 포함된 주제만 추출
-        const results = searchData.filter(item => {
+        // Home 검색은 항상 전체 학습 노트를 대상으로 함
+        const isHomeSearch =
+            resultsContainer.id === "home-search-results";
+
+        const selectedScope = isHomeSearch
+            ? "all"
+            : (searchScope?.value || "current");
+
+        const currentMode = studyPage?.dataset.currentMode;
+
+        // 1. 검색 범위에 맞는 콘텐츠 필터링
+        const scopedData = searchData.filter(item => {
+
+            if (selectedScope === "all") {
+                return true;
+            }
+
+            if (currentMode === "advanced") {
+                return item.level === "advanced";
+            }
+
+            return item.domain === currentMode;
+        });
+
+        // 2. 모든 검색어가 포함된 주제만 추출
+        const results = scopedData.filter(item => {
 
             const searchableText = normalize(
                 item.title + " " + item.content
@@ -164,7 +289,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         });
 
-        // 제목에 검색어가 포함된 결과 우선 표시
+        // 3. 제목에 검색어가 포함된 결과 우선 표시
         results.sort((a, b) => {
 
             const aMatch = keywords.some(keyword =>
@@ -178,16 +303,35 @@ document.addEventListener("DOMContentLoaded", () => {
             return Number(bMatch) - Number(aMatch);
         });
 
+        // 현재 범위에서 결과가 없을 때만 전체 검색 전환 제공
+        const showFallback =
+            !isHomeSearch &&
+            selectedScope === "current" &&
+            results.length === 0;
+
         renderResults(
             results,
             keywords,
             resultsContainer,
-            searchInput
+            searchInput,
+            showFallback,
+            () => {
+
+                searchScope.value = "all";
+                updateScopeDescription();
+
+                // 검색어를 유지한 채 전체 검색 실행
+                search(
+                    searchInput.value,
+                    resultsContainer,
+                    searchInput
+                );
+            }
         );
     }
 
     // ==============================
-    // 6. 검색창 초기화 함수
+    // 7. 검색창 초기화 함수
     // ==============================
 
     function initializeSearch(inputId, resultsId) {
@@ -223,7 +367,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ==============================
-    // 7. Home / Study 검색창 연결
+    // 8. Home / Study 검색창 연결
     // ==============================
 
     initializeSearch(
@@ -235,6 +379,28 @@ document.addEventListener("DOMContentLoaded", () => {
         "site-search",
         "search-results"
     );
+
+    // 검색 범위 변경 이벤트
+    if (searchScope) {
+
+        searchScope.addEventListener("change", () => {
+
+            updateScopeDescription();
+
+            const searchInput = document.getElementById("site-search");
+
+            // 기존 검색어가 있다면 변경된 범위로 즉시 재검색
+            if (searchInput?.value.trim()) {
+                search(
+                    searchInput.value,
+                    document.getElementById("search-results"),
+                    searchInput
+                );
+            }
+        });
+    }
+
+    updateScopeDescription();
 
     console.log(
         `통합 검색 기능이 준비되었습니다. 검색 대상: ${searchData.length}개 주제`
