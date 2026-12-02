@@ -79,6 +79,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Domain 또는 Advanced Topics에 맞춰 콘텐츠 필터링
     function applyFilter(mode) {
+        
+        // 현재 선택된 학습 영역 저장
+        studyPage.dataset.currentMode = String(mode);
 
         // 1. 학습 콘텐츠 필터링
         studySections.forEach(section => {

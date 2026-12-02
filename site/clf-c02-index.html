@@ -730,6 +730,94 @@ footer p { margin: 0 0 6px; max-width: 60em; }
     box-shadow: 0 0 0 3px var(--tint);
 }
 
+/* ==============================
+   Phase 9 - Search Scope
+   ============================== */
+
+.search-scope {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.search-scope label {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#search-scope {
+    min-width: 170px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+#search-scope:focus-visible {
+    outline: 3px solid var(--orange-deep);
+    outline-offset: 2px;
+}
+
+.search-scope-description {
+    margin: 6px 0 0;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+}
+
+.search-fallback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--mist);
+}
+
+.search-fallback p {
+    margin: 0 0 8px;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+}
+
+.search-fallback button {
+    padding: 7px 12px;
+    border: 1px solid var(--orange-deep);
+    border-radius: 5px;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.search-fallback button:hover {
+    background: var(--tint);
+}
+
+.search-fallback button:focus-visible {
+    outline: 3px solid var(--orange-deep);
+    outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+    .search-scope {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    #search-scope {
+        width: 100%;
+    }
+}
+
 </style>
 <script src="./js/search.js" defer></script>
 <script src="./js/ui.js" defer></script>
@@ -967,23 +1055,37 @@ footer p { margin: 0 0 6px; max-width: 60em; }
 
   <main>
     <!-- 검색 기능 -->
-    <div class="search-container">
-      <h2 class="search-title">검색</h2>
+<div class="search-container">
+  <h2 class="search-title">검색</h2>
 
-      <div class="search-box">
-        <input
-          type="search"
-          id="site-search"
-          placeholder="AWS 개념이나 서비스를 검색하세요."
-          aria-label="학습 노트 검색"
-        >
-        <span class="search-icon">
-          <i class="fa-solid fa-magnifying-glass"></i>
-        </span>
-      </div>
+  <div class="search-box">
+    <input
+      type="search"
+      id="site-search"
+      placeholder="AWS 개념이나 서비스를 검색하세요."
+      aria-label="학습 노트 검색"
+    >
+    <span class="search-icon">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </span>
+  </div>
 
-      <div id="search-results" aria-live="polite"></div>
-    </div>
+  <!-- 검색 범위 선택 -->
+  <div class="search-scope">
+    <label for="search-scope">검색 범위</label>
+
+    <select id="search-scope">
+      <option value="current">현재 학습 영역</option>
+      <option value="all">전체 학습 노트</option>
+    </select>
+  </div>
+
+  <p id="search-scope-description" class="search-scope-description">
+    현재 선택한 학습 영역에서 검색합니다.
+  </p>
+
+  <div id="search-results" aria-live="polite"></div>
+</div>
 
     <p class="group">AWS 글로벌 인프라</p>
 
