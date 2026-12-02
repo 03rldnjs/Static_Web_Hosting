@@ -5,7 +5,7 @@
 > S3 + CloudFront로 직접 배포하고 운영하고 있습니다.
 
 🔗 **Live:** https://d1yafwlyk0bqb2.cloudfront.net
-📅 개발 기간: 2026.11.09 ~ 진행 중 (현재 Phase 8)
+📅 개발 기간: 2026.11.09 ~ 진행 중 (현재 Phase 9)
 
 
 ![Home 대시보드](docs/images/home-dashboard.png)
@@ -23,7 +23,7 @@
 | --- | --- |
 | 도메인별 학습 | CLF-C02 4개 도메인을 카드로 보여주고, 선택한 도메인의 내용과 목차만 표시 |
 | 기본 / 심화 분류 | CLF 기본 내용과 SAA 수준의 Advanced Topics를 구분해 표시 |
-| 통합 검색 | 전체 60개 섹션 대상 AND 검색, 제목 우선 정렬, 본문 미리보기, 결과 클릭 시 해당 도메인으로 자동 이동 |
+| 통합 검색 | 전체 학습 노트 검색, 현재 학습 영역별 검색 범위 설정, AND 검색, 제목 우선 정렬, 본문 미리보기 및 검색 결과 클릭 시 해당 도메인으로 자동 이동 |
 | 목차 접기 | 사이드바를 접고 펼쳐 본문에 집중 (aria 속성 적용) |
 | 반응형 | CSS Grid 기반 2단 레이아웃, 모바일 대응 |
 
@@ -84,6 +84,7 @@ HTML5 · CSS3 · JavaScript · Font Awesome 6.7.2 · Amazon S3 · Amazon CloudFr
 | 7 | `data-domain` / `data-level` 기반 도메인 필터링 |
 | 8 | Home과 Study가 같은 데이터를 쓰는 통합 검색, 검색 결과 클릭 시 자동 전환 |
 | Infra | 소스를 GitHub `site/`로 관리하고, GitHub Actions + OIDC로 S3 배포와 CloudFront 캐시 무효화를 자동화 |
+| 9 | 검색 범위 선택 기능, 현재 학습 영역 및 전체 학습 노트 검색, 검색 결과가 없을 때 전체 검색으로 전환하는 기능 구현 |
 
 각 Phase의 문제 상황, 구현 내용, 배운 점은 [상세 개발 기록](AWS_Certificate_Studynote/README.md)에 정리했습니다.
 
