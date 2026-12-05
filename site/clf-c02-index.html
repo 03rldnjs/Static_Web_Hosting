@@ -818,6 +818,80 @@ footer p { margin: 0 0 6px; max-width: 60em; }
     }
 }
 
+/* ==============================
+   Scroll to Top Button
+============================== */
+
+.scroll-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1000;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+    background: var(--orange-deep);
+    color: #ffffff;
+
+    font-size: 19px;
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(8px);
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0.25s ease,
+        background-color 0.2s ease;
+}
+
+/* 버튼 표시 상태 */
+.scroll-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+/* 마우스 오버 */
+.scroll-to-top:hover {
+    background: var(--orange);
+}
+
+/* 키보드 접근성 */
+.scroll-to-top:focus-visible {
+    outline: 3px solid var(--orange-deep);
+    outline-offset: 4px;
+}
+
+/* 모바일 환경 */
+@media (max-width: 560px) {
+    .scroll-to-top {
+        right: 18px;
+        bottom: 18px;
+        width: 44px;
+        height: 44px;
+        font-size: 17px;
+    }
+}
+
+/* 사용자 움직임 감소 설정 존중 */
+@media (prefers-reduced-motion: reduce) {
+    .scroll-to-top {
+        transition: none;
+    }
+}
+
 </style>
 <script src="./js/search.js" defer></script>
 <script src="./js/ui.js" defer></script>
@@ -4110,7 +4184,21 @@ Private Subnet (AZ-B): 10.0.3.0/24</code></pre>
 
 <footer>
   <p><span class="ln">학생이 정리한 비공식 학습 자료입니다.</span><span class="ln">위 내용은 AWS 공식 문서를 바탕으로 합니다.</span></p>
-  <p><span class="ln">마지막 확인일: 2026년 12월 4일.</span><span class="ln">시험 범위와 서비스 내용은 바뀔 수 있으니 <a href="https://aws.amazon.com/certification/certified-cloud-practitioner/" target="_blank" rel="noopener noreferrer">AWS 공식 시험 페이지</a>와 공식 문서도 함께 확인하세요.</span></p>
+  <p><span class="ln">마지막 확인일: 2026년 12월 4일</span><span class="ln">시험 범위와 서비스 내용은 바뀔 수 있으니 <a href="https://aws.amazon.com/certification/certified-cloud-practitioner/" target="_blank" rel="noopener noreferrer">AWS 공식 시험 페이지</a>와 공식 문서도 함께 확인하세요.</span></p>
 </footer>
+
+<!-- 페이지 최상단 이동 버튼 -->
+<button
+  type="button"
+  id="scroll-to-top"
+  class="scroll-to-top"
+  aria-label="맨 위로 이동"
+  title="맨 위로 이동"
+  aria-hidden="true"
+  tabindex="-1"
+>
+  <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+</button>
+
 </body>
 </html>

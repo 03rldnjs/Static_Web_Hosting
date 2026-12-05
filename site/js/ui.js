@@ -273,3 +273,44 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
+// ==============================
+// Scroll to Top Button
+// ==============================
+
+document.addEventListener("DOMContentLoaded", () => {
+    const scrollToTopButton = document.getElementById("scroll-to-top");
+
+    if (!scrollToTopButton) {
+        return;
+    }
+
+    // 스크롤 위치에 따라 버튼 표시
+    function toggleScrollToTopButton() {
+        const isVisible = window.scrollY > 300;
+
+        scrollToTopButton.classList.toggle("is-visible", isVisible);
+        scrollToTopButton.setAttribute("aria-hidden", String(!isVisible));
+        scrollToTopButton.tabIndex = isVisible ? 0 : -1;
+    }
+
+    // 스크롤 이벤트 등록
+    window.addEventListener("scroll", toggleScrollToTopButton, {
+        passive: true
+    });
+
+    // 버튼 클릭 시 페이지 최상단으로 이동
+    scrollToTopButton.addEventListener("click", () => {
+        const prefersReducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        window.scrollTo({
+            top: 0,
+            behavior: prefersReducedMotion ? "auto" : "smooth"
+        });
+    });
+
+    // 최초 상태 확인
+    toggleScrollToTopButton();
+});
