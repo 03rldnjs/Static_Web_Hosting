@@ -892,6 +892,36 @@ footer p { margin: 0 0 6px; max-width: 60em; }
     }
 }
 
+/* ==============================
+   Phase 10 - Study Hero Optimization
+============================== */
+
+/* Study 화면에서만 Hero 크기 축소 */
+body:has(#study-page:not([hidden])) .hero {
+    padding: 28px 24px 26px;
+}
+
+/* Study 화면 Hero 내부 텍스트 조정 */
+body:has(#study-page:not([hidden])) .hero .cert {
+    margin-bottom: 4px;
+}
+
+body:has(#study-page:not([hidden])) .hero h1 {
+    margin-bottom: 8px;
+    font-size: clamp(1.9rem, 5vw, 2.8rem);
+}
+
+body:has(#study-page:not([hidden])) .hero .lead {
+    font-size: 1rem;
+}
+
+/* 모바일 환경 */
+@media (max-width: 480px) {
+    body:has(#study-page:not([hidden])) .hero {
+        padding: 24px 18px 22px;
+    }
+}
+
 </style>
 <script src="./js/search.js" defer></script>
 <script src="./js/ui.js" defer></script>
