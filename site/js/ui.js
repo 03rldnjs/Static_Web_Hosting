@@ -156,6 +156,28 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // 선택한 섹션이 포함된 카테고리 제목으로 이동
+    function scrollToSectionStart(section) {
+        let scrollTarget = section;
+        let sibling = section.previousElementSibling;
+
+        // 현재 섹션보다 앞에 있는 가장 가까운 카테고리 제목 탐색
+        while (sibling) {
+            if (sibling.classList.contains("group")) {
+                scrollTarget = sibling;
+                break;
+            }
+
+            sibling = sibling.previousElementSibling;
+        }
+
+        // 카테고리 제목을 기준으로 화면 이동
+        scrollTarget.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+
     // Home 카드 클릭
     domainCards.forEach(card => {
         card.addEventListener("click", event => {
@@ -181,10 +203,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     : null;
 
                 if (targetSection && !targetSection.hidden) {
-                    targetSection.scrollIntoView({
-                        behavior: "smooth",
-                        block: "start"
-                    });
+                    scrollToSectionStart(targetSection);
                 } else {
                     window.scrollTo({
                         top: 0,
@@ -242,10 +261,7 @@ document.addEventListener("DOMContentLoaded", () => {
             // 검색 결과에 해당하는 학습 내용으로 이동
             requestAnimationFrame(() => {
 
-                targetSection.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
+                scrollToSectionStart(targetSection);
 
             });
 
