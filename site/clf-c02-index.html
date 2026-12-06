@@ -83,7 +83,21 @@ code { background: var(--mist); padding: 1px 6px; border-radius: 3px; font-size:
 main section { padding: 8px 0 32px; }
 main section + section { border-top: 2px solid var(--ink); padding-top: 28px; }
 h2.t { margin: 0 0 8px; font-size: 1.6rem; line-height: 1.3; letter-spacing: -0.01em; }
-.group { margin: 40px 0 0; padding: 10px 16px; background: var(--ink); color: #fff; font-size: 1.05rem; font-weight: 700; border-left: 8px solid var(--orange); }
+.group {
+    width: 100%;
+    max-width: none;
+
+    margin: 40px 0 0;
+    padding: 10px 16px;
+
+    background: var(--ink);
+    color: #fff;
+
+    font-size: 1.05rem;
+    font-weight: 700;
+
+    border-left: 8px solid var(--orange);
+}
 .group:first-child { margin-top: 0; }
 .tag { display: inline-block; margin: 0 0 14px; padding: 1px 10px; border: 1.5px solid var(--orange); background: var(--tint); border-radius: 999px; font-size: 0.85rem; }
 p { margin: 0 0 12px; max-width: 40em; }
