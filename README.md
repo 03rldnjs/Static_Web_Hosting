@@ -95,7 +95,7 @@ Static_Web_Hosting/
 ├── site/                        # S3로 배포되는 사이트 소스
 ├── AWS_Certificate_Studynote/   # 상세 개발 기록
 ├── docs/images/                 # README용 스크린샷
-└── README.md                    # README
+└── README.md                    # 메인 README
 ```
 
 ## 앞으로의 계획
