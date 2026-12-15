@@ -31,10 +31,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 검색 범위 관련 HTML 요소
     const studyPage = document.getElementById("study-page");
-    const searchScope = document.getElementById("search-scope");
+
+    const scopeButtons = Array.from(
+        document.querySelectorAll(".search-scope-button")
+    );
+
     const scopeDescription = document.getElementById(
         "search-scope-description"
     );
+
+    // 기본 검색 범위
+    let selectedScope = "current";
 
     const domainNames = {
         "1": "클라우드 개념",
@@ -58,32 +65,47 @@ document.addEventListener("DOMContentLoaded", () => {
     // 3. 검색 범위 안내 문구
     // ==============================
 
+    // 선택된 검색 범위 버튼 표시
+    function updateScopeButtons() {
+
+        scopeButtons.forEach(button => {
+
+            const isSelected =
+                button.dataset.searchScope === selectedScope;
+
+            button.setAttribute(
+                "aria-pressed",
+                String(isSelected)
+            );
+        });
+    }
+
     function updateScopeDescription() {
 
-        if (!searchScope || !scopeDescription) {
-            return;
-        }
-
-        if (searchScope.value === "all") {
-            scopeDescription.textContent =
-                "전체 학습 노트에서 검색합니다.";
-            return;
-        }
-
-        const mode = studyPage?.dataset.currentMode;
-
-        if (mode === "advanced") {
-            scopeDescription.textContent =
-                "Advanced Topics의 심화 콘텐츠에서 검색합니다.";
-            return;
-        }
-
-        const domainName = domainNames[mode];
-
-        scopeDescription.textContent = domainName
-            ? `현재 학습 영역(Domain ${mode}: ${domainName})에서 검색합니다.`
-            : "현재 선택한 학습 영역에서 검색합니다.";
+    if (!scopeDescription) {
+        return;
     }
+
+    if (selectedScope === "all") {
+        scopeDescription.textContent =
+            "전체 학습 노트에서 검색합니다.";
+        return;
+    }
+
+    const mode = studyPage?.dataset.currentMode;
+
+    if (mode === "advanced") {
+        scopeDescription.textContent =
+            "Advanced Topics의 심화 콘텐츠에서 검색합니다.";
+        return;
+    }
+
+    const domainName = domainNames[mode];
+
+    scopeDescription.textContent = domainName
+        ? `현재 학습 영역(Domain ${mode}: ${domainName})에서 검색합니다.`
+        : "현재 선택한 학습 영역에서 검색합니다.";
+}
 
     // 학습 영역이 변경되면 안내 문구와 검색 결과 갱신
     if (studyPage) {
@@ -257,16 +279,16 @@ document.addEventListener("DOMContentLoaded", () => {
         const isHomeSearch =
             resultsContainer.id === "home-search-results";
 
-        const selectedScope = isHomeSearch
+        const activeScope = isHomeSearch
             ? "all"
-            : (searchScope?.value || "current");
+            : selectedScope;
 
         const currentMode = studyPage?.dataset.currentMode;
 
         // 1. 검색 범위에 맞는 콘텐츠 필터링
         const scopedData = searchData.filter(item => {
 
-            if (selectedScope === "all") {
+            if (activeScope === "all") {
                 return true;
             }
 
@@ -306,7 +328,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // 현재 범위에서 결과가 없을 때만 전체 검색 전환 제공
         const showFallback =
             !isHomeSearch &&
-            selectedScope === "current" &&
+            activeScope === "current" &&
             results.length === 0;
 
         renderResults(
@@ -317,7 +339,9 @@ document.addEventListener("DOMContentLoaded", () => {
             showFallback,
             () => {
 
-                searchScope.value = "all";
+                selectedScope = "all";
+
+                updateScopeButtons();
                 updateScopeDescription();
 
                 // 검색어를 유지한 채 전체 검색 실행
@@ -381,10 +405,14 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     // 검색 범위 변경 이벤트
-    if (searchScope) {
+    // 검색 범위 버튼 클릭 이벤트
+    scopeButtons.forEach(button => {
 
-        searchScope.addEventListener("change", () => {
+        button.addEventListener("click", () => {
 
+            selectedScope = button.dataset.searchScope;
+
+            updateScopeButtons();
             updateScopeDescription();
 
             const searchInput = document.getElementById("site-search");
@@ -398,8 +426,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
             }
         });
-    }
+    });
 
+// 초기 버튼 및 안내 문구 설정
+    updateScopeButtons();
     updateScopeDescription();
 
     console.log(

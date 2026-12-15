@@ -747,7 +747,7 @@ footer p { margin: 0 0 6px; max-width: 60em; }
 /* ==============================
    Phase 9 - Search Scope
    ============================== */
-
+/*
 .search-scope {
     display: flex;
     align-items: center;
@@ -783,6 +783,101 @@ footer p { margin: 0 0 6px; max-width: 60em; }
     margin: 6px 0 0;
     color: var(--ink-soft);
     font-size: 0.85rem;
+}
+*/
+
+/* ==============================
+   Phase 10 - Search Scope Buttons
+   ============================== */
+
+/* 검색 범위 전체 영역 */
+.search-scope {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+/* 검색 범위 제목 */
+.search-scope-label {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* 검색 범위 버튼 그룹 */
+.search-scope-options {
+    display: flex;
+    gap: 6px;
+}
+
+/* 개별 검색 범위 버튼 */
+.search-scope-button {
+    padding: 8px 14px;
+
+    border: 1px solid var(--line);
+    border-radius: 6px;
+
+    background: var(--paper);
+    color: var(--ink);
+
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+/* 마우스 오버 */
+.search-scope-button:hover {
+    background: var(--tint);
+    border-color: var(--orange);
+}
+
+/* 선택된 버튼 */
+.search-scope-button[aria-pressed="true"] {
+    background: var(--tint);
+    border-color: var(--orange-deep);
+    color: var(--ink);
+    font-weight: 700;
+}
+
+/* 키보드 접근성 */
+.search-scope-button:focus-visible {
+    outline: 3px solid var(--orange-deep);
+    outline-offset: 2px;
+}
+
+/* 검색 범위 안내 문구 */
+.search-scope-description {
+    margin: 6px 0 0;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+}
+
+/* 모바일 환경 */
+@media (max-width: 480px) {
+
+    .search-scope {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .search-scope-options {
+        width: 100%;
+    }
+
+    .search-scope-button {
+        flex: 1;
+        padding: 9px 8px;
+    }
 }
 
 .search-fallback {
@@ -1199,12 +1294,30 @@ body:has(#study-page:not([hidden])) .hero .lead {
 
   <!-- 검색 범위 선택 -->
   <div class="search-scope">
-    <label for="search-scope">검색 범위</label>
 
-    <select id="search-scope">
-      <option value="current">현재 학습 영역</option>
-      <option value="all">전체 학습 노트</option>
-    </select>
+    <span class="search-scope-label">검색 범위</span>
+
+    <div class="search-scope-options" role="group" aria-label="검색 범위">
+
+      <button
+        type="button"
+        class="search-scope-button"
+        data-search-scope="current"
+        aria-pressed="true"
+      >
+        현재 학습 영역
+      </button>
+
+      <button
+        type="button"
+        class="search-scope-button"
+        data-search-scope="all"
+        aria-pressed="false"
+      >
+        전체 학습 노트
+      </button>
+
+    </div>
   </div>
 
   <p id="search-scope-description" class="search-scope-description">
