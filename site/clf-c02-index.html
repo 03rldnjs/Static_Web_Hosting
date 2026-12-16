@@ -1201,6 +1201,8 @@ body:has(#study-page:not([hidden])) .hero .lead {
       <li><a href="#iam" class="d2">IAM 소개</a></li>
       <li><a href="#iam-parts" class="d2">IAM 구성</a></li>
       <li><a href="#policy" class="d2">IAM Policy와 동작 원리</a></li>
+      <li><a href="#shared-responsibility" class="d2">AWS 공동 책임 모델</a></li>
+      <li><a href="#security-services" class="d2">AWS 보안 서비스</a></li>
       <li><a href="#boundary" class="adv">Permissions Boundary<span class="nav-adv">심화</span></a></li>
       <li><a href="#iam-compare" class="adv">Boundary, SCP, Resource-based Policy<span class="nav-adv">심화</span></a></li>
       <li><a href="#sg-nacl" class="adv">Security Group과 NACL 비교<span class="nav-adv">심화</span></a></li>
@@ -1813,7 +1815,628 @@ body:has(#study-page:not([hidden])) .hero .lead {
         <li><code>Resource</code>: 대상 리소스</li>
       </ul>
     </section>
+    <p class="group">AWS 공동 책임 모델</p>
 
+    <section
+      id="shared-responsibility"
+      data-domain="2"
+      data-level="basic"
+    >
+      <h2 class="t">AWS 공동 책임 모델(Shared Responsibility Model)</h2>
+      <p class="tag d2">도메인 2 보안 및 규정 준수</p>
+
+      <p>
+        AWS 공동 책임 모델은 AWS 클라우드 환경의 보안을 AWS와 고객이
+        나누어 책임지는 보안 체계입니다.
+        AWS는 클라우드 자체의 보안을 담당하고,
+        고객은 클라우드 내부에서 사용하는 데이터와 리소스의 보안을 담당합니다.
+      </p>
+
+      <div class="cols">
+        <div>
+          <h3>AWS의 책임</h3>
+          <p><strong>Security OF the Cloud</strong></p>
+          <ul class="pts">
+            <li>물리적 데이터센터 시설과 서버, 네트워크 장비의 보안</li>
+            <li>전력, 냉방 등 데이터센터의 환경 통제</li>
+            <li>리전, 가용 영역(AZ), 엣지 로케이션 등 글로벌 인프라 운영</li>
+            <li>하이퍼바이저(Hypervisor)와 기반 소프트웨어 인프라 관리</li>
+            <li>S3, DynamoDB 등 AWS 관리형 서비스의 기반 인프라 운영</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>고객의 책임</h3>
+          <p><strong>Security IN the Cloud</strong></p>
+          <ul class="pts">
+            <li>고객 데이터와 콘텐츠의 보호 및 암호화 설정</li>
+            <li>IAM 사용자, 역할, 정책 및 MFA 관리</li>
+            <li>EC2 인스턴스의 Guest OS 패치와 업데이트</li>
+            <li>Security Group, Network ACL 등 네트워크 보안 설정</li>
+            <li>고객이 설치한 애플리케이션과 코드의 보안 관리</li>
+            <li>S3 버킷 및 데이터베이스 등 AWS 서비스의 보안 설정</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="note">
+        <h3>핵심 구분</h3>
+        <ul>
+          <li><strong>Security OF the Cloud:</strong> AWS 클라우드 인프라 자체의 보안 → AWS 책임</li>
+          <li><strong>Security IN the Cloud:</strong> 고객이 클라우드에서 사용하는 데이터와 리소스의 보안 → 고객 책임</li>
+        </ul>
+      </div>
+
+      <h3 class="s">Shared Controls(공유 통제)</h3>
+
+      <p>
+        AWS와 고객이 각자의 환경에서 동일한 유형의 보안 통제를 수행하는 영역입니다.
+        통제의 유형은 같지만 실제 관리 대상과 수행 책임은 서로 다릅니다.
+      </p>
+
+      <div class="tbl">
+        <table>
+          <caption>Shared Controls의 세 가지 유형</caption>
+          <thead>
+            <tr>
+              <th scope="col">통제 유형</th>
+              <th scope="col">AWS의 책임</th>
+              <th scope="col">고객의 책임</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Patch Management<br>(패치 관리)</th>
+              <td>물리적 인프라, 하이퍼바이저 및 AWS 관리 영역의 패치</td>
+              <td>EC2 Guest OS와 고객이 설치한 애플리케이션의 패치</td>
+            </tr>
+            <tr>
+              <th scope="row">Configuration Management<br>(구성 관리)</th>
+              <td>AWS 인프라 장비와 하드웨어의 구성 관리</td>
+              <td>EC2 OS, 데이터베이스, S3 버킷 및 보안 설정 관리</td>
+            </tr>
+            <tr>
+              <th scope="row">Awareness & Training<br>(인식 및 교육)</th>
+              <td>AWS 직원 대상 보안 교육</td>
+              <td>고객 조직의 임직원과 개발자 대상 보안 교육</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+            <h3 class="s">서비스 유형에 따른 책임 범위</h3>
+
+      <p>
+        AWS 서비스는 제공 방식과 관리 수준에 따라
+        고객이 직접 관리해야 하는 영역이 달라집니다.
+        대표적인 서비스 제공 모델로 IaaS, PaaS, SaaS가 있습니다.
+      </p>
+
+      <dl class="def">
+        <dt>IaaS(Infrastructure as a Service)</dt>
+        <dd>
+          서버, 스토리지, 네트워크 등 IT 인프라를 서비스 형태로 제공하는 모델입니다.
+          고객은 제공받은 인프라를 기반으로 운영체제와 애플리케이션 등을 직접 관리합니다.
+          <strong>예시: Amazon EC2, Amazon EBS, Amazon EFS, Amazon VPC 등</strong>
+        </dd>
+
+        <dt>PaaS(Platform as a Service)</dt>
+        <dd>
+          애플리케이션을 개발하고 실행하는 데 필요한 플랫폼을 제공하는 모델입니다.
+          고객은 기반 인프라와 운영체제 관리 부담을 줄이고
+          애플리케이션 개발과 데이터 관리에 집중할 수 있습니다.
+          <strong>예시: AWS Elastic Beanstalk, Amazon RDS, Amazon ECS/EKS 등</strong>
+        </dd>
+
+        <dt>SaaS(Software as a Service)</dt>
+        <dd>
+          완성된 소프트웨어를 인터넷을 통해 서비스 형태로 제공하는 모델입니다.
+          사용자는 소프트웨어를 직접 설치하거나 기반 인프라를 관리할 필요 없이
+          필요한 기능을 이용할 수 있습니다.
+          <strong>예시: Amazon QuickSight, Amazon Connect 등</strong>
+        </dd>
+      </dl>
+
+      <div class="tbl">
+        <table>
+          <caption>IaaS·PaaS·SaaS의 책임 범위 비교</caption>
+          <thead>
+            <tr>
+              <th scope="col">관리 대상</th>
+              <th scope="col">IaaS</th>
+              <th scope="col">PaaS</th>
+              <th scope="col">SaaS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">물리적 인프라</th>
+              <td>AWS</td>
+              <td>AWS</td>
+              <td>AWS</td>
+            </tr>
+            <tr>
+              <th scope="row">운영체제</th>
+              <td>고객</td>
+              <td>AWS</td>
+              <td>AWS</td>
+            </tr>
+            <tr>
+              <th scope="row">플랫폼 및 런타임</th>
+              <td>고객</td>
+              <td>AWS</td>
+              <td>AWS</td>
+            </tr>
+            <tr>
+              <th scope="row">애플리케이션</th>
+              <td>고객</td>
+              <td>고객</td>
+              <td>AWS</td>
+            </tr>
+            <tr>
+              <th scope="row">데이터 및 접근 권한</th>
+              <td>고객</td>
+              <td>고객</td>
+              <td>고객</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <h3>핵심 구분</h3>
+        <ul>
+          <li>IaaS → 인프라를 제공받고 운영체제와 애플리케이션을 직접 관리</li>
+          <li>PaaS → 개발 및 실행 플랫폼을 제공받고 애플리케이션 관리에 집중</li>
+          <li>SaaS → 완성된 소프트웨어를 서비스 형태로 이용</li>
+          <li>IaaS에서 PaaS, SaaS로 갈수록 일반적으로 서비스 제공자가 관리하는 영역이 넓어집니다.</li>
+        </ul>
+      </div>
+
+            <h3 class="s">관리형 서비스와 완전 관리형 서비스</h3>
+
+      <p>
+        AWS 관리형 서비스(Managed Service)는 AWS가 서비스 운영에 필요한
+        인프라 관리와 유지보수 작업의 일부를 대신 수행하는 서비스입니다.
+        이를 통해 고객은 직접 관리해야 하는 운영 부담을 줄일 수 있습니다.
+      </p>
+
+      <dl class="def">
+        <dt>관리형 서비스(Managed Service)</dt>
+        <dd>
+          AWS가 인프라 운영, 유지보수, 백업, 패치 등 서비스의 일부 관리 작업을
+          대신 수행합니다. 다만 서비스의 종류에 따라 고객이 관리해야 하는 영역이 남아 있습니다.
+          <strong>예시: Amazon RDS</strong>
+        </dd>
+
+        <dt>완전 관리형 서비스(Fully Managed Service)</dt>
+        <dd>
+          AWS가 기반 인프라뿐 아니라 서비스 운영에 필요한 관리 작업을
+          폭넓게 담당하는 서비스입니다.
+          고객은 인프라 운영 부담을 크게 줄이고 서비스의 기능과 데이터 활용에 집중할 수 있습니다.
+          <strong>예시: Amazon DynamoDB</strong>
+        </dd>
+      </dl>
+
+      <div class="tbl">
+        <table>
+          <caption>관리 수준에 따른 AWS 서비스 비교</caption>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">Amazon EC2</th>
+              <th scope="col">Amazon RDS</th>
+              <th scope="col">Amazon DynamoDB</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">서비스 특징</th>
+              <td>IaaS</td>
+              <td>관리형 관계형 DB</td>
+              <td>완전 관리형 NoSQL DB</td>
+            </tr>
+            <tr>
+              <th scope="row">서버 및 인프라</th>
+              <td>AWS</td>
+              <td>AWS</td>
+              <td>AWS</td>
+            </tr>
+            <tr>
+              <th scope="row">운영체제 관리</th>
+              <td>고객</td>
+              <td>AWS</td>
+              <td>AWS</td>
+            </tr>
+            <tr>
+              <th scope="row">데이터베이스 엔진 운영</th>
+              <td>고객이 직접 설치·관리</td>
+              <td>AWS가 운영 및 유지보수 지원</td>
+              <td>AWS가 관리</td>
+            </tr>
+            <tr>
+              <th scope="row">데이터 및 접근 권한</th>
+              <td>고객</td>
+              <td>고객</td>
+              <td>고객</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <h3>핵심 구분</h3>
+        <ul>
+          <li>EC2 → 고객이 운영체제와 설치한 소프트웨어를 직접 관리합니다.</li>
+          <li>RDS → AWS가 데이터베이스의 설치, 패치, 백업 등 여러 운영 작업을 지원합니다.</li>
+          <li>DynamoDB → AWS가 데이터베이스 인프라와 엔진 운영을 관리하는 완전 관리형 서비스입니다.</li>
+          <li>관리형 서비스라고 해도 데이터 보호와 접근 권한 설정은 고객의 책임입니다.</li>
+        </ul>
+      </div>
+
+            <h3 class="s">서버리스(Serverless)</h3>
+
+      <p>
+        서버리스는 서버가 존재하지 않는다는 의미가 아니라,
+        고객이 서버를 직접 프로비저닝하거나 관리할 필요 없이
+        애플리케이션 코드를 실행하고 서비스를 이용할 수 있는 방식입니다.
+        AWS가 서버와 실행 인프라를 관리합니다.
+        <strong>대표적인 예시: AWS Lambda, AWS Fargate, Amazon API Gateway, Amazon DynamoDB 등</strong>
+      </p>
+
+      <div class="cols">
+        <div>
+          <h3>AWS의 책임</h3>
+          <ul class="pts">
+            <li>물리적 서버와 하드웨어 관리</li>
+            <li>서버 및 실행 인프라 운영</li>
+            <li>기반 운영체제와 실행 환경 관리</li>
+            <li>인프라의 가용성과 유지보수</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>고객의 책임</h3>
+          <ul class="pts">
+            <li>Lambda 함수 코드와 라이브러리 관리</li>
+            <li>IAM 실행 역할과 권한 설정</li>
+            <li>함수의 환경 변수와 실행 설정 관리</li>
+            <li>애플리케이션 데이터와 접근 권한 보호</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="note">
+        <h3>시험 포인트</h3>
+        <ul>
+          <li>서버를 직접 관리하지 않고 코드를 실행 → AWS Lambda</li>
+          <li>서버리스라고 해서 서버 자체가 존재하지 않는 것은 아닙니다.</li>
+          <li>AWS가 서버와 실행 인프라를 관리하더라도 고객은 코드와 IAM 권한을 관리해야 합니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <p class="group">AWS 보안 서비스</p>
+
+    <section
+      id="security-services"
+      data-domain="2"
+      data-level="basic"
+    >
+      <h2 class="t">AWS 보안 서비스 개요</h2>
+      <p class="tag d2">도메인 2 보안 및 규정 준수</p>
+
+      <p>
+        AWS는 웹 애플리케이션 보호, DDoS 방어, 위협 탐지,
+        취약점 평가, 민감 데이터 식별 등 다양한 보안 서비스를 제공합니다.
+        각 서비스의 주요 목적과 사용 사례를 구분하는 것이 중요합니다.
+      </p>
+
+      <h3 class="s">1. 웹 애플리케이션 및 네트워크 보호</h3>
+
+      <dl class="def">
+        <dt>AWS WAF(Web Application Firewall)</dt>
+        <dd>
+          HTTP/HTTPS 요청을 검사하고 규칙에 따라 악의적인 웹 트래픽을
+          허용하거나 차단하는 웹 애플리케이션 방화벽입니다.
+          <ul>
+            <li>SQL Injection, XSS 등 웹 애플리케이션 공격 방어</li>
+            <li>IP 주소, HTTP 헤더, 요청 패턴 등의 조건에 따라 트래픽 필터링</li>
+            <li>사용자 지정 규칙과 AWS 관리형 규칙 그룹 활용</li>
+            <li>속도 기반 규칙(Rate-based rule)을 이용해 과도한 요청 제한</li>
+          </ul>
+        </dd>
+
+        <dt>AWS Shield</dt>
+        <dd>
+          AWS에서 실행되는 애플리케이션을 DDoS(분산 서비스 거부) 공격으로부터
+          보호하는 관리형 DDoS 방어 서비스입니다.
+          <ul>
+            <li>네트워크 및 전송 계층(Layer 3, 4)의 DDoS 공격 방어</li>
+            <li>Shield Standard와 Shield Advanced 제공</li>
+          </ul>
+        </dd>
+      </dl>
+
+      <h3 class="s">AWS Shield Standard와 Advanced 비교</h3>
+
+      <div class="tbl">
+        <table>
+          <caption>Shield Standard와 Shield Advanced 비교</caption>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">Shield Standard</th>
+              <th scope="col">Shield Advanced</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">비용</th>
+              <td>추가 비용 없이 기본 제공</td>
+              <td>유료 구독</td>
+            </tr>
+            <tr>
+              <th scope="row">보호 기능</th>
+              <td>일반적인 DDoS 공격에 대한 기본 보호</td>
+              <td>더욱 정교하고 대규모인 DDoS 공격에 대한 강화된 보호</td>
+            </tr>
+            <tr>
+              <th scope="row">추가 기능</th>
+              <td>기본 자동 방어</td>
+              <td>상세한 공격 가시성, 전문 대응 지원 및 비용 보호 혜택</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="s">WAF와 Shield 비교</h3>
+
+      <div class="tbl">
+        <table>
+          <caption>AWS WAF와 AWS Shield 비교</caption>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">AWS WAF</th>
+              <th scope="col">AWS Shield</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">주요 목적</th>
+              <td>웹 애플리케이션 공격 방어</td>
+              <td>DDoS 공격 방어</td>
+            </tr>
+            <tr>
+              <th scope="row">주요 계층</th>
+              <td>Layer 7</td>
+              <td>주로 Layer 3, 4</td>
+            </tr>
+            <tr>
+              <th scope="row">주요 공격</th>
+              <td>SQL Injection, XSS 등</td>
+              <td>DDoS</td>
+            </tr>
+            <tr>
+              <th scope="row">핵심 방식</th>
+              <td>웹 요청을 규칙에 따라 검사하고 필터링</td>
+              <td>DDoS 공격을 탐지하고 완화</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <h3>시험 포인트</h3>
+        <ul>
+          <li>SQL Injection이나 XSS 공격을 방어 → AWS WAF</li>
+          <li>DDoS 공격으로부터 서비스를 보호 → AWS Shield</li>
+          <li>추가 비용 없이 기본 DDoS 보호 → Shield Standard</li>
+          <li>강화된 DDoS 보호와 전문 대응 지원 → Shield Advanced</li>
+          <li>WAF와 Shield는 서로 다른 유형의 공격을 방어하며 함께 사용할 수 있습니다.</li>
+        </ul>
+      </div>
+
+      <h3 class="s">2. 위협 탐지 및 취약점 관리</h3>
+
+      <div class="tbl">
+        <table>
+          <caption>AWS 보안 탐지 및 분석 서비스 비교</caption>
+          <thead>
+            <tr>
+              <th scope="col">서비스</th>
+              <th scope="col">핵심 기능</th>
+              <th scope="col">기억할 키워드</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Amazon GuardDuty</th>
+              <td>AWS 환경에서 발생하는 악의적인 활동과 잠재적 위협을 지속적으로 탐지</td>
+              <td>위협 탐지, 의심스러운 활동</td>
+            </tr>
+            <tr>
+              <th scope="row">Amazon Inspector</th>
+              <td>EC2, 컨테이너 이미지, Lambda 등 지원되는 워크로드의 소프트웨어 취약점과 네트워크 노출 위험 평가</td>
+              <td>취약점 평가, CVE</td>
+            </tr>
+            <tr>
+              <th scope="row">Amazon Macie</th>
+              <td>S3에 저장된 민감한 데이터를 탐지하고 데이터 보안 위험을 파악</td>
+              <td>민감 데이터, 개인정보, S3</td>
+            </tr>
+            <tr>
+              <th scope="row">Amazon Detective</th>
+              <td>보안 조사 과정에서 관련 데이터를 분석하고 보안 문제의 원인과 연관 관계를 파악</td>
+              <td>보안 조사, 원인 분석</td>
+            </tr>
+            <tr>
+              <th scope="row">AWS Security Hub</th>
+              <td>여러 AWS 보안 서비스와 연동해 보안 결과를 통합하고 보안 상태를 파악</td>
+              <td>통합 보안 관리, 보안 결과</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="s">주요 서비스의 차이</h3>
+
+      <dl class="def">
+        <dt>Amazon GuardDuty</dt>
+        <dd>
+          AWS 계정과 워크로드에서 발생하는 의심스러운 활동을 분석하고
+          잠재적인 보안 위협을 탐지합니다.
+          <ul>
+            <li>예: 비정상적인 API 호출, 의심스러운 네트워크 통신, 자격 증명 악용 징후 탐지</li>
+            <li>시험 핵심: AWS 환경의 위협 탐지</li>
+          </ul>
+        </dd>
+
+        <dt>Amazon Inspector</dt>
+        <dd>
+          지원되는 AWS 워크로드를 검사하여 소프트웨어 취약점과
+          의도하지 않은 네트워크 노출 위험을 평가합니다.
+          <ul>
+            <li>예: EC2에 설치된 소프트웨어의 알려진 취약점(CVE) 확인</li>
+            <li>시험 핵심: 취약점 평가 및 관리</li>
+          </ul>
+        </dd>
+
+        <dt>Amazon Macie</dt>
+        <dd>
+          S3 버킷을 대상으로 민감한 데이터가 저장되어 있는지 탐지하고
+          데이터 보안 및 접근 위험을 파악합니다.
+          <ul>
+            <li>예: S3에 저장된 개인정보나 신용카드 정보 식별</li>
+            <li>시험 핵심: S3의 민감 데이터 탐지</li>
+          </ul>
+        </dd>
+
+        <dt>Amazon Detective</dt>
+        <dd>
+          보안 이벤트와 관련된 데이터를 시각적으로 분석하여
+          보안 문제의 원인과 관련 활동을 조사할 수 있도록 지원합니다.
+          <ul>
+            <li>GuardDuty 등의 보안 결과를 조사할 때 활용 가능</li>
+            <li>시험 핵심: 보안 문제의 조사 및 원인 분석</li>
+          </ul>
+        </dd>
+
+        <dt>AWS Security Hub</dt>
+        <dd>
+          여러 AWS 보안 서비스에서 생성된 보안 결과를 통합하고
+          보안 상태를 중앙에서 파악하도록 지원합니다.
+          <ul>
+            <li>보안 결과를 통합적으로 확인하고 우선순위에 따라 관리</li>
+            <li>시험 핵심: 여러 보안 서비스의 결과 통합</li>
+          </ul>
+        </dd>
+      </dl>
+
+      <div class="note">
+        <h3>서비스 구분 핵심</h3>
+        <ul>
+          <li>잠재적인 보안 위협을 탐지 → GuardDuty</li>
+          <li>소프트웨어 취약점을 평가 → Inspector</li>
+          <li>S3에 저장된 민감 데이터를 탐지 → Macie</li>
+          <li>탐지된 보안 문제의 원인을 조사 → Detective</li>
+          <li>여러 보안 서비스의 결과를 통합 → Security Hub</li>
+        </ul>
+      </div>
+
+      <h3 class="s">3. 보안 정책 중앙 관리</h3>
+
+      <dl class="def">
+        <dt>AWS Firewall Manager</dt>
+        <dd>
+          AWS Organizations 환경에서 여러 계정과 리소스에 적용되는
+          방화벽 및 보안 정책을 중앙에서 관리하는 서비스입니다.
+          <ul>
+            <li>AWS WAF, AWS Shield Advanced, 보안 그룹, Network Firewall 등의 정책을 중앙에서 관리</li>
+            <li>조직 내 여러 계정에 공통 보안 정책을 적용하고 관리</li>
+            <li>시험 핵심: 여러 AWS 계정의 보안 정책 중앙 관리</li>
+          </ul>
+        </dd>
+      </dl>
+
+      <h3 class="s">4. 보안 암호 관리</h3>
+
+      <dl class="def">
+        <dt>AWS Secrets Manager</dt>
+        <dd>
+          데이터베이스 자격 증명, API 키, 애플리케이션 비밀번호 등
+          보안 암호를 안전하게 저장하고 관리하는 서비스입니다.
+          <ul>
+            <li>보안 암호를 애플리케이션에서 API를 통해 검색할 수 있습니다.</li>
+            <li>보안 암호 자동 교체(Rotation) 기능을 지원합니다.</li>
+            <li>자동 교체 주기는 사용자가 설정할 수 있습니다.</li>
+            <li>저장된 보안 암호 개수와 API 요청 수 등을 기준으로 비용이 발생합니다.</li>
+          </ul>
+        </dd>
+      </dl>
+
+      <div class="note">
+        <h3>시험 포인트</h3>
+        <ul>
+          <li>데이터베이스 비밀번호와 API 키를 안전하게 저장하고 자동 교체 → Secrets Manager</li>
+          <li>비밀번호를 30일마다 자동 교체하도록 설정하는 것도 가능하지만, 30일이 고정된 기본 주기는 아닙니다.</li>
+          <li>여러 계정에 WAF 등의 보안 정책을 중앙에서 적용 → Firewall Manager</li>
+        </ul>
+      </div>
+
+      <h3 class="s">5. AWS 보안 서비스 최종 요약</h3>
+
+      <div class="tbl">
+        <table>
+          <caption>CLF-C02 주요 AWS 보안 서비스 매핑</caption>
+          <thead>
+            <tr>
+              <th scope="col">문제 상황 및 요구사항</th>
+              <th scope="col">선택할 서비스</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SQL Injection, XSS 등의 웹 공격 방어</td>
+              <td>AWS WAF</td>
+            </tr>
+            <tr>
+              <td>DDoS 공격으로부터 서비스 보호</td>
+              <td>AWS Shield</td>
+            </tr>
+            <tr>
+              <td>AWS 환경에서 발생하는 의심스러운 활동 탐지</td>
+              <td>Amazon GuardDuty</td>
+            </tr>
+            <tr>
+              <td>EC2 및 컨테이너 이미지 등의 취약점 평가</td>
+              <td>Amazon Inspector</td>
+            </tr>
+            <tr>
+              <td>S3에 저장된 민감한 데이터 식별</td>
+              <td>Amazon Macie</td>
+            </tr>
+            <tr>
+              <td>보안 이벤트의 원인과 연관 관계 조사</td>
+              <td>Amazon Detective</td>
+            </tr>
+            <tr>
+              <td>여러 보안 서비스의 결과 통합</td>
+              <td>AWS Security Hub</td>
+            </tr>
+            <tr>
+              <td>여러 AWS 계정의 보안 정책 중앙 관리</td>
+              <td>AWS Firewall Manager</td>
+            </tr>
+            <tr>
+              <td>데이터베이스 비밀번호와 API 키의 안전한 저장 및 교체</td>
+              <td>AWS Secrets Manager</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
     <section 
       id="boundary"
       data-domain="2"
