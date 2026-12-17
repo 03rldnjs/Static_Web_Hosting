@@ -138,6 +138,32 @@ ul.pts ul li, ul.pts ol li, ol.pts ul li, ol.pts ol li { margin-bottom: 4px; }
 .tbl th, .tbl td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
 .tbl thead th { background: var(--ink); color: #fff; }
 .tbl tbody th { background: var(--mist); font-weight: 700; }
+/* 학습 우선순위 별점 */
+.priority-stars {
+    display: inline-block;
+    white-space: nowrap;
+    letter-spacing: 2px;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.priority-high {
+    color: #d99a20;
+}
+
+.priority-medium {
+    color: #b58d42;
+}
+
+.priority-low {
+    color: #9299a2;
+}
+
+.priority-guide {
+    margin: 8px 0 14px;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+}
 .flow { max-width: 46em; margin: 0 0 14px; padding: 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
 .flow .top { text-align: center; }
 .flow .arr { color: var(--ink-soft); line-height: 1.3; }
@@ -2384,8 +2410,230 @@ body:has(#study-page:not([hidden])) .hero .lead {
           <li>여러 계정에 WAF 등의 보안 정책을 중앙에서 적용 → Firewall Manager</li>
         </ul>
       </div>
+      <h3 class="s">5. 암호화 및 인증서 관리</h3>
+      <p class="priority-guide">
+        학습 우선순위:
+        <span class="priority-stars priority-high">★★★</span> 핵심 ·
+        <span class="priority-stars priority-medium">★★☆</span> 중요 ·
+        <span class="priority-stars priority-low">★☆☆</span> 참고
+        <br>
+        ※ 시험 안내서와 평가 목표를 바탕으로 설정한 학습 참고 지표이며,
+        실제 출제 빈도를 의미하지 않습니다.
+      </p>
 
-      <h3 class="s">5. AWS 보안 서비스 최종 요약</h3>
+      <dl class="def">
+        <dt>AWS Key Management Service (KMS)</dt>
+        <dd>
+          AWS 서비스와 애플리케이션에서 사용하는 암호화 키를 생성하고 관리하는 서비스입니다.
+          <ul>
+            <li>데이터 암호화 및 복호화에 사용하는 키 관리</li>
+            <li>Amazon S3, EBS, RDS 등 다양한 AWS 서비스와 연동</li>
+            <li>시험 키워드: 암호화 키 관리, AWS 서비스와의 통합</li>
+          </ul>
+        </dd>
+
+        <dt>AWS CloudHSM</dt>
+        <dd>
+          전용 하드웨어 보안 모듈(HSM)을 통해 암호화 키를 생성하고 관리하는 서비스입니다.
+          <ul>
+            <li>고객이 HSM 내부의 암호화 키와 암호화 작업을 직접 제어</li>
+            <li>높은 수준의 키 관리 통제와 하드웨어 기반 보안이 필요한 경우 활용</li>
+            <li>시험 키워드: 전용 하드웨어 보안 모듈, 키에 대한 직접 제어</li>
+          </ul>
+        </dd>
+
+        <dt>AWS Certificate Manager (ACM)</dt>
+        <dd>
+          웹사이트와 애플리케이션에서 사용하는 SSL/TLS 인증서를 발급하고 관리하는 서비스입니다.
+          <ul>
+            <li>HTTPS 통신을 위한 인증서 관리</li>
+            <li>지원되는 AWS 서비스와 연동하여 인증서를 적용</li>
+            <li>시험 키워드: SSL/TLS 인증서, HTTPS, 인증서 관리</li>
+          </ul>
+        </dd>
+      </dl>
+
+      <h3 class="s">KMS와 CloudHSM 비교</h3>
+
+      <div class="tbl">
+        <table>
+          <caption>AWS 암호화 키 관리 서비스 비교</caption>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">AWS KMS</th>
+              <th scope="col">AWS CloudHSM</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">주요 목적</th>
+              <td>암호화 키의 생성 및 관리</td>
+              <td>전용 HSM을 통한 암호화 키 관리</td>
+            </tr>
+            <tr>
+              <th scope="row">관리 방식</th>
+              <td>AWS가 관리하는 키 관리 서비스</td>
+              <td>고객이 HSM 내부의 키와 작업을 직접 제어</td>
+            </tr>
+            <tr>
+              <th scope="row">핵심 키워드</th>
+              <td>AWS 서비스와 연동되는 키 관리</td>
+              <td>전용 하드웨어 보안 모듈, 높은 통제 수준</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="s">암호화 및 자격 증명 관리 서비스 비교</h3>
+
+      <div class="tbl">
+        <table>
+          <caption>암호화·인증서·보안 암호 관리 서비스</caption>
+          <thead>
+            <tr>
+              <th scope="col">서비스</th>
+              <th scope="col">관리 대상</th>
+              <th scope="col">핵심 키워드</th>
+              <th scope="col">학습 우선순위</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">AWS KMS</th>
+              <td>암호화 키</td>
+              <td>키 생성, 암호화 및 복호화</td>
+               <td><span class="priority-stars priority-high" role="img" aria-label="핵심 우선순위">★★★</span></td>
+            </tr>
+            <tr>
+              <th scope="row">AWS CloudHSM</th>
+              <td>HSM 내부의 암호화 키</td>
+              <td>전용 하드웨어, 직접 제어</td>
+              <td><span class="priority-stars priority-low" role="img" aria-label="참고 우선순위">★☆☆</span></td>
+            </tr>
+            <tr>
+              <th scope="row">AWS Certificate Manager</th>
+              <td>SSL/TLS 인증서</td>
+              <td>HTTPS, 인증서 발급 및 관리</td>
+              <td><span class="priority-stars priority-medium" role="img" aria-label="중요 우선순위">★★☆</span></td>
+            </tr>
+            <tr>
+              <th scope="row">AWS Secrets Manager</th>
+              <td>비밀번호, API 키 등 보안 암호</td>
+              <td>안전한 저장, 자동 교체</td>
+              <td><span class="priority-stars priority-medium" role="img" aria-label="중요 우선순위">★★☆</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <h3>시험 포인트</h3>
+        <ul>
+          <li>암호화 키를 생성하고 관리 → KMS</li>
+          <li>전용 하드웨어 보안 모듈에서 키를 관리 → CloudHSM</li>
+          <li>웹사이트의 HTTPS 인증서를 관리 → ACM</li>
+          <li>데이터베이스 비밀번호와 API 키를 안전하게 저장 → Secrets Manager</li>
+        </ul>
+      </div>
+
+      <h3 class="s">6. 감사 및 거버넌스</h3>
+
+      <dl class="def">
+        <dt>AWS CloudTrail</dt>
+        <dd>
+          AWS 계정에서 발생하는 사용자 활동과 API 호출을 기록하는 서비스입니다.
+          <ul>
+            <li>누가, 언제, 어떤 AWS 작업을 수행했는지 추적</li>
+            <li>보안 감사 및 계정 활동 모니터링에 활용</li>
+            <li>시험 키워드: API 호출 기록, 사용자 활동 추적, 감사 로그</li>
+          </ul>
+        </dd>
+
+        <dt>AWS Config</dt>
+        <dd>
+          AWS 리소스의 구성을 기록하고 구성 변경 사항을 추적하는 서비스입니다.
+          <ul>
+            <li>리소스의 구성 변경 이력 확인</li>
+            <li>규칙을 통해 리소스 구성이 요구사항을 준수하는지 평가</li>
+            <li>시험 키워드: 리소스 구성 기록, 구성 변경 추적, 규정 준수 평가</li>
+          </ul>
+        </dd>
+
+        <dt>AWS Trusted Advisor</dt>
+        <dd>
+          AWS 환경을 점검하고 모범 사례에 따른 개선 사항을 제안하는 서비스입니다.
+          <ul>
+            <li>비용 최적화, 보안, 성능, 내결함성 등의 관점에서 AWS 환경 점검</li>
+            <li>불필요한 비용이나 보안상 개선이 필요한 부분을 확인</li>
+            <li>시험 키워드: AWS 모범 사례, 비용 최적화, 환경 점검</li>
+          </ul>
+        </dd>
+
+        <dt>AWS Artifact</dt>
+        <dd>
+          AWS의 보안 및 규정 준수 관련 문서와 계약 자료에 접근할 수 있는 서비스입니다.
+          <ul>
+            <li>AWS의 규정 준수 보고서와 인증 관련 문서 확인</li>
+            <li>조직의 규정 준수 및 감사에 필요한 AWS 문서 제공</li>
+            <li>시험 키워드: 규정 준수 보고서, 감사 문서, 인증 자료</li>
+          </ul>
+        </dd>
+      </dl>
+
+      <h3 class="s">감사 및 거버넌스 서비스 비교</h3>
+
+      <div class="tbl">
+        <table>
+          <caption>AWS 감사 및 거버넌스 서비스 비교</caption>
+          <thead>
+            <tr>
+              <th scope="col">서비스</th>
+              <th scope="col">주요 기능</th>
+              <th scope="col">핵심 키워드</th>
+              <th scope="col">학습 우선순위</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">AWS CloudTrail</th>
+              <td>AWS 계정의 사용자 활동과 API 호출 기록</td>
+              <td>누가 어떤 작업을 수행했는가?</td>
+              <td><span class="priority-stars priority-high" role="img" aria-label="핵심 우선순위">★★★</span></td>
+            </tr>
+            <tr>
+              <th scope="row">AWS Config</th>
+              <td>AWS 리소스의 구성 및 변경 이력 추적</td>
+              <td>리소스 구성이 어떻게 변경되었는가?</td>
+              <td><span class="priority-stars priority-high" role="img" aria-label="핵심 우선순위">★★★</span></td>
+            </tr>
+            <tr>
+              <th scope="row">AWS Trusted Advisor</th>
+              <td>AWS 환경을 모범 사례에 따라 점검하고 개선 사항 제안</td>
+              <td>현재 AWS 환경을 어떻게 개선할 수 있는가?</td>
+              <td><span class="priority-stars priority-high" role="img" aria-label="핵심 우선순위">★★★</span></td>
+            </tr>
+            <tr>
+              <th scope="row">AWS Artifact</th>
+              <td>AWS의 규정 준수 보고서와 계약 문서 제공</td>
+              <td>AWS의 규정 준수 자료를 어디서 확인하는가?</td>
+              <td><span class="priority-stars priority-medium" role="img" aria-label="중요 우선순위">★★☆</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <h3>시험 포인트</h3>
+        <ul>
+          <li>사용자 활동과 API 호출 기록을 확인 → CloudTrail</li>
+          <li>리소스의 구성 변경 이력과 규정 준수 상태 확인 → Config</li>
+          <li>AWS 환경의 비용·보안·성능 등을 점검 → Trusted Advisor</li>
+          <li>AWS의 규정 준수 보고서와 인증 자료 확인 → Artifact</li>
+        </ul>
+      </div>
+
+      <h3 class="s">7. AWS 보안 서비스 최종 요약</h3>
 
       <div class="tbl">
         <table>
@@ -2432,6 +2680,34 @@ body:has(#study-page:not([hidden])) .hero .lead {
             <tr>
               <td>데이터베이스 비밀번호와 API 키의 안전한 저장 및 교체</td>
               <td>AWS Secrets Manager</td>
+            </tr>
+                        <tr>
+              <td>암호화 키 생성 및 관리</td>
+              <td>AWS KMS</td>
+            </tr>
+            <tr>
+              <td>전용 하드웨어 보안 모듈을 통한 키 관리</td>
+              <td>AWS CloudHSM</td>
+            </tr>
+            <tr>
+              <td>SSL/TLS 인증서 및 HTTPS 관리</td>
+              <td>AWS Certificate Manager (ACM)</td>
+            </tr>
+            <tr>
+              <td>사용자 활동 및 API 호출 기록</td>
+              <td>AWS CloudTrail</td>
+            </tr>
+            <tr>
+              <td>리소스 구성 변경 추적 및 규정 준수 평가</td>
+              <td>AWS Config</td>
+            </tr>
+            <tr>
+              <td>AWS 환경의 모범 사례 점검 및 개선 제안</td>
+              <td>AWS Trusted Advisor</td>
+            </tr>
+            <tr>
+              <td>AWS 규정 준수 보고서 및 계약 문서 확인</td>
+              <td>AWS Artifact</td>
             </tr>
           </tbody>
         </table>
