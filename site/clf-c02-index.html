@@ -1752,7 +1752,7 @@ body:has(#study-page:not([hidden])) .hero .lead {
         <li>사람이 아닌 애플리케이션 같은 가상의 주체를 대표할 수도 있습니다.</li>
         <li>콘솔에 접근할 때는 비밀번호를, CLI/SDK로 접근할 때는 Access Key와 Secret Access Key를 가집니다.(Access Key와 Secret Access Key는 IAM User 생성 시 자동으로 발급되는 것이 아닙니다. 별도의 발급과정을 거쳐야 발급됩니다.)</li>
         <li>AWS API를 호출할 수 있습니다. 비유하자면 Access Key는 아이디, Secret Access Key는 패스워드에 해당합니다.</li>
-        <li>AWS 관리를 제외한 모든 작업은 IAM User를 만들어 사용하는 것이 권장됩니다.</li>
+        <li>사람의 AWS 접근에는 IAM Identity Center나 Federation을 활용하고, 애플리케이션과 AWS 서비스에는 IAM Role을 사용하는 것이 권장됩니다. IAM User의 장기 자격 증명 사용은 최소화하는 것이 좋습니다.(장기 자격 증명은 분실 시 중대한 보안적 위험성 존재)</li>
         <li>IAM User에 관리자 권한을 부여하더라도 Root 계정 전용 작업(계정 이름·이메일·루트 비밀번호 변경, 계정 해지, 지원 플랜 변경 등)은 할 수 없습니다. 또한 빌링(Billing) 관련 권한은 Root User가 별도로 허용해야 합니다.</li>
       </ul>
     </section>
@@ -1802,6 +1802,25 @@ body:has(#study-page:not([hidden])) .hero .lead {
         <dd>User, Group, Role이 무엇을 할 수 있는지를 적은 JSON 형식의 문서입니다. 동작 원리는 아래 항목에서 설명합니다.</dd>
       </dl>
       <p>Root User는 IAM으로 만든 개체가 아니라 계정 자체의 최고 관리자이므로 IAM의 구성 요소에 포함되지 않습니다.</p>
+      <h3 class="s">사용자 접근 관리 방식</h3>
+      <dl class="def">
+        <dt>IAM Identity Center</dt>
+        <dd>여러 AWS 계정과 애플리케이션에 대한 직원의 접근 권한을 중앙에서 관리하는 서비스입니다. SSO(Single Sign-On)를 통해 한 번의 인증으로 여러 계정과 애플리케이션에 접근할 수 있습니다.</dd>
+
+        <dt>Federation(연합 인증)</dt>
+        <dd>기업의 기존 계정이나 외부 자격 증명 공급자(IdP)를 이용해 AWS에 인증하는 방식입니다. 별도의 IAM User를 각각 생성하지 않고 기존 사용자 계정을 활용할 수 있습니다.</dd>
+
+        <dt>Cross-account IAM Role</dt>
+        <dd>다른 AWS 계정의 사용자가 해당 계정에 생성된 IAM Role을 맡아(Assume Role) 리소스에 접근하는 방식입니다. 대상 계정은 접근을 허용할 계정과 부여할 권한을 설정합니다.</dd>
+      </dl>
+      <div class="note">
+        <h3>핵심 구분</h3>
+        <ul>
+          <li><strong>IAM Identity Center:</strong> 여러 계정과 애플리케이션의 사용자 접근을 중앙 관리</li>
+          <li><strong>Federation:</strong> 외부 자격 증명을 활용하는 인증 방식</li>
+          <li><strong>Cross-account IAM Role:</strong> 다른 AWS 계정의 리소스에 접근하는 권한 위임 방식</li>
+        </ul>
+      </div>
     </section>
 
     <section 
