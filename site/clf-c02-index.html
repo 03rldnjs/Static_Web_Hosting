@@ -35,6 +35,10 @@ body {
   word-break: keep-all;
   overflow-wrap: break-word;
 }
+/* Home Background - Soft Neutral Tone */
+body:has(#home-page:not([hidden])) {
+    background: #f7f9fb;
+}
 a { color: var(--link); text-underline-offset: 3px; }
 a:focus-visible { outline: 3px solid var(--orange-deep); outline-offset: 3px; border-radius: 2px; }
 code { background: var(--mist); padding: 1px 6px; border-radius: 3px; font-size: 0.92em; overflow-wrap: anywhere; }
@@ -44,6 +48,19 @@ code { background: var(--mist); padding: 1px 6px; border-radius: 3px; font-size:
 .hero .cert { margin: 0 0 8px; font-weight: 700; font-size: 1.05rem; }
 .hero h1 { margin: 0 0 14px; font-size: clamp(2.3rem, 7vw, 3.8rem); line-height: 1.1; letter-spacing: -0.02em; font-weight: 800; }
 .hero .lead { margin: 0; max-width: 46em; font-size: 1.1rem; }
+/* Home Hero - Modern AWS Style */
+body:has(#home-page:not([hidden])) .hero {
+    background: var(--ink);
+    color: #ffffff;
+}
+
+body:has(#home-page:not([hidden])) .hero .cert {
+    color: var(--orange);
+}
+
+body:has(#home-page:not([hidden])) .hero .lead {
+    color: #e5eaf0;
+}
 
 .exam { padding: 32px 24px 8px; }
 .exam h2 { margin: 0 0 4px; font-size: 1.1rem; }
@@ -433,9 +450,10 @@ footer p { margin: 0 0 6px; max-width: 60em; }
 #home-page .home-intro {
   margin: 36px 0 12px;
   padding: 32px 36px;
-  background: var(--mist);
+  background: var(--paper);
   border-left: 6px solid var(--orange);
   border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(35, 47, 62, 0.06);
 }
 
 .home-intro h2 {
