@@ -1271,6 +1271,20 @@ body:has(#study-page:not([hidden])) .hero .lead {
       <li><a href="#storage-gateway" class="d3">AWS Storage Gateway</a></li>
       <li><a href="#aws-backup" class="d3">AWS Backup</a></li>
     </ul>
+    <h2>AWS 데이터베이스 서비스</h2>
+    <ul>
+      <li><a href="#rds" class="d3">Amazon RDS</a></li>
+      <li><a href="#rds-advanced" class="adv">RDS 고가용성 및 복제 심화<span class="nav-adv">심화</span></a></li>
+      <li><a href="#aurora" class="d3">Amazon Aurora</a></li>
+      <li><a href="#aurora-advanced" class="adv">Aurora 아키텍처 심화<span class="nav-adv">심화</span></a></li>
+      <li><a href="#dynamodb" class="d3">Amazon DynamoDB</a></li>
+      <li><a href="#dynamodb-advanced" class="adv">DynamoDB Global Tables 심화<span class="nav-adv">심화</span></a></li>
+      <li><a href="#documentdb" class="d3">Amazon DocumentDB</a></li>
+      <li><a href="#redshift" class="d3">Amazon Redshift</a></li>
+      <li><a href="#elasticache" class="d3">Amazon ElastiCache</a></li>
+      <li><a href="#elasticache-advanced" class="adv">ElastiCache 엔진 및 고가용성 심화<span class="nav-adv">심화</span></a></li>
+      <li><a href="#neptune" class="d3">Amazon Neptune</a></li>
+    </ul>
     <h2>Amazon EC2</h2>
     <ul>
       <li><a href="#ec2" class="d3">EC2 개요</a></li>
@@ -3550,6 +3564,582 @@ body:has(#study-page:not([hidden])) .hero .lead {
         </table>
       </div>
     </section>
+    
+    <!-- AWS Database Services -->
+    <p class="group">AWS 데이터베이스 서비스</p>
+
+    <!-- Amazon RDS -->
+    <section
+      id="rds"
+      data-domain="3"
+      data-level="basic"
+    >
+      <h2 class="t">Amazon RDS(Relational Database Service)</h2>
+      <p class="tag d3">도메인 3 클라우드 기술 및 서비스</p>
+
+      <p>
+        AWS에서 제공하는 완전 관리형 관계형 데이터베이스 서비스입니다.
+        클라우드에서 관계형 데이터베이스를 간편하게 설정하고,
+        운영 및 확장할 수 있도록 지원합니다.
+      </p>
+
+      <h3 class="s">핵심 특징</h3>
+      <ul class="pts">
+        <li>MySQL, PostgreSQL, MariaDB, Oracle, Microsoft SQL Server, IBM Db2 등 다양한 데이터베이스 엔진을 지원합니다.</li>
+        <li>AWS가 기반 인프라와 운영체제 관리, 패치, 백업 등 여러 관리 작업을 담당합니다.</li>
+        <li>사용자는 데이터베이스의 데이터, 스키마, 접근 권한 및 데이터베이스 설정 등을 관리합니다.</li>
+        <li>기반 서버의 운영체제에 직접 로그인하여 관리할 수 없습니다(일반적인 RDS 기준).</li>
+        <li>완전 관리형 서비스이지만, 사용자가 직접 DB 인스턴스의 용량과 유형을 선택하는 프로비저닝 방식입니다.</li>
+      </ul>
+
+      <h3 class="s">RDS의 고가용성: Multi-AZ</h3>
+      <p>
+        Multi-AZ는 여러 가용 영역에 데이터베이스를 배치하여
+        하나의 AZ 또는 데이터베이스 인스턴스에 장애가 발생하더라도
+        서비스를 지속할 수 있도록 지원하는 기능입니다.
+      </p>
+
+      <ul class="pts">
+        <li>기본적인 Multi-AZ DB Instance 구성은 서로 다른 두 AZ에 기본 DB와 대기 DB를 배치합니다.</li>
+        <li>기본 DB의 변경 사항은 대기 DB에 동기식으로 복제됩니다.</li>
+        <li>기본 DB에 장애가 발생하면 AWS가 대기 DB를 기본 DB로 자동 승격합니다.</li>
+        <li>기본적인 Multi-AZ DB Instance의 대기 DB는 일반적인 읽기 요청을 처리하지 않습니다.</li>
+        <li>주요 목적은 읽기 성능 향상이 아니라 고가용성과 자동 장애 조치입니다.</li>
+      </ul>
+
+      <h3 class="s">Read Replica</h3>
+      <p>
+        원본 데이터베이스의 읽기 전용 복제본을 생성하여
+        읽기 요청을 분산하는 기능입니다.
+      </p>
+
+      <ul class="pts">
+        <li>원본 DB의 변경 사항을 복제본에 비동기식(Asynchronous)으로 복제합니다.</li>
+        <li>쓰기 작업은 원본 DB에서, 읽기 작업은 Read Replica에서 처리하여 원본 DB의 읽기 부하를 줄일 수 있습니다.</li>
+        <li>각 Read Replica에는 별도의 엔드포인트가 제공됩니다.</li>
+        <li>일반적으로 읽기 성능 확장에 활용하며, 필요하면 복제본을 승격하여 독립적인 DB로 사용할 수도 있습니다.</li>
+        <li>Multi-AZ와 달리 읽기 요청을 직접 처리하는 것이 주요 목적입니다.</li>
+      </ul>
+
+      <div class="note">
+        <h3>핵심 구분</h3>
+        <ul>
+          <li>데이터베이스 장애에 대비하고 자동으로 장애 조치 → Multi-AZ</li>
+          <li>읽기 요청을 분산하여 읽기 성능 향상 → Read Replica</li>
+          <li>Multi-AZ는 기본적인 DB Instance 구성에서 동기식 복제, Read Replica는 비동기식 복제를 사용합니다.</li>
+        </ul>
+      </div>
+
+      <h3 class="s">핵심 키워드</h3>
+      <ul class="pts">
+        <li>관계형 데이터베이스(Relational Database)</li>
+        <li>SQL, MySQL, PostgreSQL, Oracle, MariaDB, Microsoft SQL Server</li>
+        <li>완전 관리형 데이터베이스</li>
+        <li>Multi-AZ, Read Replica</li>
+      </ul>
+    </section>
+
+
+    <!-- RDS Advanced -->
+    <section
+      id="rds-advanced"
+      data-domain="3"
+      data-level="advanced"
+    >
+      <h2 class="t">RDS 고가용성 및 복제 아키텍처</h2>
+      <p class="tag adv">심화 내용(SAA-C03 범위)</p>
+
+      <h3 class="s">Multi-AZ DB Instance와 Multi-AZ DB Cluster</h3>
+
+      <div class="tbl">
+        <table>
+          <caption>RDS Multi-AZ 구성 비교(구체적 내부 동작 및 세부 수치 암기 불필요)</caption>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">Multi-AZ DB Instance</th>
+              <th scope="col">Multi-AZ DB Cluster</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">구성</th>
+              <td>기본 DB 1개 + 대기 DB 1개</td>
+              <td>Writer 1개 + Reader 2개</td>
+            </tr>
+            <tr>
+              <th scope="row">AZ</th>
+              <td>2개</td>
+              <td>3개</td>
+            </tr>
+            <tr>
+              <th scope="row">복제 방식</th>
+              <td>동기식(Synchronous)</td>
+              <td>반동기식(Semi-synchronous)</td>
+            </tr>
+            <tr>
+              <th scope="row">읽기 요청</th>
+              <td>대기 DB는 읽기 요청 처리 불가</td>
+              <td>Reader 인스턴스가 읽기 요청 처리 가능</td>
+            </tr>
+            <tr>
+              <th scope="row">주요 목적</th>
+              <td>고가용성 및 장애 조치</td>
+              <td>고가용성 및 읽기 성능 확장</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <h3>주의 사항</h3>
+        <ul>
+          <li>Multi-AZ DB Cluster는 Aurora DB Cluster와 다른 구성입니다.</li>
+          <li>Multi-AZ DB Cluster는 현재 MySQL과 PostgreSQL 엔진을 지원합니다.</li>
+          <li>두 유형 모두 고가용성을 제공하지만, 구성 방식과 읽기 요청 처리 방식이 다릅니다.</li>
+        </ul>
+      </div>
+
+      <h3 class="s">Read Replica 추가 특징</h3>
+      <ul class="pts">
+        <li>일반적인 RDS DB 인스턴스는 원본당 최대 15개의 Read Replica를 생성할 수 있습니다.</li>
+        <li>단, Db2는 최대 3개, Oracle과 SQL Server는 최대 5개 등 엔진별 제한이 있습니다.</li>
+        <li>Read Replica를 생성하려면 원본 DB의 자동 백업이 활성화되어 있어야 합니다.</li>
+        <li>Read Replica는 Multi-AZ로 구성된 원본 DB에서도 사용할 수 있습니다.</li>
+      </ul>
+
+      <h3 class="s">Cross-Region Read Replica</h3>
+      <ul class="pts">
+        <li>원본 DB와 다른 AWS 리전에 읽기 전용 복제본을 생성합니다.</li>
+        <li>일반적으로 비동기 복제를 사용합니다.</li>
+        <li>다른 리전의 사용자에게 가까운 데이터베이스 엔드포인트를 제공하여 읽기 지연 시간을 줄일 수 있습니다.</li>
+        <li>원본 리전에 장애가 발생했을 때 복제본을 승격하여 재해 복구(DR)에 활용할 수 있습니다.</li>
+        <li>각 리전에서 별도로 Multi-AZ 구성을 사용할 수 있습니다.</li>
+        <li>지원 엔진, 버전 및 리전 조합에 제약이 있으므로 사전에 확인해야 합니다.</li>
+      </ul>
+
+      <div class="note">
+        <h3>핵심 구분</h3>
+        <ul>
+          <li>Multi-AZ → 동일 리전 내 고가용성 확보</li>
+          <li>Read Replica → 읽기 성능 확장</li>
+          <li>Cross-Region Read Replica → 다른 리전의 읽기 성능 및 재해 복구</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- Amazon Aurora -->
+    <section
+      id="aurora"
+      data-domain="3"
+      data-level="basic"
+    >
+      <h2 class="t">Amazon Aurora</h2>
+      <p class="tag d3">도메인 3 클라우드 기술 및 서비스</p>
+
+      <p>
+        AWS에서 제공하는 클라우드 네이티브 관계형 데이터베이스 서비스입니다.
+        MySQL 및 PostgreSQL과 호환되며,
+        고성능과 높은 가용성을 제공하도록 설계되었습니다.
+      </p>
+
+      <h3 class="s">핵심 특징</h3>
+      <ul class="pts">
+        <li>MySQL 및 PostgreSQL과 호환되는 관계형 데이터베이스입니다.</li>
+        <li>데이터베이스 컴퓨팅 인스턴스와 스토리지가 분리된 구조를 사용합니다.</li>
+        <li>스토리지는 여러 가용 영역에 걸쳐 복제되어 높은 내구성과 가용성을 제공합니다.</li>
+        <li>읽기 부하를 분산하기 위해 Aurora Replica를 추가할 수 있습니다.</li>
+        <li>사용량에 따라 컴퓨팅 용량을 직접 설정하는 Provisioned 방식과 자동 조정하는 Serverless 방식을 선택할 수 있습니다.</li>
+      </ul>
+
+      <h3 class="s">Aurora Provisioned</h3>
+      <ul class="pts">
+        <li>사용자가 DB 인스턴스 유형과 용량을 직접 선택합니다.</li>
+        <li>선택한 인스턴스 용량을 기반으로 데이터베이스를 운영합니다.</li>
+        <li>부하가 일정하고 필요한 용량을 예측할 수 있는 환경에 적합합니다.</li>
+      </ul>
+
+      <h3 class="s">Aurora Serverless</h3>
+      <ul class="pts">
+        <li>실제 데이터베이스 부하에 따라 컴퓨팅 용량을 자동으로 조정합니다.</li>
+        <li>최소 및 최대 컴퓨팅 용량을 설정하여 사용 범위를 제어할 수 있습니다.</li>
+        <li>사용량 변동이 크거나 예측하기 어려운 애플리케이션에 적합합니다.</li>
+      </ul>
+
+      <div class="note">
+        <h3>핵심 구분</h3>
+        <ul>
+          <li>Provisioned → 사용자가 DB 인스턴스 용량을 직접 선택</li>
+          <li>Serverless → 실제 부하에 따라 컴퓨팅 용량 자동 조정</li>
+          <li>Aurora 자체가 기본적으로 Serverless인 것은 아니며, Serverless는 선택 가능한 운영 방식입니다.</li>
+        </ul>
+      </div>
+
+      <h3 class="s">핵심 키워드</h3>
+      <ul class="pts">
+        <li>MySQL 및 PostgreSQL 호환</li>
+        <li>고성능 관계형 데이터베이스</li>
+        <li>분산 스토리지 및 고가용성</li>
+        <li>Provisioned, Serverless</li>
+      </ul>
+    </section>
+
+
+    <!-- Aurora Advanced -->
+    <section
+      id="aurora-advanced"
+      data-domain="3"
+      data-level="advanced"
+    >
+      <h2 class="t">Aurora 아키텍처 심화</h2>
+      <p class="tag adv">심화 내용(SAA-C03 연계)</p>
+
+      <h3 class="s">Aurora 스토리지 구조</h3>
+      <ul class="pts">
+        <li>데이터는 3개의 AZ에 걸쳐 총 6개의 복제본으로 저장됩니다.</li>
+        <li>각 AZ에 데이터 복제본을 분산하여 특정 AZ에 장애가 발생해도 데이터를 보호합니다.</li>
+        <li>스토리지는 DB 인스턴스와 별도로 관리되며 데이터베이스 용량에 따라 자동으로 확장됩니다.</li>
+        <li>읽기 전용 Aurora Replica는 기본 DB와 동일한 클러스터 스토리지를 공유합니다.</li>
+      </ul>
+
+      <h3 class="s">Aurora Serverless v2</h3>
+      <ul class="pts">
+        <li>ACU(Aurora Capacity Unit)를 기준으로 컴퓨팅 용량을 설정합니다.</li>
+        <li>최소 및 최대 ACU 범위를 지정하고 실제 부하에 따라 용량이 자동으로 조정됩니다.</li>
+        <li>일부 지원 구성에서는 최소 용량을 0 ACU로 설정하여 유휴 상태에서 자동 일시 중지 및 재개 기능을 사용할 수 있습니다.</li>
+      </ul>
+
+      <h3 class="s">Aurora Global Database</h3>
+      <ul class="pts">
+        <li>여러 AWS 리전에 걸쳐 Aurora 데이터베이스를 구성하는 기능입니다.</li>
+        <li>기본 리전의 데이터를 다른 리전의 보조 클러스터에 복제합니다.</li>
+        <li>다른 리전의 사용자에게 가까운 데이터베이스를 제공하거나 재해 복구(DR)에 활용할 수 있습니다.</li>
+        <li>일반적인 RDS Cross-Region Read Replica와 구분되는 Aurora 전용 다중 리전 기능입니다.</li>
+      </ul>
+
+      <div class="note">
+        <h3>핵심 구분</h3>
+        <ul>
+          <li>Aurora 스토리지 → 3개 AZ에 6개 복제본</li>
+          <li>Aurora Replica → 읽기 성능 확장</li>
+          <li>Aurora Global Database → 여러 리전에 걸친 데이터베이스 구성</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- Amazon DynamoDB -->
+    <section
+      id="dynamodb"
+      data-domain="3"
+      data-level="basic"
+    >
+      <h2 class="t">Amazon DynamoDB</h2>
+      <p class="tag d3">도메인 3 클라우드 기술 및 서비스</p>
+
+      <p>
+        AWS에서 제공하는 완전 관리형 NoSQL 데이터베이스 서비스입니다.
+        Key-Value 및 Document 데이터 모델을 지원하며,
+        대규모 트래픽에서도 빠른 데이터 조회를 제공하도록 설계되었습니다.
+      </p>
+
+      <h3 class="s">핵심 특징</h3>
+      <ul class="pts">
+        <li>Key-Value 및 Document 형태의 데이터를 저장할 수 있습니다.</li>
+        <li>완전 관리형 서버리스 데이터베이스 서비스입니다.</li>
+        <li>자동 확장 기능을 통해 다양한 규모의 워크로드에 대응할 수 있습니다.</li>
+        <li>일반적으로 한 자릿수 밀리초 수준의 지연 시간을 목표로 합니다.</li>
+        <li>여러 가용 영역에 걸친 데이터 저장 구조를 통해 높은 가용성과 내구성을 제공합니다.</li>
+        <li>백업 및 복원, 암호화, 접근 제어 등의 기능을 지원합니다.</li>
+        <li>Global Tables를 사용하면 여러 리전에 데이터를 복제하는 다중 리전 구성이 가능합니다.</li>
+      </ul>
+
+      <h3 class="s">Global Tables</h3>
+      <ul class="pts">
+        <li>여러 AWS 리전에 DynamoDB 테이블의 복제본을 생성합니다.</li>
+        <li>각 리전의 애플리케이션이 해당 리전의 테이블에 접근할 수 있습니다.</li>
+        <li>다중 리전 및 다중 활성(Multi-active) 데이터베이스 구성을 지원합니다.</li>
+        <li>일반적으로 재해 복구와 글로벌 애플리케이션의 데이터 접근 성능 향상에 활용합니다.</li>
+      </ul>
+
+      <div class="note">
+        <h3>핵심 키워드</h3>
+        <ul>
+          <li>Key-Value, Document</li>
+          <li>완전 관리형 서버리스 NoSQL 데이터베이스</li>
+          <li>초저지연 데이터 조회</li>
+          <li>Global Tables, 다중 리전</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- DynamoDB Advanced -->
+    <section
+      id="dynamodb-advanced"
+      data-domain="3"
+      data-level="advanced"
+    >
+      <h2 class="t">DynamoDB Global Tables 심화</h2>
+      <p class="tag adv">심화 내용(SAA-C03 범위)</p>
+
+      <p>
+        DynamoDB Global Tables는 데이터 일관성 요구사항에 따라
+        두 가지 복제 모드를 선택할 수 있습니다.
+      </p>
+
+      <div class="tbl">
+        <table>
+          <caption>Global Tables 일관성 모드 비교</caption>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">MREC</th>
+              <th scope="col">MRSC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">정식 명칭</th>
+              <td>Multi-Region Eventual Consistency</td>
+              <td>Multi-Region Strong Consistency</td>
+            </tr>
+            <tr>
+              <th scope="row">복제 방식</th>
+              <td>비동기식</td>
+              <td>동기식</td>
+            </tr>
+            <tr>
+              <th scope="row">일관성</th>
+              <td>최종적 일관성</td>
+              <td>강한 일관성</td>
+            </tr>
+            <tr>
+              <th scope="row">리전 구성</th>
+              <td>여러 리전</td>
+              <td>정확히 3개 리전</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul class="pts">
+        <li>MREC는 기본 Global Tables 일관성 모드이며, 리전 간 비동기 복제를 사용합니다.</li>
+        <li>MRSC는 리전 간 강한 일관성이 필요한 경우 선택합니다.</li>
+        <li>MRSC는 3개의 리전에 3개의 복제본을 구성하거나, 2개의 복제본과 1개의 Witness를 구성할 수 있습니다.(참고 사항)</li>
+        <li>강한 일관성을 제공하는 대신 리전 간 통신으로 인해 쓰기 및 강한 일관성 읽기 지연 시간이 증가할 수 있습니다.</li>
+      </ul>
+    </section>
+
+
+    <!-- Amazon DocumentDB -->
+    <section
+      id="documentdb"
+      data-domain="3"
+      data-level="basic"
+    >
+      <h2 class="t">Amazon DocumentDB</h2>
+      <p class="tag d3">도메인 3 클라우드 기술 및 서비스</p>
+
+      <p>
+        MongoDB와 호환되는 API를 제공하는 완전 관리형 문서(Document) 데이터베이스 서비스입니다.
+        JSON과 유사한 문서 형태의 데이터를 저장하고 조회하는 데 적합합니다.
+        단, CLF-C02에서의 중요도는 그리 높지 않습니다. 핵심 역할만 숙지하는 정도로 공부해두면 충분합니다.
+      </p>
+
+      <h3 class="s">핵심 특징</h3>
+      <ul class="pts">
+        <li>Document 형태의 데이터를 저장하는 NoSQL 데이터베이스입니다.</li>
+        <li>MongoDB와 호환되는 API 및 드라이버를 지원합니다.</li>
+        <li>MongoDB 기반 애플리케이션을 AWS에서 운영하고자 할 때 활용할 수 있습니다.</li>
+        <li>MongoDB와 기능 및 동작이 완전히 동일한 것은 아니므로 호환성 범위는 별도로 확인해야 합니다.</li>
+      </ul>
+
+      <div class="note">
+        <h3>핵심 키워드</h3>
+        <ul>
+          <li>MongoDB 호환</li>
+          <li>Document Database</li>
+          <li>NoSQL</li>
+          <li>JSON 형태의 문서 데이터</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- Amazon Redshift -->
+    <section
+      id="redshift"
+      data-domain="3"
+      data-level="basic"
+    >
+      <h2 class="t">Amazon Redshift</h2>
+      <p class="tag d3">도메인 3 클라우드 기술 및 서비스</p>
+
+      <p>
+        대규모 데이터를 분석하기 위한 완전 관리형 데이터 웨어하우스 서비스입니다.
+        SQL을 사용하여 대용량 데이터를 분석하고 보고서 및 분석 결과를 생성하는 데 활용합니다.
+      </p>
+
+      <h3 class="s">핵심 특징</h3>
+      <ul class="pts">
+        <li>대규모 데이터 분석과 데이터 웨어하우스 구축에 적합합니다.</li>
+        <li>OLAP(Online Analytical Processing) 작업에 활용됩니다.</li>
+        <li>여러 데이터 소스의 데이터를 통합하여 복잡한 분석 쿼리를 실행할 수 있습니다.</li>
+        <li>일반적인 애플리케이션의 트랜잭션 처리보다 대규모 데이터 분석에 초점을 맞춘 서비스입니다.</li>
+      </ul>
+
+      <div class="note">
+        <h3>RDS와의 차이</h3>
+        <ul>
+          <li>RDS → 애플리케이션의 일반적인 데이터 저장 및 트랜잭션 처리(OLTP)</li>
+          <li>Redshift → 대규모 데이터 분석 및 데이터 웨어하우스(OLAP)</li>
+        </ul>
+      </div>
+
+      <h3 class="s">핵심 키워드</h3>
+      <ul class="pts">
+        <li>Data Warehouse</li>
+        <li>OLAP</li>
+        <li>대용량 데이터 분석</li>
+        <li>SQL 기반 분석</li>
+      </ul>
+    </section>
+
+
+    <!-- Amazon ElastiCache -->
+    <section
+      id="elasticache"
+      data-domain="3"
+      data-level="basic"
+    >
+      <h2 class="t">Amazon ElastiCache</h2>
+      <p class="tag d3">도메인 3 클라우드 기술 및 서비스</p>
+
+      <p>
+        AWS에서 제공하는 완전 관리형 <strong>인메모리 캐싱 서비스입니다.</strong>
+        자주 접근하는 데이터를 메모리에 저장하여
+        데이터 조회 속도를 높이고 원본 데이터베이스의 부하를 줄일 수 있습니다.
+      </p>
+
+      <h3 class="s">핵심 특징</h3>
+      <ul class="pts">
+        <li>디스크 기반 데이터베이스보다 빠른 데이터 접근이 필요한 경우 활용합니다.</li>
+        <li>자주 조회하는 데이터나 반복적으로 사용하는 데이터를 캐싱할 수 있습니다.</li>
+        <li>Valkey, Redis OSS, Memcached 등의 엔진을 지원합니다.</li>
+        <li>애플리케이션의 응답 속도 향상과 데이터베이스 부하 감소에 활용합니다.</li>
+      </ul>
+
+      <div class="note">
+        <h3>핵심 키워드</h3>
+        <ul>
+          <li>In-memory Cache</li>
+          <li>Valkey, Redis OSS, Memcached</li>
+          <li>빠른 데이터 조회</li>
+          <li>데이터베이스 부하 감소</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- ElastiCache Advanced -->
+    <section
+      id="elasticache-advanced"
+      data-domain="3"
+      data-level="advanced"
+    >
+      <h2 class="t">ElastiCache 엔진 및 고가용성 심화</h2>
+      <p class="tag adv">심화 내용(SAA-C03 범위)</p>
+
+      <h3 class="s">Valkey / Redis OSS와 Memcached 비교</h3>
+
+      <div class="tbl">
+        <table>
+          <caption>ElastiCache 캐싱 엔진 비교</caption>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">Valkey / Redis OSS</th>
+              <th scope="col">Memcached</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">데이터 구조</th>
+              <td>String, List, Set, Sorted Set, Hash 등</td>
+              <td>단순 Key-Value</td>
+            </tr>
+            <tr>
+              <th scope="row">복제</th>
+              <td>지원</td>
+              <td>기본 복제 기능 미지원</td>
+            </tr>
+            <tr>
+              <th scope="row">Multi-AZ</th>
+              <td>지원</td>
+              <td>지원하지 않음</td>
+            </tr>
+            <tr>
+              <th scope="row">주요 특징</th>
+              <td>다양한 자료구조 및 고가용성 구성</td>
+              <td>단순하고 확장 가능한 캐싱</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="s">Valkey / Redis OSS Multi-AZ</h3>
+      <ul class="pts">
+        <li>Primary 노드와 하나 이상의 Replica 노드를 서로 다른 AZ에 분산하여 구성할 수 있습니다.</li>
+        <li>Primary 노드에 장애가 발생하면 Replica 중 하나를 자동으로 Primary로 승격합니다.</li>
+        <li>장애 조치 이후 새로운 Replica를 생성하여 복제 구성을 복구할 수 있습니다.</li>
+        <li>주요 목적은 고가용성 확보와 장애 발생 시 서비스 중단 시간 최소화입니다.</li>
+      </ul>
+
+      <div class="note">
+        <h3>핵심 구분</h3>
+        <ul>
+          <li>Memcached → 단순 Key-Value 캐싱</li>
+          <li>Valkey / Redis OSS → 다양한 데이터 구조와 복제 지원</li>
+          <li>Multi-AZ → Valkey / Redis OSS의 고가용성과 자동 장애 조치</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- Amazon Neptune -->
+    <section
+      id="neptune"
+      data-domain="3"
+      data-level="basic"
+    >
+      <h2 class="t">Amazon Neptune</h2>
+      <p class="tag d3">도메인 3 클라우드 기술 및 서비스</p>
+
+      <p>
+        AWS에서 제공하는 완전 관리형 그래프 데이터베이스 서비스입니다.
+        데이터 간의 복잡한 관계를 저장하고 탐색하는 데 최적화되어 있습니다.
+      </p>
+
+      <h3 class="s">핵심 특징</h3>
+      <ul class="pts">
+        <li>노드(Node)와 엣지(Edge)를 통해 데이터 간의 관계를 표현합니다.</li>
+        <li>복잡한 관계망을 효율적으로 조회하고 분석할 수 있습니다.</li>
+        <li>소셜 네트워크, 추천 시스템, 사기 탐지, 지식 그래프 등에 활용됩니다.</li>
+      </ul>
+
+      <div class="note">
+        <h3>핵심 키워드</h3>
+        <ul>
+          <li>Graph Database</li>
+          <li>Node와 Edge</li>
+          <li>소셜 네트워크</li>
+          <li>사기 탐지 및 관계망 분석</li>
+        </ul>
+      </div>
+    </section>
+
     <p class="group">Amazon EC2</p>
 
     <section 
