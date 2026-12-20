@@ -29,15 +29,11 @@
 html { color-scheme: light; scroll-padding-top: 16px; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
-  margin: 0; background: var(--paper); color: var(--ink);
+  margin: 0; background: #f7f9fb; color: var(--ink);
   font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
   font-size: 17px; line-height: 1.75;
   word-break: keep-all;
   overflow-wrap: break-word;
-}
-/* Home Background - Soft Neutral Tone */
-body:has(#home-page:not([hidden])) {
-    background: #f7f9fb;
 }
 a { color: var(--link); text-underline-offset: 3px; }
 a:focus-visible { outline: 3px solid var(--orange-deep); outline-offset: 3px; border-radius: 2px; }
@@ -48,6 +44,7 @@ code { background: var(--mist); padding: 1px 6px; border-radius: 3px; font-size:
 .hero .cert { margin: 0 0 8px; font-weight: 700; font-size: 1.05rem; }
 .hero h1 { margin: 0 0 14px; font-size: clamp(2.3rem, 7vw, 3.8rem); line-height: 1.1; letter-spacing: -0.02em; font-weight: 800; }
 .hero .lead { margin: 0; max-width: 46em; font-size: 1.1rem; }
+
 /* Home Hero - Modern AWS Style */
 body:has(#home-page:not([hidden])) .hero {
     background: var(--ink);
@@ -58,8 +55,12 @@ body:has(#home-page:not([hidden])) .hero .cert {
     color: var(--orange);
 }
 
+body:has(#home-page:not([hidden])) .hero h1 {
+    color: #ffffff;
+}
+
 body:has(#home-page:not([hidden])) .hero .lead {
-    color: #e5eaf0;
+    color: #cbd5e1;
 }
 
 .exam { padding: 32px 24px 8px; }
@@ -1074,6 +1075,28 @@ body:has(#study-page:not([hidden])) .hero .lead {
         padding: 24px 18px 22px;
     }
 }
+
+/* ==============================
+   Study Hero - Modern AWS Style
+============================== */
+
+body:has(#study-page:not([hidden])) .hero {
+    background: var(--ink);
+    color: #ffffff;
+}
+
+body:has(#study-page:not([hidden])) .hero .cert {
+    color: var(--orange);
+}
+
+body:has(#study-page:not([hidden])) .hero h1 {
+    color: #ffffff;
+}
+
+body:has(#study-page:not([hidden])) .hero .lead {
+    color: #cbd5e1;
+}
+
 /* ==============================
    Phase 10 - Category Navigation Spacing
 ============================== */
