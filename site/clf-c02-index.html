@@ -182,6 +182,34 @@ ul.pts ul li, ul.pts ol li, ol.pts ul li, ol.pts ol li { margin-bottom: 4px; }
     color: var(--ink-soft);
     font-size: 0.85rem;
 }
+/* 상위 학습 범주와 중요도 표시 */
+.section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 46em;
+    margin-bottom: 8px;
+}
+
+.section-heading h2.t {
+    margin: 0;
+}
+
+.section-heading .priority-stars {
+    flex-shrink: 0;
+    font-size: 1rem;
+}
+
+@media (max-width: 480px) {
+    .section-heading {
+        gap: 8px;
+    }
+
+    .section-heading .priority-stars {
+        font-size: 0.9rem;
+    }
+}
 .flow { max-width: 46em; margin: 0 0 14px; padding: 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
 .flow .top { text-align: center; }
 .flow .arr { color: var(--ink-soft); line-height: 1.3; }
@@ -1185,7 +1213,7 @@ body:has(#study-page:not([hidden])) .hero .lead {
 
     <div class="domain-grid">
 
-      <a href="#ha" class="domain-card" data-open-domain="1">
+      <a href="#cloud-benefits" class="domain-card" data-open-domain="1">
         <span class="domain-number">DOMAIN 01</span>
         <h3>클라우드 개념</h3>
         <p>클라우드 컴퓨팅의 기본 개념과 주요 특징</p>
@@ -1248,6 +1276,50 @@ body:has(#study-page:not([hidden])) .hero .lead {
     </button>
 
     <nav id="sidebar-nav" aria-label="노트 목차">
+        <h2>클라우드 개념과 이점</h2>
+    <ul>
+      <li><a href="#cloud-benefits" class="d1">클라우드 컴퓨팅의 이점</a></li>
+      <li><a href="#cloud-cost-model" class="d1">CapEx와 OpEx</a></li>
+      <li><a href="#cloud-elasticity" class="d1">탄력성과 확장성</a></li>
+      <li><a href="#cloud-global" class="d1">AWS 글로벌 인프라의 이점</a></li>
+    </ul>
+
+    <h2>AWS Well-Architected Framework</h2>
+    <ul>
+      <li><a href="#well-architected" class="d1">Framework 개요와 6개 기둥</a></li>
+      <li><a href="#well-architected-tool" class="d1">Well-Architected Tool</a></li>
+    </ul>
+
+    <h2>AWS Cloud Adoption Framework</h2>
+    <ul>
+      <li><a href="#caf-overview" class="d1">CAF 개요와 도입 효과</a></li>
+      <li><a href="#caf-perspectives" class="d1">CAF 6가지 관점</a></li>
+    </ul>
+
+    <h2>클라우드 마이그레이션</h2>
+    <ul>
+      <li><a href="#migration-overview" class="d1">마이그레이션 개요</a></li>
+      <li><a href="#migration-7r" class="d1">7R 마이그레이션 전략</a></li>
+      <li><a href="#migration-database" class="d1">데이터베이스 복제와 DMS</a></li>
+      <li><a href="#snow-family" class="d1">AWS Snow Family</a></li>
+      <li><a href="#migration-resources" class="d1">마이그레이션 지원 리소스</a></li>
+    </ul>
+
+    <h2>클라우드 경제학</h2>
+    <ul>
+      <li><a href="#cloud-tco" class="d1">TCO와 비용 구조</a></li>
+      <li><a href="#cloud-fixed-variable" class="d1">고정 비용과 가변 비용</a></li>
+      <li><a href="#cloud-licensing" class="d1">BYOL과 License Included</a></li>
+      <li><a href="#cloud-rightsizing" class="d1">Rightsizing</a></li>
+      <li><a href="#cloud-automation" class="d1">자동화를 통한 비용 절감</a></li>
+    </ul>
+
+    <h2>클라우드 서비스 및 배포 모델</h2>
+    <ul>
+      <li><a href="#cloud-service-model" class="d1">IaaS, PaaS, SaaS</a></li>
+      <li><a href="#cloud-deployment-model" class="d1">클라우드 배포 모델</a></li>
+    </ul>
+
     <h2>AWS 글로벌 인프라</h2>
     <ul>
       <li><a href="#region" class="d3">리전 선택 고려 사항</a></li>
@@ -1420,6 +1492,1413 @@ body:has(#study-page:not([hidden])) .hero .lead {
 
   <div id="search-results" aria-live="polite"></div>
 </div>
+    <!-- ==============================
+         Domain 1 - Cloud Concepts
+    ============================== -->
+
+    <p class="group">클라우드 개념과 이점</p>
+
+    <section
+      id="cloud-benefits"
+      data-domain="1"
+      data-level="basic"
+    >
+<h3 class="s">클라우드 컴퓨팅의 가치</h3>
+<ul class="pts">
+
+<p class="tag d1">도메인 1 클라우드 개념</p>
+
+      <h3 class="s">클라우드 컴퓨팅의 가치</h3>
+      <ul class="pts">
+        <li>필요한 IT 리소스를 인터넷을 통해 온디맨드(On-Demand) 방식으로 제공받는 컴퓨팅 모델</li>
+        <li>사용한 리소스에 따라 비용을 지불하는 종량제(Pay-as-you-go) 방식 활용</li>
+        <li>물리적인 데이터센터와 서버를 직접 구축하고 운영해야 하는 부담 감소</li>
+        <li>필요한 리소스를 신속하게 프로비저닝하고 수요에 따라 유연하게 조정 가능</li>
+      </ul>
+
+      <h3 class="s">클라우드의 주요 이점</h3>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>이점</th>
+              <th>설명</th>
+              <th>주요 키워드</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>규모의 경제</td>
+              <td>대규모 인프라 운영을 통한 단위 비용 절감</td>
+              <td>Economies of Scale</td>
+            </tr>
+            <tr>
+              <td>탄력성</td>
+              <td>수요 변화에 맞춰 리소스를 동적으로 증감</td>
+              <td>Elasticity</td>
+            </tr>
+            <tr>
+              <td>민첩성</td>
+              <td>필요한 IT 리소스를 빠르게 구축하고 변경</td>
+              <td>Agility</td>
+            </tr>
+            <tr>
+              <td>고가용성</td>
+              <td>장애 발생 시에도 서비스를 지속적으로 제공</td>
+              <td>High Availability</td>
+            </tr>
+            <tr>
+              <td>글로벌 도달 범위</td>
+              <td>전 세계 사용자에게 서비스를 빠르게 제공</td>
+              <td>Global Reach</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="s">규모의 경제 (Economies of Scale)</h3>
+      <ul class="pts">
+        <li>대규모 인프라를 운영하는 기업이 개별적으로 인프라를 구축하는 기업보다 단위당 비용을 낮출 수 있는 현상</li>
+        <li>AWS는 다수의 고객을 대상으로 대규모 데이터센터와 인프라를 운영하여 운영 효율성과 구매 비용 측면의 이점을 확보</li>
+        <li>개별 기업이 직접 데이터센터를 구축하고 운영하는 것보다 비용 효율적인 인프라 활용 가능</li>
+      </ul>
+
+      <h3 class="s">민첩성 (Agility)</h3>
+      <ul class="pts">
+        <li>비즈니스 요구사항에 맞춰 IT 리소스를 신속하게 구축하고 변경할 수 있는 능력</li>
+        <li>물리적 서버 구매 및 설치 과정을 거치지 않고 필요한 리소스를 빠르게 프로비저닝 가능</li>
+        <li>새로운 서비스를 신속하게 개발하고 시장 변화에 빠르게 대응 가능</li>
+      </ul>
+
+      <h3 class="s">고가용성 (High Availability)</h3>
+      <ul class="pts">
+        <li>시스템 장애가 발생하더라도 서비스를 지속적으로 제공할 수 있도록 설계하는 개념</li>
+        <li>여러 Availability Zone에 리소스를 분산하여 단일 장애 지점(Single Point of Failure)을 최소화</li>
+        <li>장애 발생 시 다른 리소스로 전환하여 서비스 중단을 최소화</li>
+        <li>고가용성, 내결함성, 내구성의 상세 비교는 <a href="#ha">고가용성, 내결함성, 내구성</a> 항목 참고</li>
+      </ul>
+
+      <div class="note">
+        <strong>시험 포인트</strong>
+        <ul>
+          <li>대규모 인프라 운영으로 단위 비용 감소 → 규모의 경제</li>
+          <li>새로운 서비스를 빠르게 개발하고 배포 → 민첩성</li>
+          <li>장애 발생 시에도 서비스 지속 → 고가용성</li>
+          <li>필요한 리소스를 빠르게 생성하고 제거 → 클라우드의 유연성</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <section
+      id="cloud-cost-model"
+      data-domain="1"
+      data-level="basic"
+    >
+    
+      <h2 class="t">CapEx와 OpEx</h2>
+      <p class="tag d1">도메인 1 클라우드 개념</p>
+
+      <h3 class="s">CapEx (Capital Expenditures) · 자본 지출</h3>
+      <ul class="pts">
+        <li>기업이 장기간 사용할 자산이나 인프라를 확보하기 위해 지출하는 초기 자본 비용</li>
+        <li>대표적인 예시
+          <ul>
+            <li>물리적 서버 및 네트워크 장비 구매</li>
+            <li>데이터센터 구축 및 시설 투자</li>
+            <li>스토리지 장비 구매</li>
+          </ul>
+        </li>
+        <li>실제 사용량을 정확히 예측하기 어려운 상황에서도 사전에 인프라를 확보해야 함</li>
+      </ul>
+
+      <h3 class="s">OpEx (Operational Expenditures) · 운영 지출</h3>
+      <ul class="pts">
+        <li>서비스를 운영하고 유지하는 과정에서 지속적으로 발생하는 비용</li>
+        <li>대표적인 예시
+          <ul>
+            <li>클라우드 컴퓨팅 및 스토리지 사용료</li>
+            <li>네트워크 및 데이터 전송 비용</li>
+            <li>서비스 운영 및 유지보수 비용</li>
+          </ul>
+        </li>
+        <li>AWS에서는 사용한 리소스에 따라 비용을 지불하는 종량제 방식 활용 가능</li>
+      </ul>
+
+      <h3 class="s">CapEx와 OpEx 비교</h3>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>CapEx</th>
+              <th>OpEx</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>비용 성격</td>
+              <td>초기 자본 투자</td>
+              <td>지속적인 운영 비용</td>
+            </tr>
+            <tr>
+              <td>지출 시점</td>
+              <td>인프라 구축 및 자산 확보 시</td>
+              <td>서비스 사용 및 운영 과정</td>
+            </tr>
+            <tr>
+              <td>대표 사례</td>
+              <td>서버, 데이터센터 구매</td>
+              <td>AWS 리소스 사용료</td>
+            </tr>
+            <tr>
+              <td>비용 구조</td>
+              <td>초기 투자 부담이 큼</td>
+              <td>사용량에 따라 조정 가능</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <strong>시험 포인트</strong>
+        <ul>
+          <li>온프레미스에서 클라우드로 이전하면 대규모 초기 자본 지출(CapEx)을 줄일 수 있음</li>
+          <li>클라우드에서는 사용량에 따른 운영 지출(OpEx) 중심의 비용 구조를 활용할 수 있음</li>
+          <li>클라우드가 항상 더 저렴한 것은 아니며, 사용하지 않는 리소스를 계속 실행하면 비용이 증가할 수 있음</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <section
+      id="cloud-elasticity"
+      data-domain="1"
+      data-level="basic"
+    >
+      <h2 class="t">탄력성과 확장성</h2>
+      <p class="tag d1">도메인 1 클라우드 개념</p>
+
+      <h3 class="s">탄력성 (Elasticity)</h3>
+      <ul class="pts">
+        <li>실제 수요 변화에 따라 IT 리소스를 동적으로 증가시키거나 감소시키는 능력</li>
+        <li>수요가 증가하면 리소스를 추가하고, 수요가 감소하면 불필요한 리소스를 제거</li>
+        <li>필요한 만큼의 리소스를 사용하여 비용과 성능을 효율적으로 관리 가능</li>
+      </ul>
+
+      <h3 class="s">확장성 (Scalability)</h3>
+      <ul class="pts">
+        <li>증가하는 작업량이나 트래픽을 처리하기 위해 시스템의 처리 용량을 확대할 수 있는 능력</li>
+        <li>Scale Up: 기존 리소스의 성능을 높이는 수직 확장</li>
+        <li>Scale Out: 리소스의 개수를 늘리는 수평 확장</li>
+      </ul>
+
+      <h3 class="s">Elasticity와 Scalability 비교</h3>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>Elasticity</th>
+              <th>Scalability</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>핵심 개념</td>
+              <td>수요 변화에 맞춘 리소스 증감</td>
+              <td>시스템 처리 용량 확대</td>
+            </tr>
+            <tr>
+              <td>주요 특징</td>
+              <td>증가와 감소 모두 고려</td>
+              <td>증가하는 부하를 처리하도록 확장</td>
+            </tr>
+            <tr>
+              <td>대표 사례</td>
+              <td>트래픽 감소 시 EC2 인스턴스 자동 축소</td>
+              <td>서버를 추가하여 처리 용량 증가</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="s">사례로 이해하기</h3>
+      <ul class="pts">
+        <li>온라인 쇼핑몰에서 대규모 할인 행사가 시작되어 트래픽이 급증하는 상황</li>
+        <li>Auto Scaling을 통해 EC2 인스턴스를 추가하여 증가한 트래픽 처리</li>
+        <li>행사가 종료되어 트래픽이 감소하면 불필요한 인스턴스를 자동으로 제거</li>
+        <li>인스턴스 추가는 확장성의 사례이며, 수요에 따라 추가와 제거를 수행하는 전체 과정은 탄력성의 사례</li>
+      </ul>
+
+      <div class="note">
+        <strong>시험 포인트</strong>
+        <ul>
+          <li>수요 변화에 따라 리소스를 자동으로 늘리고 줄임 → Elasticity</li>
+          <li>증가하는 작업량을 처리하기 위해 시스템 용량 확대 → Scalability</li>
+          <li>Scale Up과 Scale Out은 Domain 3의 <a href="#scale">Scale Up과 Scale Out</a> 항목에서도 확인 가능</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <section
+      id="cloud-global"
+      data-domain="1"
+      data-level="basic"
+    >
+      <h2 class="t">AWS 글로벌 인프라의 이점</h2>
+      <p class="tag d1">도메인 1 클라우드 개념</p>
+
+      <ul class="pts">
+        <li>전 세계에 분산된 AWS 글로벌 인프라를 활용하여 여러 지역의 사용자에게 서비스 제공 가능</li>
+        <li>사용자와 가까운 위치에서 서비스를 제공하여 네트워크 지연 시간 감소</li>
+        <li>새로운 리전과 서비스를 활용하여 글로벌 시장에 신속하게 진출 가능</li>
+        <li>여러 리전 및 Availability Zone을 활용하여 재해 복구와 비즈니스 연속성 확보 가능</li>
+      </ul>
+
+      <h3 class="s">글로벌 인프라 구성 요소</h3>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>구성 요소</th>
+              <th>주요 역할</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Region</td>
+              <td>지리적으로 분리된 AWS 인프라 영역</td>
+            </tr>
+            <tr>
+              <td>Availability Zone</td>
+              <td>리전 내부에서 독립적인 장애 영역을 제공</td>
+            </tr>
+            <tr>
+              <td>Edge Location</td>
+              <td>사용자와 가까운 위치에서 콘텐츠 및 네트워크 서비스를 제공</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <strong>시험 포인트</strong>
+        <ul>
+          <li>글로벌 사용자에게 빠르게 서비스 제공 → 글로벌 인프라 활용</li>
+          <li>사용자와 가까운 위치에서 콘텐츠 제공 → Edge Location 및 CloudFront</li>
+          <li>지역적 장애에 대비 → 여러 AZ 또는 리전 활용</li>
+        </ul>
+        <p>Region, AZ, Edge Location의 구체적인 차이는 <a href="#region">AWS 글로벌 인프라</a> 항목을 참고하세요.</p>
+      </div>
+    </section>
+    <p class="group">AWS Well-Architected Framework</p>
+
+    <section
+      id="well-architected"
+      data-domain="1"
+      data-level="basic"
+    >
+      <h2 class="t">AWS Well-Architected Framework</h2>
+      <p class="tag d1">도메인 1 클라우드 개념</p>
+
+      <h3 class="s">Framework의 목적</h3>
+      <ul class="pts">
+        <li>AWS 클라우드에서 워크로드를 설계하고 운영하기 위한 모범 사례와 설계 원칙을 제공하는 프레임워크</li>
+        <li>아키텍처의 설계 품질을 평가하고 개선이 필요한 영역을 식별</li>
+        <li>보안, 안정성, 성능, 비용 및 지속 가능성을 고려한 시스템 설계 지원</li>
+        <li>워크로드를 지속적으로 검토하고 개선하도록 지원</li>
+      </ul>
+
+      <h3 class="s">Well-Architected Framework 6개 기둥</h3>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>기둥</th>
+              <th>핵심 목적</th>
+              <th>대표 키워드</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Operational Excellence</td>
+              <td>효과적인 운영과 지속적인 개선</td>
+              <td>자동화, 모니터링, 프로세스 개선</td>
+            </tr>
+            <tr>
+              <td>Security</td>
+              <td>시스템과 데이터 보호</td>
+              <td>IAM, 암호화, 접근 제어</td>
+            </tr>
+            <tr>
+              <td>Reliability</td>
+              <td>장애 대응 및 복구 능력 확보</td>
+              <td>고가용성, 장애 복구, 내결함성</td>
+            </tr>
+            <tr>
+              <td>Performance Efficiency</td>
+              <td>컴퓨팅 자원의 효율적인 활용</td>
+              <td>성능 최적화, 적절한 리소스 선택</td>
+            </tr>
+            <tr>
+              <td>Cost Optimization</td>
+              <td>비용 대비 비즈니스 가치 극대화</td>
+              <td>라이트사이징, 비용 모니터링</td>
+            </tr>
+            <tr>
+              <td>Sustainability</td>
+              <td>에너지 및 자원 소비 최소화</td>
+              <td>에너지 효율, 탄소 발자국 감소</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="s">각 기둥의 핵심 특징</h3>
+
+      <h3 class="s">① Operational Excellence (운영 우수성)</h3>
+      <ul class="pts">
+        <li>시스템을 효과적으로 운영하고 운영 절차를 지속적으로 개선</li>
+        <li>운영 자동화, 모니터링, 이벤트 관리, 지속적인 개선</li>
+      </ul>
+
+      <h3 class="s">② Security (보안)</h3>
+      <ul class="pts">
+        <li>시스템과 데이터를 보안 위협 및 무단 접근으로부터 보호</li>
+        <li>IAM, 최소 권한 원칙, 암호화, 위협 탐지, 보안 사고 대응</li>
+      </ul>
+
+      <h3 class="s">③ Reliability (신뢰성)</h3>
+      <ul class="pts">
+        <li>시스템이 정상적으로 작동하도록 유지하고 장애 발생 시 복구</li>
+        <li>여러 AZ에 리소스 분산, 자동 복구, 백업 및 복구, 장애 격리</li>
+      </ul>
+
+      <h3 class="s">④ Performance Efficiency (성능 효율성)</h3>
+      <ul class="pts">
+        <li>요구되는 성능을 충족하면서 리소스를 효율적으로 활용</li>
+        <li>적절한 컴퓨팅 및 데이터베이스 선택, 캐싱, 성능 모니터링</li>
+      </ul>
+
+      <h3 class="s">⑤ Cost Optimization (비용 최적화)</h3>
+      <ul class="pts">
+        <li>불필요한 지출을 줄이고 비용 대비 최대의 비즈니스 가치 창출</li>
+        <li>사용하지 않는 리소스 제거, 라이트사이징, 비용 모니터링</li>
+      </ul>
+
+      <h3 class="s">⑥ Sustainability (지속 가능성)</h3>
+      <ul class="pts">
+        <li>클라우드 워크로드의 에너지 소비와 환경적 영향을 최소화</li>
+        <li>에너지 효율적인 리소스 활용, 불필요한 컴퓨팅 자원 제거</li>
+      </ul>
+
+      <h3 class="s">혼동하기 쉬운 기둥 비교</h3>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>상황</th>
+              <th>해당 기둥</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>운영 절차를 자동화하고 지속적으로 개선</td>
+              <td>Operational Excellence</td>
+            </tr>
+            <tr>
+              <td>데이터 암호화 및 최소 권한 접근 제어</td>
+              <td>Security</td>
+            </tr>
+            <tr>
+              <td>장애 발생 시 자동 복구 및 서비스 지속</td>
+              <td>Reliability</td>
+            </tr>
+            <tr>
+              <td>시스템 처리 성능 개선</td>
+              <td>Performance Efficiency</td>
+            </tr>
+            <tr>
+              <td>불필요한 서버를 제거하여 비용 절감</td>
+              <td>Cost Optimization</td>
+            </tr>
+            <tr>
+              <td>에너지 소비와 탄소 배출 감소</td>
+              <td>Sustainability</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <strong>시험 포인트</strong>
+        <ul>
+          <li>6개 기둥의 명칭과 핵심 목적을 모두 구분할 수 있어야 함</li>
+          <li>Reliability와 Operational Excellence를 혼동하지 않도록 주의</li>
+          <li>Cost Optimization과 Performance Efficiency는 비용과 성능이라는 서로 다른 목표에 초점</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <section
+      id="well-architected-tool"
+      data-domain="1"
+      data-level="basic"
+    >
+      <h2 class="t">AWS Well-Architected Tool</h2>
+      <p class="tag d1">도메인 1 클라우드 개념</p>
+
+      <ul class="pts">
+        <li>Well-Architected Framework를 기반으로 AWS 워크로드를 검토하는 도구</li>
+        <li>워크로드의 아키텍처를 6개 기둥의 모범 사례와 비교하여 평가</li>
+        <li>설계상 위험과 개선이 필요한 영역을 식별</li>
+        <li>워크로드의 개선 사항을 추적하고 지속적인 아키텍처 개선 지원</li>
+      </ul>
+
+      <div class="note">
+        <strong>시험 포인트</strong>
+        <p>Well-Architected Framework가 설계 원칙과 모범 사례를 제공한다면, Well-Architected Tool은 이를 활용하여 실제 워크로드를 검토하는 도구입니다.</p>
+      </div>
+    </section>
+
+        <p class="group">AWS Cloud Adoption Framework</p>
+
+    <section
+      id="caf-overview"
+      data-domain="1"
+      data-level="basic"
+    >
+      <h2 class="t">AWS Cloud Adoption Framework (AWS CAF)</h2>
+      <p class="tag d1">도메인 1 클라우드 개념</p>
+
+      <h3 class="s">CAF의 목적</h3>
+      <ul class="pts">
+        <li>기업이 클라우드를 성공적으로 도입하고 디지털 전환을 추진하도록 지원하는 프레임워크</li>
+        <li>조직의 클라우드 도입 준비 상태를 평가하고 필요한 역량과 개선 영역을 식별</li>
+        <li>클라우드 도입 로드맵을 수립하고 조직적·기술적 변화 지원</li>
+      </ul>
+
+      <h3 class="s">CAF를 통한 주요 비즈니스 성과</h3>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>성과</th>
+              <th>설명</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>비즈니스 위험 감소</td>
+              <td>클라우드 도입과 조직 변화 과정에서 발생하는 위험 관리</td>
+            </tr>
+            <tr>
+              <td>ESG 성과 개선</td>
+              <td>환경·사회·지배구조 측면의 지속 가능성 향상</td>
+            </tr>
+            <tr>
+              <td>매출 증가</td>
+              <td>새로운 비즈니스 기회와 서비스 출시를 통한 성장</td>
+            </tr>
+            <tr>
+              <td>운영 효율성 향상</td>
+              <td>업무 및 IT 운영 프로세스 개선</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <strong>시험 포인트</strong>
+        <p>CAF는 개별 AWS 서비스의 아키텍처를 설계하는 프레임워크가 아니라, 기업의 클라우드 도입과 디지털 전환을 지원하는 프레임워크입니다.</p>
+      </div>
+    </section>
+
+
+    <section
+      id="caf-perspectives"
+      data-domain="1"
+      data-level="basic"
+    >
+      <h2 class="t">AWS CAF 6가지 관점 (Perspectives)</h2>
+      <p class="tag d1">도메인 1 클라우드 개념</p>
+
+      <h3 class="s">6가지 관점의 구성</h3>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>관점</th>
+              <th>핵심 역할</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="3">비즈니스 역량</td>
+              <td>Business</td>
+              <td>비즈니스 전략과 클라우드 투자 연계</td>
+            </tr>
+            <tr>
+              <td>People</td>
+              <td>조직 구성원과 문화 변화</td>
+            </tr>
+            <tr>
+              <td>Governance</td>
+              <td>위험, 비용, 규정 준수 및 통제</td>
+            </tr>
+            <tr>
+              <td rowspan="3">기술 역량</td>
+              <td>Platform</td>
+              <td>클라우드 인프라 및 애플리케이션 구축</td>
+            </tr>
+            <tr>
+              <td>Security</td>
+              <td>클라우드 환경의 보안 확보</td>
+            </tr>
+            <tr>
+              <td>Operations</td>
+              <td>클라우드 서비스의 안정적인 운영</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="s">① Business (비즈니스)</h3>
+      <ul class="pts">
+        <li>클라우드 투자가 기업의 비즈니스 목표와 전략에 부합하도록 지원</li>
+        <li>주요 내용: ROI 측정, 신규 비즈니스 기회 발굴, 가치 창출</li>
+        <li>주요 이해관계자: CEO, CFO, 비즈니스 관리자, 전략 기획자</li>
+      </ul>
+
+      <h3 class="s">② People (사람)</h3>
+      <ul class="pts">
+        <li>조직 구성원이 클라우드 환경에 적응하고 필요한 역량을 확보하도록 지원</li>
+        <li>주요 내용: 클라우드 교육, 역량 강화, 변화 관리, 애자일 문화 정착</li>
+        <li>주요 이해관계자: HR 담당자, 교육 책임자, 조직 변화 관리자</li>
+      </ul>
+
+      <h3 class="s">③ Governance (거버넌스)</h3>
+      <ul class="pts">
+        <li>클라우드 도입 과정의 위험을 통제하고 비즈니스 가치를 극대화하도록 지원</li>
+        <li>주요 내용: 비용 관리, 위험 관리, 규정 준수, 예산 및 프로젝트 관리</li>
+        <li>주요 이해관계자: CIO, CFO, 리스크 및 컴플라이언스 관리자</li>
+      </ul>
+
+      <h3 class="s">④ Platform (플랫폼)</h3>
+      <ul class="pts">
+        <li>클라우드 인프라와 애플리케이션 플랫폼을 설계하고 구축</li>
+        <li>주요 내용: 아키텍처 설계, 인프라 구축, 애플리케이션 현대화, CI/CD</li>
+        <li>주요 이해관계자: CTO, 클라우드 아키텍트, 인프라 엔지니어, 개발자</li>
+      </ul>
+
+      <h3 class="s">⑤ Security (보안)</h3>
+      <ul class="pts">
+        <li>클라우드 환경의 데이터와 시스템을 보호</li>
+        <li>주요 내용: IAM, 데이터 암호화, 위협 탐지, 취약점 관리, 사고 대응</li>
+        <li>주요 이해관계자: CISO, 보안 엔지니어, 보안 아키텍트</li>
+      </ul>
+
+      <h3 class="s">⑥ Operations (운영)</h3>
+      <ul class="pts">
+        <li>클라우드 서비스를 안정적으로 운영하고 지속적으로 관리</li>
+        <li>주요 내용: 모니터링, 이벤트 관리, 패치 관리, 성능 및 장애 대응</li>
+        <li>주요 이해관계자: IT 운영 리더, SRE, 서비스 데스크 담당자</li>
+      </ul>
+
+      <h3 class="s">혼동하기 쉬운 관점 비교</h3>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>상황</th>
+              <th>관점</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>클라우드 투자의 비즈니스 가치와 ROI 평가</td>
+              <td>Business</td>
+            </tr>
+            <tr>
+              <td>직원 교육과 조직 문화 변화</td>
+              <td>People</td>
+            </tr>
+            <tr>
+              <td>비용, 위험, 규정 준수 통제</td>
+              <td>Governance</td>
+            </tr>
+            <tr>
+              <td>클라우드 인프라 및 애플리케이션 구축</td>
+              <td>Platform</td>
+            </tr>
+            <tr>
+              <td>데이터 암호화와 접근 권한 관리</td>
+              <td>Security</td>
+            </tr>
+            <tr>
+              <td>시스템 모니터링과 장애 대응</td>
+              <td>Operations</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <strong>시험 포인트</strong>
+        <ul>
+          <li>CAF는 6개 관점의 명칭과 역할을 구분하는 것이 중요</li>
+          <li>Business, People, Governance는 비즈니스 역량에 해당</li>
+          <li>Platform, Security, Operations는 기술 역량에 해당</li>
+          <li>비용 통제는 Governance, 실제 시스템 운영은 Operations와 연결</li>
+        </ul>
+      </div>
+    </section>
+
+        <p class="group">클라우드 마이그레이션</p>
+
+    <section
+      id="migration-overview"
+      data-domain="1"
+      data-level="basic"
+    >
+      <h2 class="t">클라우드 마이그레이션 개요</h2>
+      <p class="tag d1">도메인 1 클라우드 개념</p>
+
+      <ul class="pts">
+        <li>기존 온프레미스 또는 다른 환경에서 운영하던 애플리케이션, 데이터, IT 인프라를 AWS Cloud로 이전하는 과정</li>
+        <li>클라우드의 확장성, 유연성, 글로벌 인프라 및 다양한 관리형 서비스를 활용하기 위한 목적</li>
+        <li>기존 인프라 운영 부담을 줄이고 서비스 현대화 및 비즈니스 민첩성 향상 가능</li>
+      </ul>
+
+      <h3 class="s">주요 마이그레이션 전략</h3>
+      <ul class="pts">
+        <li>기존 시스템의 구조와 비즈니스 요구사항에 따라 적절한 마이그레이션 전략 선택</li>
+        <li>모든 시스템을 동일한 방식으로 이전할 필요는 없으며, 시스템별로 서로 다른 전략을 적용할 수 있음</li>
+      </ul>
+    </section>
+
+
+    <section
+      id="migration-7r"
+      data-domain="1"
+      data-level="basic"
+    >
+      <h2 class="t">7R 마이그레이션 전략</h2>
+      <p class="tag d1">도메인 1 클라우드 개념</p>
+
+      <h3 class="s">7R 전략 개요</h3>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>전략</th>
+              <th>의미</th>
+              <th>핵심 특징</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Rehost</td>
+              <td>재호스팅</td>
+              <td>기존 시스템을 거의 변경하지 않고 이전</td>
+            </tr>
+            <tr>
+              <td>Replatform</td>
+              <td>플랫폼 변경</td>
+              <td>일부 최적화를 적용하여 이전</td>
+            </tr>
+            <tr>
+              <td>Refactor / Re-architect</td>
+              <td>재설계</td>
+              <td>애플리케이션 구조를 변경하거나 재설계</td>
+            </tr>
+            <tr>
+              <td>Repurchase</td>
+              <td>재구매</td>
+              <td>기존 소프트웨어를 다른 제품이나 SaaS로 대체</td>
+            </tr>
+            <tr>
+              <td>Relocate</td>
+              <td>재배치</td>
+              <td>기존 인프라를 큰 변경 없이 다른 환경으로 이동</td>
+            </tr>
+            <tr>
+              <td>Retain</td>
+              <td>유지</td>
+              <td>기존 환경을 계속 사용</td>
+            </tr>
+            <tr>
+              <td>Retire</td>
+              <td>폐기</td>
+              <td>더 이상 필요하지 않은 시스템 종료</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="s">전략별 적용 사례</h3>
+
+      <ul class="pts">
+        <li><strong>Rehost (Lift and Shift)</strong>
+          <ul>
+            <li>기존 시스템의 구조를 거의 변경하지 않고 AWS로 이전</li>
+            <li>예시: 온프레미스 서버에서 운영하던 애플리케이션을 EC2로 이전</li>
+          </ul>
+        </li>
+
+        <li><strong>Replatform</strong>
+          <ul>
+            <li>기존 애플리케이션의 핵심 구조를 유지하면서 일부 구성 요소 최적화</li>
+            <li>예시: 기존 데이터베이스를 Amazon RDS로 이전</li>
+          </ul>
+        </li>
+
+        <li><strong>Refactor / Re-architect</strong>
+          <ul>
+            <li>클라우드의 이점을 최대한 활용하도록 애플리케이션 구조 재설계</li>
+            <li>예시: 모놀리식 애플리케이션을 마이크로서비스 또는 서버리스 구조로 변경</li>
+          </ul>
+        </li>
+
+        <li><strong>Repurchase</strong>
+          <ul>
+            <li>기존 소프트웨어를 다른 제품이나 SaaS 솔루션으로 교체</li>
+            <li>예시: 자체 CRM 시스템을 SaaS 기반 CRM으로 교체</li>
+          </ul>
+        </li>
+
+        <li><strong>Relocate</strong>
+          <ul>
+            <li>기존 인프라 환경을 큰 변경 없이 다른 환경으로 이동</li>
+            <li>예시: VMware 기반 환경을 AWS VMware Cloud 환경으로 이전</li>
+          </ul>
+        </li>
+
+        <li><strong>Retain</strong>
+          <ul>
+            <li>기술적 또는 규제적 제약으로 인해 기존 시스템을 유지</li>
+            <li>예시: 특정 규정으로 인해 온프레미스에 남겨야 하는 시스템</li>
+          </ul>
+        </li>
+
+        <li><strong>Retire</strong>
+          <ul>
+            <li>더 이상 필요하지 않은 시스템을 종료</li>
+            <li>예시: 사용하지 않는 레거시 애플리케이션 폐기</li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="note">
+        <strong>시험 포인트</strong>
+        <ul>
+          <li>거의 변경하지 않고 이전 → Rehost</li>
+          <li>일부 최적화를 적용하여 이전 → Replatform</li>
+          <li>클라우드 네이티브 구조로 재설계 → Refactor</li>
+          <li>기존 소프트웨어를 SaaS로 대체 → Repurchase</li>
+          <li>기존 환경을 유지 → Retain</li>
+          <li>사용하지 않는 시스템 종료 → Retire</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <section
+      id="migration-database"
+      data-domain="1"
+      data-level="basic"
+    >
+      <h2 class="t">데이터베이스 복제와 AWS DMS</h2>
+      <p class="tag d1">도메인 1 클라우드 개념</p>
+
+      <h3 class="s">데이터베이스 복제 (Database Replication)</h3>
+      <ul class="pts">
+        <li>기존 데이터베이스의 데이터를 새로운 데이터베이스 환경으로 복제하는 방식</li>
+        <li>기존 시스템과 신규 시스템 간 데이터를 동기화하여 이전 과정의 데이터 손실 및 서비스 중단을 최소화</li>
+        <li>초기 데이터 복사 이후 변경된 데이터를 지속적으로 복제하는 방식 활용 가능</li>
+      </ul>
+
+      <h3 class="s">AWS Database Migration Service (AWS DMS)</h3>
+      <ul class="pts">
+        <li>데이터베이스를 AWS로 이전하거나 데이터베이스 간 데이터를 복제하도록 지원하는 관리형 서비스</li>
+        <li>서로 다른 데이터베이스 엔진 간 마이그레이션 지원</li>
+        <li>지속적인 데이터 복제(CDC)를 활용하여 이전 과정의 서비스 중단 최소화 가능</li>
+      </ul>
+
+      <div class="note">
+        <strong>시험 포인트</strong>
+        <p>기존 데이터베이스를 AWS로 이전하면서 서비스 중단 시간을 최소화해야 하는 상황이라면 데이터베이스 복제와 AWS DMS를 연결해서 생각하세요.</p>
+      </div>
+    </section>
+
+
+    <section
+      id="snow-family"
+      data-domain="1"
+      data-level="basic"
+    >
+      <h2 class="t">AWS Snow Family</h2>
+      <p class="tag d1">도메인 1 클라우드 개념</p>
+
+      <h3 class="s">Snow Family의 목적</h3>
+      <ul class="pts">
+        <li>네트워크를 통한 데이터 전송이 어렵거나 제한적인 환경에서 물리적 장치를 활용하여 데이터를 이전하거나 엣지 컴퓨팅을 수행하도록 설계된 제품군</li>
+        <li>대용량 데이터의 물리적 이전 및 네트워크 연결이 제한된 원격지에서의 데이터 처리에 활용</li>
+      </ul>
+
+      <h3 class="s">기존 Snow Family 장비의 역할</h3>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>장비</th>
+              <th>기존 주요 용도</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Snowcone</td>
+              <td>소규모 데이터 전송 및 엣지 컴퓨팅</td>
+            </tr>
+            <tr>
+              <td>Snowball Edge Storage Optimized</td>
+              <td>대용량 데이터 저장 및 이전</td>
+            </tr>
+            <tr>
+              <td>Snowball Edge Compute Optimized</td>
+              <td>데이터 이전과 현장 컴퓨팅</td>
+            </tr>
+            <tr>
+              <td>Snowmobile</td>
+              <td>초대용량 데이터센터 이전</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="s">Snowball Edge의 특징</h3>
+      <ul class="pts">
+        <li>데이터 저장 및 이전뿐 아니라 장비 자체에서 컴퓨팅 작업 수행 가능</li>
+        <li>네트워크 연결이 제한된 환경에서 데이터 처리 및 분석 가능</li>
+        <li>기존 Snowball Edge는 EC2 인스턴스 실행 등 엣지 컴퓨팅 기능 지원</li>
+      </ul>
+
+      <h3 class="s">최신 서비스 제공 현황</h3>
+      <div class="note">
+        <strong>중요: 신규 고객 대상 제공 제한</strong>
+        <ul>
+          <li>2025년 11월 7일부터 AWS Snowball Edge는 신규 고객에게 제공되지 않음</li>
+          <li>기존 고객은 기존 서비스 이용을 계속할 수 있음</li>
+          <li>Snowcone 및 이전 세대 장비도 신규 제공이 중단된 상태</li>
+          <li>AWS는 기존 Snow Family 사용 사례에 대한 대안을 안내하고 있음</li>
+        </ul>
+      </div>
+
+      <h3 class="s">현재 검토할 수 있는 대안</h3>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>기존 목적</th>
+              <th>대안</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>온라인 데이터 전송</td>
+              <td>AWS DataSync</td>
+            </tr>
+            <tr>
+              <td>물리적 데이터 전송</td>
+              <td>AWS Data Transfer Terminal</td>
+            </tr>
+            <tr>
+              <td>엣지 컴퓨팅</td>
+              <td>AWS Outposts</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <strong>시험 포인트</strong>
+        <ul>
+          <li>네트워크 연결이 제한된 환경에서 물리적 장치를 활용한 데이터 이전 → Snow Family의 기존 목적</li>
+          <li>장비 자체에서 컴퓨팅 작업 수행 → Snowball Edge</li>
+          <li>세부 장비 용량과 과거 모델별 사양은 암기 우선순위가 낮음</li>
+          <li>현재 신규 고객에게 제공되지 않는다는 점을 과거 장비의 사양과 구분</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <section
+      id="migration-resources"
+      data-domain="1"
+      data-level="basic"
+    >
+      <h2 class="t">AWS 마이그레이션 지원 리소스</h2>
+      <p class="tag d1">도메인 1 클라우드 개념</p>
+
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>서비스</th>
+              <th>주요 역할</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>AWS Migration Hub</td>
+              <td>마이그레이션 진행 상황을 중앙에서 추적</td>
+            </tr>
+            <tr>
+              <td>AWS DMS</td>
+              <td>데이터베이스 마이그레이션 및 복제</td>
+            </tr>
+            <tr>
+              <td>AWS DataSync</td>
+              <td>온라인 데이터 전송</td>
+            </tr>
+            <tr>
+              <td>AWS Application Discovery Service</td>
+              <td>기존 IT 환경의 서버 및 애플리케이션 정보 수집</td>
+            </tr>
+            <tr>
+              <td>AWS Application Migration Service</td>
+              <td>서버 마이그레이션 지원</td>
+            </tr>
+            <tr>
+              <td>AWS Prescriptive Guidance</td>
+              <td>클라우드 이전 및 현대화 관련 지침 제공</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <strong>시험 포인트</strong>
+        <p>서비스별 상세 설정보다는 대표적인 목적을 구분하는 수준으로 학습하세요.</p>
+      </div>
+    </section>
+
+    <p class="group">클라우드 경제학</p>
+
+    <section
+      id="cloud-tco"
+      data-domain="1"
+      data-level="basic"
+    >
+      <h2 class="t">TCO와 클라우드 비용 구조</h2>
+      <p class="tag d1">도메인 1 클라우드 개념</p>
+
+      <h3 class="s">TCO (Total Cost of Ownership)</h3>
+      <ul class="pts">
+        <li>특정 IT 시스템이나 인프라를 소유하고 운영하는 데 발생하는 전체 비용</li>
+        <li>직접적인 장비 구매 비용뿐 아니라 운영, 유지보수, 시설 및 인력 비용 등을 포함</li>
+        <li>온프레미스와 클라우드 환경의 경제성을 비교하는 데 활용</li>
+      </ul>
+
+      <h3 class="s">온프레미스 환경의 주요 비용</h3>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>비용 항목</th>
+              <th>내용</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>하드웨어</td>
+              <td>서버, 스토리지, 네트워크 장비 구매</td>
+            </tr>
+            <tr>
+              <td>시설</td>
+              <td>데이터센터 구축 및 임대</td>
+            </tr>
+            <tr>
+              <td>전력 및 냉각</td>
+              <td>서버와 데이터센터 운영에 필요한 전력 및 냉각</td>
+            </tr>
+            <tr>
+              <td>인력</td>
+              <td>시스템 관리 및 유지보수 인력</td>
+            </tr>
+            <tr>
+              <td>유지보수</td>
+              <td>장비 수리, 교체 및 업그레이드</td>
+            </tr>
+            <tr>
+              <td>라이선스</td>
+              <td>운영체제 및 소프트웨어 라이선스</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="s">클라우드 환경의 주요 비용</h3>
+      <ul class="pts">
+        <li>컴퓨팅 리소스 사용료</li>
+        <li>스토리지 사용료</li>
+        <li>네트워크 및 데이터 전송 비용</li>
+        <li>데이터베이스 및 기타 관리형 서비스 이용료</li>
+      </ul>
+
+      <div class="note">
+        <strong>시험 포인트</strong>
+        <p>TCO는 서버 구매 비용만 비교하는 것이 아니라 전력, 냉각, 데이터센터 시설, 유지보수 및 인력 등 전체 소유 비용을 비교하는 개념입니다.</p>
+      </div>
+    </section>
+
+
+    <section
+      id="cloud-fixed-variable"
+      data-domain="1"
+      data-level="basic"
+    >
+      <h2 class="t">고정 비용과 가변 비용</h2>
+      <p class="tag d1">도메인 1 클라우드 개념</p>
+
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>고정 비용 (Fixed Costs)</th>
+              <th>가변 비용 (Variable Costs)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>의미</td>
+              <td>사용량과 관계없이 일정하게 발생하는 비용</td>
+              <td>사용량에 따라 변하는 비용</td>
+            </tr>
+            <tr>
+              <td>특징</td>
+              <td>사전에 일정 비용 발생</td>
+              <td>실제 사용량에 따라 비용 변동</td>
+            </tr>
+            <tr>
+              <td>예시</td>
+              <td>데이터센터 임대료, 서버 구매 비용</td>
+              <td>EC2 사용료, S3 저장 비용</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul class="pts">
+        <li>온프레미스 환경은 인프라를 사전에 구축해야 하므로 고정 비용의 비중이 큼</li>
+        <li>클라우드 환경은 실제 사용량에 따라 비용을 지불하는 가변 비용 중심의 구조 활용 가능</li>
+        <li>가변 비용은 사용량이 증가하면 비용도 증가하므로 리소스 사용량 관리가 중요</li>
+      </ul>
+
+      <div class="note">
+        <strong>시험 포인트</strong>
+        <p>클라우드 전환을 통해 초기 고정 비용을 줄이고 실제 사용량에 따라 비용을 지불할 수 있다는 점이 핵심입니다.</p>
+      </div>
+    </section>
+
+
+    <section
+      id="cloud-licensing"
+      data-domain="1"
+      data-level="basic"
+    >
+      <h2 class="t">BYOL과 License Included</h2>
+      <p class="tag d1">도메인 1 클라우드 개념</p>
+
+      <h3 class="s">BYOL (Bring Your Own License)</h3>
+      <ul class="pts">
+        <li>기업이 기존에 보유한 소프트웨어 라이선스를 AWS 환경에서도 사용하는 방식</li>
+        <li>기존 라이선스 투자 활용 가능</li>
+        <li>라이선스 계약 및 사용 조건에 따라 적용 가능 여부가 달라질 수 있음</li>
+      </ul>
+
+      <h3 class="s">License Included</h3>
+      <ul class="pts">
+        <li>소프트웨어 라이선스 비용이 서비스 요금에 포함된 방식</li>
+        <li>별도로 라이선스를 구매하거나 관리해야 하는 부담 감소</li>
+        <li>사용료에 소프트웨어 라이선스 비용이 포함됨</li>
+      </ul>
+
+      <h3 class="s">비교</h3>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>BYOL</th>
+              <th>License Included</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>라이선스</td>
+              <td>기존 보유 라이선스 활용</td>
+              <td>서비스 요금에 포함</td>
+            </tr>
+            <tr>
+              <td>장점</td>
+              <td>기존 라이선스 투자 활용</td>
+              <td>라이선스 관리 편리</td>
+            </tr>
+            <tr>
+              <td>주의 사항</td>
+              <td>라이선스 조건 확인 필요</td>
+              <td>요금에 라이선스 비용 포함</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <strong>시험 포인트</strong>
+        <ul>
+          <li>기존 라이선스를 보유하고 이를 활용하려는 경우 → BYOL</li>
+          <li>라이선스가 포함된 서비스를 이용하려는 경우 → License Included</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <section
+      id="cloud-rightsizing"
+      data-domain="1"
+      data-level="basic"
+    >
+      <h2 class="t">라이트사이징 (Rightsizing)</h2>
+      <p class="tag d1">도메인 1 클라우드 개념</p>
+
+      <ul class="pts">
+        <li>실제 워크로드의 요구사항과 사용량에 적합한 리소스의 크기와 유형을 선택하여 비용과 성능을 최적화하는 과정</li>
+        <li>과도하게 할당된 리소스를 축소하여 불필요한 비용 절감</li>
+        <li>부족한 리소스는 적절하게 확장하여 요구 성능 충족</li>
+        <li>CPU, 메모리, 네트워크 등 실제 사용량과 워크로드 특성을 고려하여 판단</li>
+      </ul>
+
+      <h3 class="s">라이트사이징 사례</h3>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>상황</th>
+              <th>적절한 조치</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CPU 및 메모리 사용량이 지속적으로 낮음</td>
+              <td>더 작은 인스턴스 유형 검토</td>
+            </tr>
+            <tr>
+              <td>리소스 부족으로 성능 저하 발생</td>
+              <td>적절한 인스턴스 유형으로 확장</td>
+            </tr>
+            <tr>
+              <td>사용하지 않는 리소스가 계속 실행 중</td>
+              <td>불필요한 리소스 중지 또는 제거</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <strong>시험 포인트</strong>
+        <p>Rightsizing은 무조건 작은 리소스를 선택하는 것이 아니라 요구되는 성능을 충족하면서 비용을 최적화하는 개념입니다.</p>
+      </div>
+    </section>
+
+
+    <section
+      id="cloud-automation"
+      data-domain="1"
+      data-level="basic"
+    >
+      <h2 class="t">자동화를 통한 비용 절감</h2>
+      <p class="tag d1">도메인 1 클라우드 개념</p>
+
+      <h3 class="s">자동화의 이점</h3>
+      <ul class="pts">
+        <li>반복적인 운영 작업을 자동화하여 인력 및 관리 부담 감소</li>
+        <li>불필요한 리소스 사용을 줄여 운영 비용 절감</li>
+        <li>리소스 프로비저닝과 확장·축소를 자동으로 수행하여 운영 효율성 향상</li>
+        <li>수동 작업으로 인한 오류와 관리 부담 감소</li>
+      </ul>
+
+      <h3 class="s">자동화 사례</h3>
+      <ul class="pts">
+        <li>업무 시간에만 필요한 개발 서버를 업무 종료 후 자동 중지</li>
+        <li>Auto Scaling을 활용하여 트래픽에 따라 EC2 인스턴스 수 조절</li>
+        <li>Infrastructure as Code를 활용하여 인프라 배포 자동화</li>
+        <li>반복적인 관리 작업과 운영 절차 자동화</li>
+      </ul>
+
+      <div class="note">
+        <strong>시험 포인트</strong>
+        <p>자동화는 운영 인력의 부담을 줄이는 것뿐 아니라 리소스 사용을 효율화하여 비용을 절감하는 데도 기여합니다.</p>
+      </div>
+    </section>
+
+        <p class="group">클라우드 서비스 및 배포 모델</p>
+
+    <section
+      id="cloud-service-model"
+      data-domain="1"
+      data-level="basic"
+    >
+      <h2 class="t">클라우드 서비스 모델 (IaaS, PaaS, SaaS)</h2>
+      <p class="tag d1">도메인 1 클라우드 개념</p>
+
+      <h3 class="s">IaaS (Infrastructure as a Service)</h3>
+      <ul class="pts">
+        <li>가상화된 컴퓨팅, 스토리지, 네트워크 등 IT 인프라를 서비스 형태로 제공</li>
+        <li>사용자는 운영체제, 애플리케이션 및 데이터 등을 관리</li>
+        <li>대표 예시: Amazon EC2</li>
+      </ul>
+
+      <h3 class="s">PaaS (Platform as a Service)</h3>
+      <ul class="pts">
+        <li>애플리케이션 개발 및 실행에 필요한 플랫폼을 서비스 형태로 제공</li>
+        <li>사용자는 인프라 관리 부담을 줄이고 애플리케이션 개발에 집중 가능</li>
+        <li>대표 예시: AWS Elastic Beanstalk</li>
+      </ul>
+
+      <h3 class="s">SaaS (Software as a Service)</h3>
+      <ul class="pts">
+        <li>완성된 소프트웨어를 인터넷을 통해 서비스 형태로 제공</li>
+        <li>사용자는 소프트웨어를 직접 설치하고 관리하는 부담을 줄일 수 있음</li>
+        <li>대표 예시: Salesforce, Microsoft 365</li>
+      </ul>
+
+      <h3 class="s">서비스 모델 비교</h3>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>IaaS</th>
+              <th>PaaS</th>
+              <th>SaaS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>제공 대상</td>
+              <td>IT 인프라</td>
+              <td>개발 플랫폼</td>
+              <td>완성된 소프트웨어</td>
+            </tr>
+            <tr>
+              <td>사용자 관리 범위</td>
+              <td>상대적으로 넓음</td>
+              <td>중간</td>
+              <td>상대적으로 좁음</td>
+            </tr>
+            <tr>
+              <td>대표 사용자</td>
+              <td>인프라 관리자</td>
+              <td>개발자</td>
+              <td>일반 사용자</td>
+            </tr>
+            <tr>
+              <td>대표 예시</td>
+              <td>EC2</td>
+              <td>Elastic Beanstalk</td>
+              <td>Salesforce</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <strong>시험 포인트</strong>
+        <p>IaaS에서 SaaS로 갈수록 일반적으로 사용자가 직접 관리해야 하는 인프라 및 소프트웨어 영역이 줄어듭니다.</p>
+      </div>
+    </section>
+
+
+    <section
+      id="cloud-deployment-model"
+      data-domain="1"
+      data-level="basic"
+    >
+      <h2 class="t">클라우드 배포 모델</h2>
+      <p class="tag d1">도메인 1 클라우드 개념</p>
+
+      <h3 class="s">Public Cloud</h3>
+      <ul class="pts">
+        <li>클라우드 서비스 제공업체가 운영하는 인프라를 여러 고객이 공유하여 사용하는 모델</li>
+        <li>사용자는 필요한 리소스를 서비스 형태로 이용</li>
+        <li>예시: AWS, Microsoft Azure</li>
+      </ul>
+
+      <h3 class="s">Private Cloud</h3>
+      <ul class="pts">
+        <li>특정 조직만 사용할 수 있도록 구축된 전용 클라우드 환경</li>
+        <li>조직의 요구사항에 맞춰 환경을 구성할 수 있음</li>
+        <li>조직이 직접 운영하거나 외부 업체에 운영을 위탁할 수 있음</li>
+      </ul>
+
+      <h3 class="s">Hybrid Cloud</h3>
+      <ul class="pts">
+        <li>온프레미스 환경과 클라우드 환경을 결합하여 사용하는 모델</li>
+        <li>기존 시스템을 유지하면서 일부 워크로드를 클라우드로 이전할 수 있음</li>
+        <li>예시: 민감한 데이터는 온프레미스에 보관하고 웹 애플리케이션은 AWS에서 운영</li>
+      </ul>
+
+      <h3 class="s">Multi-cloud</h3>
+      <ul class="pts">
+        <li>여러 클라우드 서비스 제공업체의 서비스를 함께 활용하는 전략</li>
+        <li>예시: AWS와 Microsoft Azure를 함께 사용하는 환경</li>
+      </ul>
+
+      <h3 class="s">배포 모델 비교</h3>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>모델</th>
+              <th>핵심 특징</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Public Cloud</td>
+              <td>클라우드 제공업체의 공용 인프라 활용</td>
+            </tr>
+            <tr>
+              <td>Private Cloud</td>
+              <td>특정 조직 전용 클라우드 환경</td>
+            </tr>
+            <tr>
+              <td>Hybrid Cloud</td>
+              <td>온프레미스와 클라우드 결합</td>
+            </tr>
+            <tr>
+              <td>Multi-cloud</td>
+              <td>여러 클라우드 제공업체 활용</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <strong>시험 포인트</strong>
+        <ul>
+          <li>온프레미스와 클라우드를 결합 → Hybrid Cloud</li>
+          <li>여러 클라우드 제공업체를 함께 활용 → Multi-cloud</li>
+          <li>특정 조직만 사용하는 전용 환경 → Private Cloud</li>
+        </ul>
+      </div>
+    </section>
 
     <p class="group">AWS 글로벌 인프라</p>
 
@@ -6636,7 +8115,7 @@ Private Subnet (AZ-B): 10.0.3.0/24</code></pre>
 
 <footer>
   <p><span class="ln">학생이 정리한 비공식 학습 자료입니다.</span><span class="ln">위 내용은 AWS 공식 문서를 바탕으로 합니다.</span></p>
-  <p><span class="ln">마지막 확인일: 2026년 12월 18일</span><span class="ln">시험 범위와 서비스 내용은 바뀔 수 있으니 <a href="https://aws.amazon.com/certification/certified-cloud-practitioner/" target="_blank" rel="noopener noreferrer">AWS 공식 시험 페이지</a>와 공식 문서도 함께 확인하세요.</span></p>
+  <p><span class="ln">마지막 확인일: 2026년 12월 20일</span><span class="ln">시험 범위와 서비스 내용은 바뀔 수 있으니 <a href="https://aws.amazon.com/certification/certified-cloud-practitioner/" target="_blank" rel="noopener noreferrer">AWS 공식 시험 페이지</a>와 공식 문서도 함께 확인하세요.</span></p>
 </footer>
 
 <!-- 페이지 최상단 이동 버튼 -->
