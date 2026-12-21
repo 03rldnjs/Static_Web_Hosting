@@ -1133,7 +1133,23 @@ body:has(#study-page:not([hidden])) .hero .lead {
 .group {
     scroll-margin-top: 24px;
 }
-
+/* 공식 연습 문제 링크 */
+.practice-link {
+  display: block;
+  margin-top: 18px;
+  padding: 18px 24px;
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--orange);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+}
+.practice-link:hover { background: var(--tint); border-color: var(--orange); }
+.practice-link strong,
+.practice-link span { display: block; }
+.practice-link span { color: var(--ink-soft); font-size: 0.9rem; }
+.practice-wrap { max-width: 46em; padding-bottom: 16px; }
 </style>
 <script src="./js/search.js" defer></script>
 <script src="./js/ui.js" defer></script>
@@ -1244,6 +1260,12 @@ body:has(#study-page:not([hidden])) .hero .lead {
       </a>
 
     </div>
+    <a class="practice-link"
+       href="https://skillbuilder.aws/learn/E4W52ZKK6P/official-practice-question-set-aws-certified-cloud-practitioner-clfc02--english/RJSZKD3MG3"
+       target="_blank" rel="noopener noreferrer">
+      <strong>실전 연습: AWS 공식 CLF-C02 연습 문제 20문항 ↗</strong>
+      <span>전 도메인 혼합 · 무료 · Skill Builder 로그인 필요 · 한국어 선택 가능</span>
+    </a>
   </section>
 
 </main>
@@ -8106,7 +8128,14 @@ Private Subnet (AZ-B): 10.0.3.0/24</code></pre>
         </tbody>
       </table></div>
     </section>
-
+    <div class="practice-wrap">
+      <a class="practice-link"
+         href="https://skillbuilder.aws/learn/E4W52ZKK6P/official-practice-question-set-aws-certified-cloud-practitioner-clfc02--english/RJSZKD3MG3"
+         target="_blank" rel="noopener noreferrer">
+        <strong>실전 연습: AWS 공식 CLF-C02 연습 문제 20문항 ↗</strong>
+        <span>전 도메인 혼합 · 무료 · Skill Builder 로그인 필요 · 한국어 선택 가능</span>
+      </a>
+    </div>
   </main>
 </div>
 
@@ -8115,7 +8144,7 @@ Private Subnet (AZ-B): 10.0.3.0/24</code></pre>
 
 <footer>
   <p><span class="ln">학생이 정리한 비공식 학습 자료입니다.</span><span class="ln">위 내용은 AWS 공식 문서를 바탕으로 합니다.</span></p>
-  <p><span class="ln">마지막 확인일: 2026년 12월 20일</span><span class="ln">시험 범위와 서비스 내용은 바뀔 수 있으니 <a href="https://aws.amazon.com/certification/certified-cloud-practitioner/" target="_blank" rel="noopener noreferrer">AWS 공식 시험 페이지</a>와 공식 문서도 함께 확인하세요.</span></p>
+  <p><span class="ln">마지막 확인일: 2026년 12월 21일</span><span class="ln">시험 범위와 서비스 내용은 바뀔 수 있으니 <a href="https://aws.amazon.com/certification/certified-cloud-practitioner/" target="_blank" rel="noopener noreferrer">AWS 공식 시험 페이지</a>와 공식 문서도 함께 확인하세요.</span></p>
 </footer>
 
 <!-- 페이지 최상단 이동 버튼 -->
