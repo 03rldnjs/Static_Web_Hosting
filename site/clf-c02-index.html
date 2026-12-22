@@ -1356,6 +1356,15 @@ body:has(#study-page:not([hidden])) .hero .lead {
       <li><a href="#zones-adv" class="adv">Local Zones, Wavelength 심화<span class="nav-adv">심화</span></a></li>
       <li><a href="#cloudfront-adv" class="adv">CloudFront, Global Accelerator 심화<span class="nav-adv">심화</span></a></li>
     </ul>
+    
+    <h2>AWS 접근 및 배포 방법</h2>
+    <ul>
+      <li><a href="#aws-access-methods" class="d3">AWS 서비스 접근 방법</a></li>
+      <li><a href="#aws-cloudshell" class="d3">AWS CloudShell</a></li>
+      <li><a href="#aws-iac" class="d3">Infrastructure as Code</a></li>
+      <li><a href="#aws-deployment-models" class="d3">클라우드 배포 모델</a></li>
+    </ul>
+
     <h2>보안과 IAM</h2>
     <ul>
       <li><a href="#arn" class="d2">ARN</a></li>
@@ -1369,11 +1378,6 @@ body:has(#study-page:not([hidden])) .hero .lead {
       <li><a href="#boundary" class="adv">Permissions Boundary<span class="nav-adv">심화</span></a></li>
       <li><a href="#iam-compare" class="adv">Boundary, SCP, Resource-based Policy<span class="nav-adv">심화</span></a></li>
       <li><a href="#sg-nacl" class="adv">Security Group과 NACL 비교<span class="nav-adv">심화</span></a></li>
-    </ul>
-    <h2>AWS 핵심 용어와 개념</h2>
-    <ul>
-      <li><a href="#ip-addressing" class="d3">IP Addressing</a></li>
-      <li><a href="#stateless-core" class="adv">Stateless와 Stateful<span class="nav-adv">심화</span></a></li>
     </ul>
     <h2>AWS 아키텍처 핵심 개념</h2>
     <ul>
@@ -1421,8 +1425,15 @@ body:has(#study-page:not([hidden])) .hero .lead {
       <li><a href="#subnet" class="d3">Public Subnet과 Private Subnet</a></li>
       <li><a href="#bastion" class="adv">Bastion Host와 SSM<span class="nav-adv">심화</span></a></li>
     </ul>
+    <h2>컴퓨팅 및 컨테이너 서비스</h2>
+    <ul>
+      <li><a href="#compute-services" class="d3">컴퓨팅 서비스 개요</a></li>
+      <li><a href="#container-services" class="d3">컨테이너 서비스</a></li>
+    </ul>
     <h2>VPC 네트워킹: NAT와 VPC Endpoint</h2>
     <ul>
+      <li><a href="#ip-addressing" class="d3">IP Addressing</a></li>
+      <li><a href="#stateless-core" class="adv">Stateless와 Stateful<span class="nav-adv">심화</span></a></li>
       <li><a href="#nat" class="d3">NAT Gateway 개념</a></li>
       <li><a href="#nat-ha" class="adv">NAT 고가용성, Regional<span class="nav-adv">심화</span></a></li>
       <li><a href="#nat-instance" class="adv">NAT Gateway vs NAT Instance<span class="nav-adv">심화</span></a></li>
@@ -3270,6 +3281,312 @@ body:has(#study-page:not([hidden])) .hero .lead {
         </ul>
       </div>
     </section>
+
+<p class="group">AWS 접근 및 배포 방법</p>
+
+<section
+  id="aws-access-methods"
+  data-domain="3"
+  data-level="basic"
+>
+  <h2 class="t">AWS 서비스 접근 방법</h2>
+  <p class="tag d3">도메인 3 클라우드 기술 및 서비스</p>
+
+  <p>
+    AWS 리소스는 웹 기반 콘솔, 명령줄 도구, 프로그래밍 인터페이스 등
+    다양한 방법으로 접근하고 관리할 수 있습니다.
+    작업 목적과 자동화 수준에 따라 적절한 방법을 선택합니다.
+  </p>
+
+  <div class="tbl">
+    <table>
+      <caption>AWS 서비스 접근 방법 비교</caption>
+      <thead>
+        <tr>
+          <th scope="col">접근 방법</th>
+          <th scope="col">주요 특징</th>
+          <th scope="col">적합한 상황</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Management Console</th>
+          <td>웹 브라우저 기반 GUI</td>
+          <td>리소스를 직접 확인하거나 일회성 작업 수행</td>
+        </tr>
+        <tr>
+          <th scope="row">AWS CLI</th>
+          <td>명령줄에서 AWS 서비스 제어</td>
+          <td>명령어 실행 및 반복 작업 자동화</td>
+        </tr>
+        <tr>
+          <th scope="row">AWS SDK</th>
+          <td>프로그래밍 언어별 라이브러리 제공</td>
+          <td>애플리케이션 코드에서 AWS 서비스 호출</td>
+        </tr>
+        <tr>
+          <th scope="row">AWS API</th>
+          <td>AWS 서비스의 기능을 호출하는 인터페이스</td>
+          <td>프로그램 방식으로 서비스 기능 활용</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="s">AWS Management Console</h3>
+  <ul class="pts">
+    <li>웹 브라우저에서 AWS 서비스를 관리하는 그래픽 사용자 인터페이스(GUI)입니다.</li>
+    <li>명령어를 입력하지 않고도 리소스를 생성하고 설정을 변경할 수 있습니다.</li>
+    <li>서비스 상태를 직접 확인하거나 간단한 일회성 작업을 수행할 때 적합합니다.</li>
+  </ul>
+
+  <h3 class="s">AWS CLI (Command Line Interface)</h3>
+  <ul class="pts">
+    <li>명령줄에서 AWS 서비스를 제어할 수 있는 통합 도구입니다.</li>
+    <li>명령어를 스크립트와 결합하여 반복적인 작업을 자동화할 수 있습니다.</li>
+    <li>여러 AWS 서비스를 명령줄 환경에서 관리할 수 있습니다.</li>
+  </ul>
+
+  <h3 class="s">AWS SDK (Software Development Kit)</h3>
+  <ul class="pts">
+    <li>프로그래밍 언어별 라이브러리를 제공하여 애플리케이션에서 AWS 서비스를 호출할 수 있도록 지원합니다.</li>
+    <li>예를 들어 애플리케이션 코드에서 S3 객체를 업로드하거나 DynamoDB 데이터를 조회할 수 있습니다.</li>
+    <li>개발자가 직접 API 요청을 구성하는 부담을 줄여줍니다.</li>
+  </ul>
+
+  <h3 class="s">AWS API (Application Programming Interface)</h3>
+  <ul class="pts">
+    <li>애플리케이션이나 도구가 AWS 서비스의 기능을 호출할 수 있도록 제공되는 인터페이스입니다.</li>
+    <li>AWS CLI와 SDK도 내부적으로 AWS API를 활용하여 서비스와 상호작용합니다.</li>
+  </ul>
+
+  <div class="flow">
+    <div class="top">
+      <span class="box key">사용자 또는 애플리케이션</span>
+      <div class="arr">↓</div>
+    </div>
+    <div class="cols3">
+      <div class="col">
+        <span class="box">Management Console</span>
+        <div class="arr">GUI</div>
+      </div>
+      <div class="col">
+        <span class="box">AWS CLI</span>
+        <div class="arr">명령어</div>
+      </div>
+      <div class="col">
+        <span class="box">AWS SDK</span>
+        <div class="arr">프로그램 코드</div>
+      </div>
+    </div>
+    <div class="top">
+      <div class="arr">↓</div>
+      <span class="box key">AWS API</span>
+      <div class="arr">↓</div>
+      <span class="box key">AWS 서비스</span>
+    </div>
+  </div>
+
+  <div class="note">
+    <h3>시험 핵심</h3>
+    <ul>
+      <li>웹 브라우저에서 GUI로 관리 → Management Console</li>
+      <li>명령줄에서 명령어 실행 및 자동화 → AWS CLI</li>
+      <li>애플리케이션 코드에서 AWS 서비스 호출 → AWS SDK</li>
+      <li>서비스 기능을 프로그램 방식으로 호출하는 인터페이스 → AWS API</li>
+    </ul>
+  </div>
+</section>
+
+<section
+  id="aws-cloudshell"
+  data-domain="3"
+  data-level="basic"
+>
+  <h2 class="t">AWS CloudShell</h2>
+  <p class="tag d3">도메인 3 클라우드 기술 및 서비스</p>
+
+  <p>
+    AWS CloudShell은 AWS Management Console에서 실행할 수 있는
+    브라우저 기반 셸 환경입니다.
+    별도의 로컬 개발 환경을 구성하지 않고도 AWS CLI 명령어를 실행할 수 있습니다.
+  </p>
+
+  <ul class="pts">
+    <li>웹 브라우저에서 셸 환경을 실행할 수 있습니다.</li>
+    <li>AWS CLI와 여러 개발 도구가 사전 설치되어 있습니다.</li>
+    <li>콘솔 로그인 자격 증명을 활용하므로 별도의 CLI 자격 증명 설정 없이 AWS 리소스를 관리할 수 있습니다.</li>
+    <li>로컬 컴퓨터에 AWS CLI를 직접 설치하기 어려운 상황에서도 명령어를 실행할 수 있습니다.</li>
+  </ul>
+
+  <div class="note">
+    <h3>시험 핵심</h3>
+    <ul>
+      <li>브라우저에서 별도 설치 없이 AWS CLI를 실행 → CloudShell</li>
+      <li>CloudShell은 AWS CLI를 실행할 수 있는 환경이며, AWS CLI 자체와는 구분해야 합니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section
+  id="aws-iac"
+  data-domain="3"
+  data-level="basic"
+>
+  <h2 class="t">Infrastructure as Code (IaC)</h2>
+  <p class="tag d3">도메인 3 클라우드 기술 및 서비스</p>
+
+  <p>
+    IaC는 인프라 구성을 코드나 템플릿으로 정의하고,
+    이를 기반으로 클라우드 리소스를 생성하고 관리하는 방식입니다.
+  </p>
+
+  <ul class="pts">
+    <li>인프라 구성을 코드로 관리하여 동일한 환경을 반복해서 구축할 수 있습니다.</li>
+    <li>수동으로 리소스를 생성하는 작업을 줄이고 구성의 일관성을 높일 수 있습니다.</li>
+    <li>코드 변경 이력을 관리하여 인프라 변경 사항을 추적할 수 있습니다.</li>
+  </ul>
+
+  <h3 class="s">AWS CloudFormation</h3>
+  <p>
+    AWS CloudFormation은 템플릿을 이용하여 AWS 리소스를 정의하고
+    프로비저닝하는 IaC 서비스입니다.
+  </p>
+
+  <ul class="pts">
+    <li>템플릿에 생성할 AWS 리소스와 설정을 정의합니다.</li>
+    <li>템플릿을 기반으로 리소스 집합을 Stack 단위로 생성하고 관리합니다.</li>
+    <li>동일한 템플릿을 재사용하여 여러 환경에 일관된 인프라를 구축할 수 있습니다.</li>
+    <li>스택을 삭제하면 해당 스택에서 관리하는 리소스도 삭제될 수 있으므로 삭제 동작에 주의해야 합니다.</li>
+  </ul>
+
+  <div class="tbl">
+    <table>
+      <caption>수동 프로비저닝과 IaC 비교</caption>
+      <thead>
+        <tr>
+          <th scope="col">구분</th>
+          <th scope="col">수동 프로비저닝</th>
+          <th scope="col">IaC</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">리소스 생성</th>
+          <td>콘솔 등에서 직접 생성</td>
+          <td>코드 또는 템플릿으로 정의</td>
+        </tr>
+        <tr>
+          <th scope="row">반복 작업</th>
+          <td>동일한 작업을 다시 수행</td>
+          <td>기존 정의를 재사용</td>
+        </tr>
+        <tr>
+          <th scope="row">일관성</th>
+          <td>작업자의 실수로 차이가 발생할 수 있음</td>
+          <td>동일한 정의를 활용하여 일관성 확보</td>
+        </tr>
+        <tr>
+          <th scope="row">적합한 상황</th>
+          <td>간단한 일회성 작업</td>
+          <td>반복적이고 표준화된 환경 구축</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="flow">
+    <div class="top">
+      <span class="box key">CloudFormation Template</span>
+      <div class="arr">↓</div>
+      <span class="box">Stack 생성</span>
+      <div class="arr">↓</div>
+      <span class="box key">AWS 리소스 프로비저닝</span>
+    </div>
+  </div>
+
+  <div class="note">
+    <h3>시험 핵심</h3>
+    <ul>
+      <li>인프라를 코드로 정의하고 반복적으로 생성 → IaC</li>
+      <li>AWS 리소스를 템플릿으로 정의하고 관리 → CloudFormation</li>
+      <li>CloudFormation에서 리소스 집합을 관리하는 단위 → Stack</li>
+    </ul>
+  </div>
+</section>
+
+<section
+  id="aws-deployment-models"
+  data-domain="3"
+  data-level="basic"
+>
+  <h2 class="t">클라우드 배포 모델</h2>
+  <p class="tag d3">도메인 3 클라우드 기술 및 서비스</p>
+
+  <p>
+    기업은 기존 인프라와 클라우드 활용 방식에 따라
+    Cloud, Hybrid, On-premises 등의 배포 모델을 선택할 수 있습니다.
+  </p>
+
+  <div class="tbl">
+    <table>
+      <caption>클라우드 배포 모델 비교</caption>
+      <thead>
+        <tr>
+          <th scope="col">모델</th>
+          <th scope="col">설명</th>
+          <th scope="col">대표 상황</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Cloud</th>
+          <td>애플리케이션과 인프라를 클라우드 환경에 배포</td>
+          <td>AWS에서 애플리케이션 전체 운영</td>
+        </tr>
+        <tr>
+          <th scope="row">Hybrid</th>
+          <td>클라우드와 온프레미스 환경을 함께 사용</td>
+          <td>기존 데이터센터와 AWS를 연동</td>
+        </tr>
+        <tr>
+          <th scope="row">On-premises</th>
+          <td>기업이 자체적으로 보유한 데이터센터에서 인프라 운영</td>
+          <td>사내 서버실에서 애플리케이션 운영</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="s">Cloud</h3>
+  <ul class="pts">
+    <li>클라우드 환경에서 인프라와 애플리케이션을 운영합니다.</li>
+    <li>AWS의 컴퓨팅, 스토리지, 네트워크 등 다양한 서비스를 활용할 수 있습니다.</li>
+  </ul>
+
+  <h3 class="s">Hybrid</h3>
+  <ul class="pts">
+    <li>클라우드와 온프레미스 환경을 함께 사용합니다.</li>
+    <li>기존 데이터센터를 유지하면서 일부 시스템을 클라우드로 이전할 수 있습니다.</li>
+    <li>기존 시스템과 AWS 간의 연결이 필요한 기업에 적합합니다.</li>
+  </ul>
+
+  <h3 class="s">On-premises</h3>
+  <ul class="pts">
+    <li>기업이 직접 보유하거나 임대한 데이터센터에서 인프라를 운영합니다.</li>
+    <li>서버, 네트워크, 시설 등의 관리와 유지보수 책임이 기업에 있습니다.</li>
+  </ul>
+
+  <div class="note">
+    <h3>시험 핵심</h3>
+    <ul>
+      <li>기존 데이터센터를 유지하면서 AWS도 함께 사용 → Hybrid</li>
+      <li>모든 인프라를 클라우드에 배포 → Cloud</li>
+      <li>자체 데이터센터에서 직접 인프라 운영 → On-premises</li>
+    </ul>
+  </div>
+</section>
+
     <p class="group">보안과 IAM</p>
 
     <section 
@@ -6068,6 +6385,239 @@ body:has(#study-page:not([hidden])) .hero .lead {
             <li>Public IP 없이도 AWS IAM 권한과 SSM Agent로 웹 콘솔/CLI에서 Private 인스턴스에 바로 터미널로 접속할 수 있습니다.</li>
           </ul>
         </div>
+      </div>
+    </section>
+
+    <p class="group">컴퓨팅 및 컨테이너 서비스</p>
+
+    <section
+      id="compute-services"
+      data-domain="3"
+      data-level="basic"
+    >
+      <h2 class="t">컴퓨팅 서비스 개요</h2>
+      <p class="tag d3">도메인 3 클라우드 기술 및 서비스</p>
+      <p>
+        AWS는 가상 서버, 서버리스 컴퓨팅, 애플리케이션 배포 및
+        배치 작업 처리 등 다양한 컴퓨팅 서비스를 제공합니다.
+        워크로드의 실행 방식과 인프라 관리 수준에 따라 적절한 서비스를 선택합니다.
+      </p>
+
+    <h3 class="s">주요 컴퓨팅 서비스</h3>
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr>
+            <th>서비스</th>
+            <th>주요 역할</th>
+            <th>대표 사용 사례</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Amazon EC2</td>
+            <td>가상 서버 제공</td>
+            <td>운영체제와 서버 환경을 직접 제어해야 하는 워크로드</td>
+          </tr>
+          <tr>
+            <td>AWS Lambda</td>
+            <td>서버리스 코드 실행</td>
+            <td>이벤트 발생 시 코드 실행, 데이터 처리 및 자동화</td>
+          </tr>
+          <tr>
+            <td>AWS Elastic Beanstalk</td>
+            <td>애플리케이션 배포 및 환경 관리</td>
+            <td>웹 애플리케이션을 빠르게 배포하고 운영</td>
+          </tr>
+          <tr>
+            <td>Amazon Lightsail</td>
+            <td>간소화된 가상 서버 및 애플리케이션 환경 제공</td>
+            <td>소규모 웹사이트, 블로그 및 간단한 애플리케이션</td>
+          </tr>
+          <tr>
+            <td>AWS Batch</td>
+            <td>배치 컴퓨팅 작업 관리</td>
+            <td>대량 데이터 처리, 과학적 계산 및 시뮬레이션</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+      <h3 class="s">AWS Lambda</h3>
+      <p>
+        서버를 직접 프로비저닝하거나 관리하지 않고 코드를 실행할 수 있는
+        서버리스 컴퓨팅 서비스입니다.
+      </p>
+      <ul class="pts">
+        <li>이벤트가 발생하면 해당 이벤트에 대응하는 코드를 실행합니다.</li>
+        <li>서버 인프라의 프로비저닝과 관리는 AWS가 담당합니다.</li>
+        <li>요청량에 따라 실행 환경이 자동으로 확장됩니다.</li>
+        <li>일반적으로 코드 실행 시간과 요청 수를 기준으로 요금이 부과됩니다.</li>
+      </ul>
+      <p><strong>대표 사용 사례</strong></p>
+      <ul class="pts">
+        <li>S3에 파일이 업로드되면 자동으로 파일을 처리</li>
+        <li>API 요청에 따라 백엔드 코드 실행</li>
+        <li>정해진 일정에 따라 자동화 작업 실행</li>
+      </ul>
+
+      <h3 class="s">AWS Elastic Beanstalk</h3>
+      <p>
+        애플리케이션 코드를 업로드하면 애플리케이션 실행에 필요한
+        환경을 구성하고 배포 및 운영을 관리해 주는 서비스입니다.
+      </p>
+      <ul class="pts">
+        <li>애플리케이션 배포, 용량 프로비저닝, 로드 밸런싱 및 Auto Scaling 등을 지원합니다.</li>
+        <li>사용자는 인프라를 일일이 구성하는 부담을 줄이고 애플리케이션 개발에 집중할 수 있습니다.</li>
+        <li>기반 AWS 리소스에 대한 가시성과 제어 권한도 유지할 수 있습니다.</li>
+      </ul>
+      <p>
+        <strong>핵심 구분:</strong>
+        Elastic Beanstalk는 애플리케이션 배포와 환경 관리를 간소화하는 서비스이며,
+        애플리케이션 코드 자체를 실행하는 Lambda와는 역할이 다릅니다.
+      </p>
+
+      <h3 class="s">AWS Batch</h3>
+      <p>
+        대량의 배치 컴퓨팅 작업을 제출하고 실행 순서와 컴퓨팅 리소스를
+        관리하는 완전 관리형 서비스입니다.
+      </p>
+      <ul class="pts">
+        <li>작업의 요구사항과 우선순위에 따라 컴퓨팅 리소스를 관리합니다.</li>
+        <li>여러 작업을 대규모로 실행하고 처리할 수 있습니다.</li>
+        <li>데이터 분석, 과학적 계산, 시뮬레이션 및 대량 데이터 처리에 적합합니다.</li>
+      </ul>
+      <p>
+        <strong>핵심 구분:</strong>
+        AWS Batch는 배치 작업의 제출·예약·실행을 관리하며,
+        작업을 처리할 컴퓨팅 환경으로 EC2, Fargate 등의 리소스를 활용할 수 있습니다.
+      </p>
+
+      <div class="note">
+        <h3>시험 포인트</h3>
+        <ul>
+          <li>서버 관리 없이 이벤트에 따라 코드를 실행 → AWS Lambda</li>
+          <li>애플리케이션 코드를 업로드하여 배포 및 운영 환경 관리 → Elastic Beanstalk</li>
+          <li>소규모 웹사이트와 간단한 애플리케이션을 간편하게 운영 → Amazon Lightsail</li>
+          <li>대량의 배치 컴퓨팅 작업을 관리하고 실행 → AWS Batch</li>
+        </ul>
+      </div>
+    </section>
+
+    <section
+      id="container-services"
+      data-domain="3"
+      data-level="basic"
+    >
+      <h2 class="t">컨테이너 서비스</h2>
+      <p class="tag d3">도메인 3 클라우드 기술 및 서비스</p>
+      <p>
+        컨테이너는 애플리케이션 코드와 실행에 필요한 라이브러리 및
+        종속성을 하나의 패키지로 묶어 실행하는 기술입니다.
+        컨테이너를 활용하면 서로 다른 환경에서도 일관된 방식으로 애플리케이션을 실행할 수 있습니다.
+      </p>
+
+    <h3 class="s">주요 컨테이너 서비스</h3>
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr>
+            <th>서비스</th>
+            <th>주요 역할</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Amazon ECS</td>
+            <td>AWS에서 컨테이너를 배포하고 관리하는 컨테이너 오케스트레이션 서비스</td>
+          </tr>
+          <tr>
+            <td>Amazon EKS</td>
+            <td>Kubernetes를 활용하여 컨테이너를 배포하고 관리하는 관리형 서비스</td>
+          </tr>
+          <tr>
+            <td>AWS Fargate</td>
+            <td>서버를 직접 관리하지 않고 컨테이너를 실행하는 서버리스 컴퓨팅 엔진</td>
+          </tr>
+          <tr>
+            <td>Amazon ECR</td>
+            <td>컨테이너 이미지를 저장하고 관리하는 컨테이너 레지스트리</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+      <h3 class="s">Amazon ECS와 Amazon EKS</h3>
+      <dl class="def">
+        <dt>Amazon ECS (Elastic Container Service)</dt>
+        <dd>
+          AWS에서 제공하는 컨테이너 오케스트레이션 서비스입니다.
+          컨테이너의 배포, 실행, 관리 및 확장을 지원합니다.
+        </dd>
+        <dt>Amazon EKS (Elastic Kubernetes Service)</dt>
+        <dd>
+          Kubernetes를 활용하여 컨테이너화된 애플리케이션을 실행하고 관리하는
+          완전 관리형 Kubernetes 서비스입니다.
+          AWS가 Kubernetes 제어 영역(Control Plane)을 관리합니다.
+        </dd>
+      </dl>
+
+      <h3 class="s">AWS Fargate</h3>
+      <p>
+        컨테이너를 실행하기 위한 서버리스 컴퓨팅 엔진입니다.
+        사용자가 EC2 인스턴스를 직접 생성하거나 관리하지 않고 컨테이너를 실행할 수 있습니다.
+      </p>
+      <ul class="pts">
+        <li>ECS 또는 EKS와 함께 사용할 수 있습니다.</li>
+        <li>AWS가 컨테이너 실행에 필요한 기반 컴퓨팅 인프라를 관리합니다.</li>
+        <li>사용자는 컨테이너 이미지와 실행 설정 등 애플리케이션 수준을 관리합니다.</li>
+      </ul>
+
+      <h3 class="s">Amazon ECR (Elastic Container Registry)</h3>
+      <p>
+        컨테이너 이미지를 저장하고 관리하는 완전 관리형 컨테이너 레지스트리 서비스입니다.
+      </p>
+      <ul class="pts">
+        <li>컨테이너 이미지를 저장하고 버전별로 관리할 수 있습니다.</li>
+        <li>ECS나 EKS 등의 컨테이너 서비스가 실행할 이미지를 가져오는 저장소로 활용할 수 있습니다.</li>
+        <li>컨테이너를 직접 실행하거나 관리하는 서비스는 아닙니다.</li>
+      </ul>
+
+    <h3 class="s">ECS, EKS, Fargate, ECR 비교</h3>
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr>
+            <th>서비스</th>
+            <th>기억할 핵심 역할</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ECS</td>
+            <td>AWS 자체 컨테이너 오케스트레이션</td>
+          </tr>
+          <tr>
+            <td>EKS</td>
+            <td>Kubernetes 기반 컨테이너 오케스트레이션</td>
+          </tr>
+          <tr>
+            <td>Fargate</td>
+            <td>서버 관리 없이 컨테이너 실행</td>
+          </tr>
+          <tr>
+            <td>ECR</td>
+            <td>컨테이너 이미지 저장 및 관리</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+      <div class="note">
+        <h3>시험 포인트</h3>
+        <ul>
+          <li>AWS 자체 컨테이너 오케스트레이션 → ECS</li>
+          <li>Kubernetes 기반 컨테이너 관리 → EKS</li>
+          <li>EC2 인스턴스를 직접 관리하지 않고 컨테이너 실행 → Fargate</li>
+          <li>컨테이너 이미지 저장 및 관리 → ECR</li>
+        </ul>
       </div>
     </section>
 
