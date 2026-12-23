@@ -6623,278 +6623,6 @@ body:has(#study-page:not([hidden])) .hero .lead {
 
     <p class="group">VPC 네트워킹: NAT와 VPC Endpoint</p>
 
-    <section 
-      id="nat"
-      data-domain="3"
-      data-level="basic"
-    >
-      <h2 class="t">NAT Gateway: 개념과 필요성</h2>
-      <p class="tag d3">도메인 3 클라우드 기술 및 서비스</p>
-<h3 class="s">Network Address Translation이 정확히 무슨 뜻인가?</h3>
-<ul class="pts">
-<li>Private IP를 사용하는 인스턴스의 트래픽을 NAT Gateway가 Elastic IP(= 고정 Public IP)를 사용해 인터넷으로 나갈 수 있도록 주소를 변환함
-</li>
-<li>그래서 인터넷에서는 NAT Gateway의 Public IP에서 온 요청처럼 보임
-</li>
-<li>인터넷에서 응답이 돌아오면 NAT Gateway가 다시 Private IP로 변환하여 EC2로 전달함
-</li>
-<li>이 과정이 바로 Network Address Translation
-</li>
-</ul>
-<h3 class="s">NAT Gateway가 왜 필요한가?</h3>
-<ul class="pts">
-<li>Private Subnet의 EC2가 인터넷에서 직접 접근받을 수 없게 만들면서도, EC2가 인터넷 환경에 나가서 패키지를 다운로드하거나 외부 API를 호출하는 것은 허용하고 싶은 상황
-</li>
-<li>NAT가 Private Subnet → Internet 방향의 outbound 통신을 가능하게 해줌
-</li>
-<li>또한 Internet → Private EC2의 연결을 인터넷에서 선제적으로 진행하는 것은 허용하지 않음
-</li>
-</ul>
-<h3 class="s">NAT Gateway와 NAT instance의 중요 포인트</h3>
-<ul class="pts">
-<li>NAT Gateway와 instance가 인터넷으로 바로 연결해주는 것이 아니라, NAT Gateway → Internet Gateway → Internet의 구조 (결국 <strong>Internet으로 연결하는 직접적인 요소는 Internet Gateway</strong>이고, NAT Gateway는 Private IP를 사용하는 리소스가 Internet으로 나갈 수 있도록 NAT를 수행하는 장치)
-</li>
-<li>NAT Gateway와 NAT instance 모두 기본적으로 Public Subnet에 배치(단순히 이름이 Public인 것이 아니라, Route Table에 Internet Gateway로 향하는 경로가 존재하는 Subnet)
-</li>
-</ul>
-    </section>
-
-    <section 
-      id="nat-ha"
-      data-domain="3"
-      data-level="advanced"
-    >
-      <h2 class="t">NAT Gateway 고가용성과 Regional NAT Gateway</h2>
-      <p class="tag adv">심화 내용(SAA-C03 범위)</p>
-<h3 class="s">고가용성 확보와 AZ 장애에 대비한 NAT Gateway 아키텍처</h3>
-<ul class="pts">
-<li>하나의 NAT Gateway를 여러 AZ에서 공유하다가 NAT Gateway가 있는 AZ에 장애가 발생하면 다른 AZ의 리소스들도 인터넷 액세스를 잃을 수 있음
-</li>
-<li>따라서 고가용성과 장애 대비를 원한다면 각각의 AZ에 하나씩 NAT Gateway를 배치하여 하나의 AZ에 장애가 발생했을 때 다른 AZ의 인터넷 액세스에 영향이 없도록 하는 것이 고가용성을 확보하는 아키텍처임(단, 비용적인 측면에서는 더 비쌀 수밖에 없음. 따라서 위의 상황이 아니고, 비용을 최소한으로 사용하기를 원하는 경우에는 하나의 AZ에 NAT Gateway를 배치한 후 공유하는 것이 정답에 가까울 수도 있음)
-</li>
-<li>참고: 2025년 11월 20일부터 NAT Gateway에 리전 가용성 모드(Regional NAT Gateway)가 추가됨
-<ul>
-<li>하나의 NAT Gateway가 워크로드가 있는 여러 AZ로 자동 확장되어, AZ마다 NAT Gateway를 따로 만들 필요가 줄어듦(기존의 AZ 단위 방식은 Zonal NAT Gateway라고 부름)
-</li>
-<li>Regional NAT Gateway는 VPC 수준의 리소스라서 별도의 Public Subnet이 필요하지 않음
-</li>
-<li>단, Private NAT Gateway는 Regional NAT Gateway에서 지원되지 않고 Zonal 모드로만 가능함
-</li>
-</ul>
-</li>
-</ul>
-    </section>
-
-    <section 
-      id="nat-instance"
-      data-domain="3"
-      data-level="advanced"
-    >
-      <h2 class="t">NAT Gateway vs NAT Instance</h2>
-      <p class="tag adv">심화 내용(SAA-C03 범위)</p>
-<ul class="pts">
-<li>NAT Gateway(AWS 관리형 서비스)
-<ul>
-<li>AWS가 관리해주는 NAT 서비스
-</li>
-<li>AWS에게 NAT 기능을 맡김
-</li>
-</ul>
-</li>
-<li>NAT instance (EC2 인스턴스의 일종 - 사용자 관리)
-<ul>
-<li>EC2를 NAT 장비로 사용
-</li>
-<li>내가 EC2를 하나 만들어 NAT의 역할을 부여함
-</li>
-</ul>
-</li>
-<li>AWS 공식 문서에서도 NAT Gateway는 AWS가 제공하는 관리형 NAT 장치, NAT instance는 EC2에서 직접 생성하는 NAT 장치로 설명함. AWS는 일반적으로 NAT Gateway 사용을 권장함
-</li>
-</ul>
-<div class="tbl"><table>
-<caption>NAT Gateway와 NAT Instance 비교</caption>
-<thead><tr><th scope="col">항목</th><th scope="col">NAT Gateway</th><th scope="col">NAT Instance</th></tr></thead><tbody>
-<tr><th scope="row">형태</th><td>AWS 관리형 서비스</td><td>EC2 Instance</td></tr>
-<tr><th scope="row">관리</th><td><strong>AWS가 관리</strong></td><td><strong>사용자가 관리</strong></td></tr>
-<tr><th scope="row">확장성</th><td>높음</td><td>EC2 Instance 크기에 의존</td></tr>
-<tr><th scope="row">가용성</th><td>AZ 안에서는 자동 이중화, AZ 장애 대비는 AZ마다 배치</td><td>직접 구성 필요</td></tr>
-<tr><th scope="row">Security Group</th><td>❌ 연결 불가</td><td>✅ 사용 가능</td></tr>
-<tr><th scope="row">Port Forwarding</th><td>❌</td><td>✅ 가능</td></tr>
-<tr><th scope="row">Bastion Host</th><td>❌</td><td>✅ 가능</td></tr>
-<tr><th scope="row">유지보수</th><td>거의 없음</td><td>OS 패치 등 직접 관리</td></tr>
-<tr><th scope="row">일반적인 권장</th><td><strong>NAT Gateway</strong></td><td>특수한 경우</td></tr>
-</tbody></table></div>
-<h3 class="s">NAT instance의 작동 방식</h3>
-<ul class="pts">
-<li>Public Subnet에 EC2를 하나 배치
-</li>
-<li>Private EC2의 Route Table: 0.0.0.0/0 → NAT instance
-</li>
-<li>NAT instance의 Route Table: 0.0.0.0/0 → Internet Gateway
-</li>
-<li>NAT Instance 자체는 인터넷에 접근할 수 있어야하므로 Public Subnet에 있어야하고 Public IP 또는 Elastic IP가 필요
-</li>
-</ul>
-<h3 class="s">왜 NAT instance를 사용하는가?</h3>
-<ul class="pts">
-<li>EC2의 특성상 여러 관리 책임을 사용자가 가지게 됨.
-</li>
-<li>이는 운영 부담을 늘리지만, <strong>그만큼 사용자가 제어할 수 있는 영역도 많아지게 됨</strong>.
-</li>
-<li>따라서 특정 네트워크 트래픽을 세밀하게 제어하길 원하거나 사용자 지정 구성, Bastion Host 역할 동시 수행 등을 원하는 경우 NAT instance를 사용하는 것이 더 유리할 수 있음(단, EC2에 NAT와 Bastion Host를 같이 사용하는 것이 일반적인 구조인 것은 아님)
-</li>
-</ul>
-<h3 class="s">NAT instance와 Bastion Host의 차이점</h3>
-<ul class="pts">
-<li>두 서비스 모두 EC2 인스턴스를 활용하며, 사용자가 대부분의 관리 책임을 가진다는 공통점이 있음
-</li>
-<li>NAT instance는 Private Subnet에 있는 EC2로부터 인터넷으로 향하는 Outbound 통신을 가능하게 하는 역할이고, Bastion Host는 외부의 관리자가 Private EC2에 관리 목적으로 접근(Inbound)할 수 있는 진입점 역할을 함.
-</li>
-</ul>
-    </section>
-
-    <section 
-      id="vpc-endpoint"
-      data-domain="3"
-      data-level="advanced"
-    >
-      <h2 class="t">NAT Gateway vs VPC Endpoint</h2>
-      <p class="tag adv">심화 내용(SAA-C03 범위)</p>
-<ul class="pts">
-<li>한 줄로 요약하자면, <strong>프라이빗 서브넷을 인터넷에 연결하려면 NAT Gateway</strong>, <strong>다른 AWS 서비스 및 PrivateLink 기반 서비스에 연결하려면 VPC Endpoint(without internet)</strong>
-</li>
-<li>NAT Gateway: Private Subnet → 인터넷
-</li>
-<li>VPC Endpoint: Private Subnet → AWS 서비스
-</li>
-<li>상황: Private Subnet에 있는 EC2가 인터넷에 있는 GitHub에서 파일을 다운로드해야한다 → NAT Gateway
-</li>
-<li>상황: Private Subnet에 있는 EC2가 S3에 파일을 업로드해야 한다 → VPC Endpoint
-</li>
-</ul>
-<h3 class="s">왜 VPC Endpoint를 사용하는가?</h3>
-<ul class="pts">
-<li>가장 중요한 이유는 <strong>인터넷을 거칠 필요가 없기 때문</strong>
-</li>
-<li>만약 Private EC2가 S3에 접근한다고 할 때, NAT Gateway를 사용하면 NAT Gateway 비용과 데이터 처리 비용 등이 발생할 수 있음(단, 항상 VPC Endpoint가 더 저렴한 것은 아님, 상황에 따라 비용은 역전될 수 있음)
-</li>
-<li>반면에 VPC Endpoint를 활용하면 AWS 서비스로 VPC 내부에서 직접 연결할 수 있음
-</li>
-</ul>
-<p>VPC Endpoint와 NAT Gateway는 역할이 다른만큼 양립가능한 두 서비스임. 즉, 인터넷 접근과 동시에 S3 등의 AWS 서비스에 접근해야하는 경우 두 방식을 모두 사용할 수 있음.</p>
-<h3 class="s">VPC Endpoint의 종류</h3>
-<ol class="pts">
-<li>Gateway Endpoint
-<ul>
-<li><strong>S3, DynamoDB</strong>로의 접근을 원한다면 Gateway Endpoint
-</li>
-<li>Route Table에 S3/DynamoDB로의 경로를 추가
-</li>
-</ul>
-</li>
-<li>Interface Endpoint
-<ul>
-<li>AWS PrivateLink를 기반으로 함. 대부분의 AWS 서비스/PrivateLink 지원 서비스로의 접근을 원한다면 Interface Endpoint
-</li>
-<li><strong>ENI를 생성</strong>함(시험에서 Endpoint가 ENI를 생성한다는 표현이 나오면 Interface Endpoint 떠올리기)
-</li>
-</ul>
-</li>
-</ol>
-    </section>
-
-    <section 
-      id="private-nat"
-      data-domain="3"
-      data-level="advanced"
-    >
-      <h2 class="t">Private NAT Gateway</h2>
-      <p class="tag adv">심화 내용(SAA-C03 범위)</p>
-<ul class="pts">
-<li>NAT Gateway는 default로 Public Subnet에 위치하지만, Private Subnet에 배치되는 경우도 있음
-</li>
-</ul>
-<h3 class="s">Private NAT Gateway가 가지는 차이점</h3>
-<ol class="pts">
-<li>Private Subnet에 배치
-</li>
-<li>인터넷으로 직접 나가는 데 사용하지 않음
-</li>
-<li>다른 VPC나 온프레미스 네트워크 등으로 나가는 트래픽의 IP를 변환하는 데 사용
-</li>
-<li>주로 Transit Gateway 또는 Virtual Private Gateway를 통한 연결과 함께 사용
-</li>
-</ol>
-<ul class="pts">
-<li>즉, 인터넷 연결용이 아닌, 사설 네트워크 간 통신에서 주소를 변환하는 용도
-</li>
-<li>Private NAT Gateway가 왜 필요한가?
-<ul>
-<li>서로 다른 VPC나 사내 네트워크 간 통신에 주로 사용됨. 특히 네트워크 IP 주소가 겹치거나, 상대방에게 내부 EC2의 실제 IP를 노출하고 싶지 않을 경우 유용함.
-</li>
-</ul>
-</li>
-<li>주소 변환 및 연결 방법
-<ul>
-<li>VPC → Private NAT Gateway(출발지 IP를 NAT Gateway의 사설 IP로 변환) → Transit Gateway or VPN 연결 → 사내 네트워크 연결
-</li>
-</ul>
-</li>
-</ul>
-    </section>
-
-    <section 
-      id="nat-summary"
-      data-domain="3"
-      data-level="advanced"
-    >
-      <h2 class="t">NAT와 Endpoint 핵심 요약</h2>
-      <p class="tag adv">심화 내용(SAA-C03 범위)</p>
-<h3 class="s">최종 핵심 암기</h3>
-<div class="tbl"><table>
-<thead><tr><th scope="col">서비스</th><th scope="col">특징</th><th scope="col">연결 방향</th></tr></thead><tbody>
-<tr><th scope="row">NAT Gateway</th><td>AWS 관리형 NAT</td><td>Private → Internet</td></tr>
-<tr><th scope="row">NAT Instance</th><td>EC2 기반 NAT</td><td>Private → Internet</td></tr>
-<tr><th scope="row">VPC Gateway Endpoint</th><td>S3, DynamoDB로의 접근</td><td>Private → S3 / DynamoDB</td></tr>
-<tr><th scope="row">VPC Interface Endpoint</th><td>PrivateLink 기반, ENI 생성</td><td>Private → AWS Service / PrivateLink</td></tr>
-<tr><th scope="row">Bastion Host</th><td>관리 목적의 접속 진입점</td><td>Administrator → Private EC2</td></tr>
-<tr><th scope="row">Internet Gateway</th><td>VPC와 인터넷 사이의 연결 통로</td><td>VPC ↔ Internet</td></tr>
-</tbody></table></div>
-<h3 class="s">Route Table 연결</h3>
-<p>Route Table은 목적지에 따라 다음에 어디로 보낼지를 결정하는 길 안내표입니다.</p>
-<div class="flow" role="group" aria-label="Route Table에서 목적지별 연결 경로">
-  <div class="top"><span class="box key">Route Table</span></div>
-  <div class="arr top" aria-hidden="true">↓</div>
-  <div class="cols3">
-    <div class="col"><span class="box">Private Subnet</span><span class="arr" aria-hidden="true">↓</span><span class="box">NAT Gateway</span><span class="arr" aria-hidden="true">↓</span><span class="box">Internet Gateway</span><span class="arr" aria-hidden="true">↓</span><span class="box">Internet</span></div>
-    <div class="col"><span class="box">S3 / DynamoDB</span><span class="arr" aria-hidden="true">↓</span><span class="box">Gateway Endpoint</span></div>
-    <div class="col"><span class="box">AWS Service</span><span class="arr" aria-hidden="true">↓</span><span class="box">Interface Endpoint</span></div>
-  </div>
-</div>
-<ul class="pts">
-<li>참고: 위 그림은 개념을 단순화한 것임
-<ul>
-<li>Route Table에 경로를 추가하는 방식은 Gateway Endpoint(S3/DynamoDB)임. Interface Endpoint는 Route Table에 경로를 추가하지 않고, 서브넷에 만들어진 ENI의 사설 IP로 연결됨
-</li>
-<li>NAT Gateway는 Public Subnet에 있으며, 그 Public Subnet의 Route Table이 Internet Gateway로 향함
-</li>
-</ul>
-</li>
-</ul>
-<h3 class="s">요약</h3>
-<ul class="pts">
-<li>Public NAT Gateway: Private EC2 → 인터넷
-</li>
-<li>Private NAT Gateway: Private EC2 → VPC, 타 사설 네트워크
-</li>
-<li>Internet Gateway: VPC와 인터넷 사이의 연결 통로
-</li>
-<li>VPC Endpoint: VPC에서 지원되는 AWS 서비스로 사설 연결
-</li>
-</ul>
-    </section>
-
 <section
   id="ip-addressing"
   data-domain="3"
@@ -7258,6 +6986,279 @@ Private Subnet (AZ-B): 10.0.3.0/24</code></pre>
         </li>
       </ul>
     </section>
+
+    <section 
+      id="nat"
+      data-domain="3"
+      data-level="basic"
+    >
+      <h2 class="t">NAT Gateway: 개념과 필요성</h2>
+      <p class="tag d3">도메인 3 클라우드 기술 및 서비스</p>
+<h3 class="s">Network Address Translation이 정확히 무슨 뜻인가?</h3>
+<ul class="pts">
+<li>Private IP를 사용하는 인스턴스의 트래픽을 NAT Gateway가 Elastic IP(= 고정 Public IP)를 사용해 인터넷으로 나갈 수 있도록 주소를 변환함
+</li>
+<li>그래서 인터넷에서는 NAT Gateway의 Public IP에서 온 요청처럼 보임
+</li>
+<li>인터넷에서 응답이 돌아오면 NAT Gateway가 다시 Private IP로 변환하여 EC2로 전달함
+</li>
+<li>이 과정이 바로 Network Address Translation
+</li>
+</ul>
+<h3 class="s">NAT Gateway가 왜 필요한가?</h3>
+<ul class="pts">
+<li>Private Subnet의 EC2가 인터넷에서 직접 접근받을 수 없게 만들면서도, EC2가 인터넷 환경에 나가서 패키지를 다운로드하거나 외부 API를 호출하는 것은 허용하고 싶은 상황
+</li>
+<li>NAT가 Private Subnet → Internet 방향의 outbound 통신을 가능하게 해줌
+</li>
+<li>또한 Internet → Private EC2의 연결을 인터넷에서 선제적으로 진행하는 것은 허용하지 않음
+</li>
+</ul>
+<h3 class="s">NAT Gateway와 NAT instance의 중요 포인트</h3>
+<ul class="pts">
+<li>NAT Gateway와 instance가 인터넷으로 바로 연결해주는 것이 아니라, NAT Gateway → Internet Gateway → Internet의 구조 (결국 <strong>Internet으로 연결하는 직접적인 요소는 Internet Gateway</strong>이고, NAT Gateway는 Private IP를 사용하는 리소스가 Internet으로 나갈 수 있도록 NAT를 수행하는 장치)
+</li>
+<li>NAT Gateway와 NAT instance 모두 기본적으로 Public Subnet에 배치(단순히 이름이 Public인 것이 아니라, Route Table에 Internet Gateway로 향하는 경로가 존재하는 Subnet)
+</li>
+</ul>
+    </section>
+
+    <section 
+      id="nat-ha"
+      data-domain="3"
+      data-level="advanced"
+    >
+      <h2 class="t">NAT Gateway 고가용성과 Regional NAT Gateway</h2>
+      <p class="tag adv">심화 내용(SAA-C03 범위)</p>
+<h3 class="s">고가용성 확보와 AZ 장애에 대비한 NAT Gateway 아키텍처</h3>
+<ul class="pts">
+<li>하나의 NAT Gateway를 여러 AZ에서 공유하다가 NAT Gateway가 있는 AZ에 장애가 발생하면 다른 AZ의 리소스들도 인터넷 액세스를 잃을 수 있음
+</li>
+<li>따라서 고가용성과 장애 대비를 원한다면 각각의 AZ에 하나씩 NAT Gateway를 배치하여 하나의 AZ에 장애가 발생했을 때 다른 AZ의 인터넷 액세스에 영향이 없도록 하는 것이 고가용성을 확보하는 아키텍처임(단, 비용적인 측면에서는 더 비쌀 수밖에 없음. 따라서 위의 상황이 아니고, 비용을 최소한으로 사용하기를 원하는 경우에는 하나의 AZ에 NAT Gateway를 배치한 후 공유하는 것이 정답에 가까울 수도 있음)
+</li>
+<li>참고: 2025년 11월 20일부터 NAT Gateway에 리전 가용성 모드(Regional NAT Gateway)가 추가됨
+<ul>
+<li>하나의 NAT Gateway가 워크로드가 있는 여러 AZ로 자동 확장되어, AZ마다 NAT Gateway를 따로 만들 필요가 줄어듦(기존의 AZ 단위 방식은 Zonal NAT Gateway라고 부름)
+</li>
+<li>Regional NAT Gateway는 VPC 수준의 리소스라서 별도의 Public Subnet이 필요하지 않음
+</li>
+<li>단, Private NAT Gateway는 Regional NAT Gateway에서 지원되지 않고 Zonal 모드로만 가능함
+</li>
+</ul>
+</li>
+</ul>
+    </section>
+
+    <section 
+      id="nat-instance"
+      data-domain="3"
+      data-level="advanced"
+    >
+      <h2 class="t">NAT Gateway vs NAT Instance</h2>
+      <p class="tag adv">심화 내용(SAA-C03 범위)</p>
+<ul class="pts">
+<li>NAT Gateway(AWS 관리형 서비스)
+<ul>
+<li>AWS가 관리해주는 NAT 서비스
+</li>
+<li>AWS에게 NAT 기능을 맡김
+</li>
+</ul>
+</li>
+<li>NAT instance (EC2 인스턴스의 일종 - 사용자 관리)
+<ul>
+<li>EC2를 NAT 장비로 사용
+</li>
+<li>내가 EC2를 하나 만들어 NAT의 역할을 부여함
+</li>
+</ul>
+</li>
+<li>AWS 공식 문서에서도 NAT Gateway는 AWS가 제공하는 관리형 NAT 장치, NAT instance는 EC2에서 직접 생성하는 NAT 장치로 설명함. AWS는 일반적으로 NAT Gateway 사용을 권장함
+</li>
+</ul>
+<div class="tbl"><table>
+<caption>NAT Gateway와 NAT Instance 비교</caption>
+<thead><tr><th scope="col">항목</th><th scope="col">NAT Gateway</th><th scope="col">NAT Instance</th></tr></thead><tbody>
+<tr><th scope="row">형태</th><td>AWS 관리형 서비스</td><td>EC2 Instance</td></tr>
+<tr><th scope="row">관리</th><td><strong>AWS가 관리</strong></td><td><strong>사용자가 관리</strong></td></tr>
+<tr><th scope="row">확장성</th><td>높음</td><td>EC2 Instance 크기에 의존</td></tr>
+<tr><th scope="row">가용성</th><td>AZ 안에서는 자동 이중화, AZ 장애 대비는 AZ마다 배치</td><td>직접 구성 필요</td></tr>
+<tr><th scope="row">Security Group</th><td>❌ 연결 불가</td><td>✅ 사용 가능</td></tr>
+<tr><th scope="row">Port Forwarding</th><td>❌</td><td>✅ 가능</td></tr>
+<tr><th scope="row">Bastion Host</th><td>❌</td><td>✅ 가능</td></tr>
+<tr><th scope="row">유지보수</th><td>거의 없음</td><td>OS 패치 등 직접 관리</td></tr>
+<tr><th scope="row">일반적인 권장</th><td><strong>NAT Gateway</strong></td><td>특수한 경우</td></tr>
+</tbody></table></div>
+<h3 class="s">NAT instance의 작동 방식</h3>
+<ul class="pts">
+<li>Public Subnet에 EC2를 하나 배치
+</li>
+<li>Private EC2의 Route Table: 0.0.0.0/0 → NAT instance
+</li>
+<li>NAT instance의 Route Table: 0.0.0.0/0 → Internet Gateway
+</li>
+<li>NAT Instance 자체는 인터넷에 접근할 수 있어야하므로 Public Subnet에 있어야하고 Public IP 또는 Elastic IP가 필요
+</li>
+</ul>
+<h3 class="s">왜 NAT instance를 사용하는가?</h3>
+<ul class="pts">
+<li>EC2의 특성상 여러 관리 책임을 사용자가 가지게 됨.
+</li>
+<li>이는 운영 부담을 늘리지만, <strong>그만큼 사용자가 제어할 수 있는 영역도 많아지게 됨</strong>.
+</li>
+<li>따라서 특정 네트워크 트래픽을 세밀하게 제어하길 원하거나 사용자 지정 구성, Bastion Host 역할 동시 수행 등을 원하는 경우 NAT instance를 사용하는 것이 더 유리할 수 있음(단, EC2에 NAT와 Bastion Host를 같이 사용하는 것이 일반적인 구조인 것은 아님)
+</li>
+</ul>
+<h3 class="s">NAT instance와 Bastion Host의 차이점</h3>
+<ul class="pts">
+<li>두 서비스 모두 EC2 인스턴스를 활용하며, 사용자가 대부분의 관리 책임을 가진다는 공통점이 있음
+</li>
+<li>NAT instance는 Private Subnet에 있는 EC2로부터 인터넷으로 향하는 Outbound 통신을 가능하게 하는 역할이고, Bastion Host는 외부의 관리자가 Private EC2에 관리 목적으로 접근(Inbound)할 수 있는 진입점 역할을 함.
+</li>
+</ul>
+    </section>
+
+    <section 
+      id="vpc-endpoint"
+      data-domain="3"
+      data-level="advanced"
+    >
+      <h2 class="t">NAT Gateway vs VPC Endpoint</h2>
+      <p class="tag adv">심화 내용(SAA-C03 범위)</p>
+<ul class="pts">
+<li>한 줄로 요약하자면, <strong>프라이빗 서브넷을 인터넷에 연결하려면 NAT Gateway</strong>, <strong>다른 AWS 서비스 및 PrivateLink 기반 서비스에 연결하려면 VPC Endpoint(without internet)</strong>
+</li>
+<li>NAT Gateway: Private Subnet → 인터넷
+</li>
+<li>VPC Endpoint: Private Subnet → AWS 서비스
+</li>
+<li>상황: Private Subnet에 있는 EC2가 인터넷에 있는 GitHub에서 파일을 다운로드해야한다 → NAT Gateway
+</li>
+<li>상황: Private Subnet에 있는 EC2가 S3에 파일을 업로드해야 한다 → VPC Endpoint
+</li>
+</ul>
+<h3 class="s">왜 VPC Endpoint를 사용하는가?</h3>
+<ul class="pts">
+<li>가장 중요한 이유는 <strong>인터넷을 거칠 필요가 없기 때문</strong>
+</li>
+<li>만약 Private EC2가 S3에 접근한다고 할 때, NAT Gateway를 사용하면 NAT Gateway 비용과 데이터 처리 비용 등이 발생할 수 있음(단, 항상 VPC Endpoint가 더 저렴한 것은 아님, 상황에 따라 비용은 역전될 수 있음)
+</li>
+<li>반면에 VPC Endpoint를 활용하면 AWS 서비스로 VPC 내부에서 직접 연결할 수 있음
+</li>
+</ul>
+<p>VPC Endpoint와 NAT Gateway는 역할이 다른만큼 양립가능한 두 서비스임. 즉, 인터넷 접근과 동시에 S3 등의 AWS 서비스에 접근해야하는 경우 두 방식을 모두 사용할 수 있음.</p>
+<h3 class="s">VPC Endpoint의 종류</h3>
+<ol class="pts">
+<li>Gateway Endpoint
+<ul>
+<li><strong>S3, DynamoDB</strong>로의 접근을 원한다면 Gateway Endpoint
+</li>
+<li>Route Table에 S3/DynamoDB로의 경로를 추가
+</li>
+</ul>
+</li>
+<li>Interface Endpoint
+<ul>
+<li>AWS PrivateLink를 기반으로 함. 대부분의 AWS 서비스/PrivateLink 지원 서비스로의 접근을 원한다면 Interface Endpoint
+</li>
+<li><strong>ENI를 생성</strong>함(시험에서 Endpoint가 ENI를 생성한다는 표현이 나오면 Interface Endpoint 떠올리기)
+</li>
+</ul>
+</li>
+</ol>
+    </section>
+
+    <section 
+      id="private-nat"
+      data-domain="3"
+      data-level="advanced"
+    >
+      <h2 class="t">Private NAT Gateway</h2>
+      <p class="tag adv">심화 내용(SAA-C03 범위)</p>
+<ul class="pts">
+<li>NAT Gateway는 default로 Public Subnet에 위치하지만, Private Subnet에 배치되는 경우도 있음
+</li>
+</ul>
+<h3 class="s">Private NAT Gateway가 가지는 차이점</h3>
+<ol class="pts">
+<li>Private Subnet에 배치
+</li>
+<li>인터넷으로 직접 나가는 데 사용하지 않음
+</li>
+<li>다른 VPC나 온프레미스 네트워크 등으로 나가는 트래픽의 IP를 변환하는 데 사용
+</li>
+<li>주로 Transit Gateway 또는 Virtual Private Gateway를 통한 연결과 함께 사용
+</li>
+</ol>
+<ul class="pts">
+<li>즉, 인터넷 연결용이 아닌, 사설 네트워크 간 통신에서 주소를 변환하는 용도
+</li>
+<li>Private NAT Gateway가 왜 필요한가?
+<ul>
+<li>서로 다른 VPC나 사내 네트워크 간 통신에 주로 사용됨. 특히 네트워크 IP 주소가 겹치거나, 상대방에게 내부 EC2의 실제 IP를 노출하고 싶지 않을 경우 유용함.
+</li>
+</ul>
+</li>
+<li>주소 변환 및 연결 방법
+<ul>
+<li>VPC → Private NAT Gateway(출발지 IP를 NAT Gateway의 사설 IP로 변환) → Transit Gateway or VPN 연결 → 사내 네트워크 연결
+</li>
+</ul>
+</li>
+</ul>
+    </section>
+
+    <section 
+      id="nat-summary"
+      data-domain="3"
+      data-level="advanced"
+    >
+      <h2 class="t">NAT와 Endpoint 핵심 요약</h2>
+      <p class="tag adv">심화 내용(SAA-C03 범위)</p>
+<h3 class="s">최종 핵심 암기</h3>
+<div class="tbl"><table>
+<thead><tr><th scope="col">서비스</th><th scope="col">특징</th><th scope="col">연결 방향</th></tr></thead><tbody>
+<tr><th scope="row">NAT Gateway</th><td>AWS 관리형 NAT</td><td>Private → Internet</td></tr>
+<tr><th scope="row">NAT Instance</th><td>EC2 기반 NAT</td><td>Private → Internet</td></tr>
+<tr><th scope="row">VPC Gateway Endpoint</th><td>S3, DynamoDB로의 접근</td><td>Private → S3 / DynamoDB</td></tr>
+<tr><th scope="row">VPC Interface Endpoint</th><td>PrivateLink 기반, ENI 생성</td><td>Private → AWS Service / PrivateLink</td></tr>
+<tr><th scope="row">Bastion Host</th><td>관리 목적의 접속 진입점</td><td>Administrator → Private EC2</td></tr>
+<tr><th scope="row">Internet Gateway</th><td>VPC와 인터넷 사이의 연결 통로</td><td>VPC ↔ Internet</td></tr>
+</tbody></table></div>
+<h3 class="s">Route Table 연결</h3>
+<p>Route Table은 목적지에 따라 다음에 어디로 보낼지를 결정하는 길 안내표입니다.</p>
+<div class="flow" role="group" aria-label="Route Table에서 목적지별 연결 경로">
+  <div class="top"><span class="box key">Route Table</span></div>
+  <div class="arr top" aria-hidden="true">↓</div>
+  <div class="cols3">
+    <div class="col"><span class="box">Private Subnet</span><span class="arr" aria-hidden="true">↓</span><span class="box">NAT Gateway</span><span class="arr" aria-hidden="true">↓</span><span class="box">Internet Gateway</span><span class="arr" aria-hidden="true">↓</span><span class="box">Internet</span></div>
+    <div class="col"><span class="box">S3 / DynamoDB</span><span class="arr" aria-hidden="true">↓</span><span class="box">Gateway Endpoint</span></div>
+    <div class="col"><span class="box">AWS Service</span><span class="arr" aria-hidden="true">↓</span><span class="box">Interface Endpoint</span></div>
+  </div>
+</div>
+<ul class="pts">
+<li>참고: 위 그림은 개념을 단순화한 것임
+<ul>
+<li>Route Table에 경로를 추가하는 방식은 Gateway Endpoint(S3/DynamoDB)임. Interface Endpoint는 Route Table에 경로를 추가하지 않고, 서브넷에 만들어진 ENI의 사설 IP로 연결됨
+</li>
+<li>NAT Gateway는 Public Subnet에 있으며, 그 Public Subnet의 Route Table이 Internet Gateway로 향함
+</li>
+</ul>
+</li>
+</ul>
+<h3 class="s">요약</h3>
+<ul class="pts">
+<li>Public NAT Gateway: Private EC2 → 인터넷
+</li>
+<li>Private NAT Gateway: Private EC2 → VPC, 타 사설 네트워크
+</li>
+<li>Internet Gateway: VPC와 인터넷 사이의 연결 통로
+</li>
+<li>VPC Endpoint: VPC에서 지원되는 AWS 서비스로 사설 연결
+</li>
+</ul>
+    </section>
+
     <p class="group">AWS 아키텍처 핵심 개념</p>
     <section 
       id="ha"
