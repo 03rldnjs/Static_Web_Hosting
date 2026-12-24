@@ -23,7 +23,8 @@ document.addEventListener("DOMContentLoaded", () => {
         return {
             id: section.id,
             title: title ? title.textContent.trim() : section.id,
-            content: section.textContent.trim(),
+            // 공백을 미리 정리해야 미리보기의 위치 계산이 어긋나지 않음
+            content: section.textContent.replace(/\s+/g, " ").trim(),
             domain: section.dataset.domain,
             level: section.dataset.level
         };
@@ -163,6 +164,47 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ==============================
+    // 4-1. 섹션 안의 정확한 위치로 이동
+    // ==============================
+
+    function findTarget(section, keywords) {
+        const elements = Array.from(
+            section.querySelectorAll("h2, h3, h4, p, li, tr, div")
+        );
+        const hasAll = el => keywords.every(k => normalize(el.textContent).includes(k));
+        const hasAny = el => keywords.some(k => normalize(el.textContent).includes(k));
+        // 자식 중에 조건을 만족하는 요소가 없는, 가장 안쪽 요소
+        const deepest = test => elements.find(el =>
+            test(el) && !elements.some(c => c !== el && el.contains(c) && test(c))
+        );
+
+        // 우선순위: 소제목 > 검색어를 모두 포함한 본문 > 하나라도 포함한 본문
+        return (
+            elements.find(el => /^H[234]$/.test(el.tagName) && hasAll(el)) ||
+            deepest(hasAll) ||
+            deepest(hasAny) ||
+            section
+        );
+    }
+
+    function scrollToMatch(sectionId, keywords) {
+        const section = document.getElementById(sectionId);
+        if (!section) {
+            return;
+        }
+
+        // ui.js가 학습 영역을 전환하고 섹션으로 이동한 뒤에 실행
+        setTimeout(() => {
+            const target = findTarget(section, keywords);
+            target.scrollIntoView({ block: "center" });
+            target.animate(
+                [{ backgroundColor: "rgba(255, 200, 0, 0.45)" }, { backgroundColor: "transparent" }],
+                { duration: 2000 }
+            );
+        }, 100);
+    }
+
+    // ==============================
     // 5. 검색 결과 출력
     // ==============================
 
@@ -253,6 +295,7 @@ document.addEventListener("DOMContentLoaded", () => {
             link.addEventListener("click", () => {
                 searchInput.value = "";
                 resultsContainer.replaceChildren();
+                scrollToMatch(item.id, keywords);
             });
 
             resultsContainer.appendChild(link);
