@@ -1472,9 +1472,48 @@ body:has(#study-page:not([hidden])) .hero .lead {
       <li><a href="#ct-controls" class="adv">Controls(Guardrails)<span class="nav-adv">심화</span></a></li>
       <li><a href="#ct-factory" class="adv">Account Factory<span class="nav-adv">심화</span></a></li>
     </ul>
-    </nav>
 
-  </div>  
+    
+    <h2>AWS 요금 및 비용 관리</h2>
+    <ul>
+      <li><a href="#aws-pricing-models" class="d4">AWS Pricing Models</a></li>
+      <li><a href="#aws-budgets" class="d4">AWS Budgets</a></li>
+      <li><a href="#cost-explorer" class="d4">AWS Cost Explorer</a></li>
+      <li><a href="#cost-usage-reports" class="d4">Cost and Usage Reports</a></li>
+      <li><a href="#pricing-calculator" class="d4">AWS Pricing Calculator</a></li>
+      <li><a href="#billing-conductor" class="d4">AWS Billing Conductor</a></li>
+      <li><a href="#cost-allocation-tags" class="d4">Cost Allocation Tags</a></li>
+      <li><a href="#aws-marketplace" class="d4">AWS Marketplace</a></li>
+    </ul>
+
+    <h2>AWS Support 및 계정 상태</h2>
+    <ul>
+      <li><a href="#aws-support-center" class="d4">AWS Support Center</a></li>
+      <li><a href="#aws-support-plans" class="d4">AWS Support Plans</a></li>
+      <li><a href="#trusted-advisor" class="d4">AWS Trusted Advisor</a></li>
+      <li><a href="#aws-health-dashboard" class="d4">AWS Health Dashboard</a></li>
+      <li><a href="#aws-health-api" class="d4">AWS Health API</a></li>
+      <li><a href="#aws-trust-safety" class="d4">AWS Trust & Safety</a></li>
+    </ul>
+
+    <h2>AWS 기술 자료 및 파트너</h2>
+    <ul>
+      <li><a href="#aws-technical-resources" class="d4">AWS Technical Resources</a></li>
+      <li><a href="#aws-partner-network" class="d4">AWS Partner Network</a></li>
+      <li><a href="#aws-professional-services" class="d4">AWS Professional Services</a></li>
+      <li><a href="#aws-solutions-architects" class="d4">AWS Solutions Architects</a></li>
+    </ul>
+
+    <h2>AWS 추가 프로그램</h2>
+    <ul>
+      <li><a href="#aws-activate" class="d4">AWS Activate</a></li>
+      <li><a href="#aws-iq" class="d4">AWS IQ</a></li>
+      <li><a href="#aws-managed-services" class="d4">AWS Managed Services</a></li>
+    </ul>
+
+    </nav>
+  </div>
+    
 
   <main>
     <!-- 검색 기능 -->
@@ -6074,6 +6113,899 @@ body:has(#study-page:not([hidden])) .hero .lead {
       </dl>
       <h3 class="s">Savings Plans와 RI의 관계</h3>
       <p>둘 다 장기 약정으로 할인을 받지만 약정 방식이 다릅니다. Savings Plans는 시간당 금액 기준으로 사용량을 약정하고, RI는 특정 인스턴스 구성 또는 패밀리, 리전 등의 조건에 따라 할인을 받습니다. RI는 유형에 따라 조건과 유연성이 달라집니다.</p>
+    </section>
+    
+    <p class="group">AWS 요금 및 비용 관리</p>
+
+    <section
+      id="aws-pricing-models"
+      data-domain="4"
+      data-level="basic"
+    >
+      <h2 class="t">AWS Pricing Models</h2>
+      <p class="tag d4">도메인 4 요금 및 지원</p>
+
+      <p>AWS는 서비스의 종류와 사용 방식에 따라 다양한 요금 모델을 제공합니다. 주요 요금 모델은 사용량 기반 과금, 장기 약정 할인, 유휴 컴퓨팅 용량 활용 등으로 구분할 수 있습니다.</p>
+
+      <dl class="def">
+        <dt>Pay-as-you-go</dt>
+        <dd>실제로 사용한 리소스에 따라 비용을 지불하는 방식입니다. 초기 대규모 투자 없이 필요한 리소스를 온디맨드 방식으로 사용할 수 있습니다.</dd>
+
+        <dt>Commitment-based Discounts</dt>
+        <dd>일정 기간 컴퓨팅 사용량을 약정하는 대신 할인 요금을 적용받는 방식입니다. 대표적으로 Reserved Instances(RI)와 Savings Plans가 있습니다.
+          <ul>
+            <li>Reserved Instances: 특정 인스턴스 구성 또는 조건을 기반으로 할인</li>
+            <li>Savings Plans: 시간당 일정 금액의 컴퓨팅 사용량을 약정하고 할인</li>
+          </ul>
+          자세한 내용은 <a href="#ec2-pricing">EC2 인스턴스 구매 옵션</a> 및 <a href="#savings">Savings Plans</a> 항목을 참고하세요.
+        </dd>
+
+        <dt>Spot Instances</dt>
+        <dd>AWS의 유휴 컴퓨팅 용량을 할인된 가격으로 사용하는 방식입니다. 비용이 저렴하지만 AWS가 용량을 회수할 수 있으므로 중단을 허용할 수 있는 워크로드에 적합합니다. 자세한 내용은 <a href="#ec2-pricing">EC2 인스턴스 구매 옵션</a>을 참고하세요.</dd>
+
+        <dt>Dedicated Capacity</dt>
+        <dd>고객 전용 물리적 하드웨어를 사용하는 방식입니다. Dedicated Hosts는 물리 서버 전체를 할당받고, Dedicated Instances는 다른 고객과 물리적 하드웨어를 공유하지 않는 인스턴스를 사용합니다.</dd>
+      </dl>
+
+      <h3 class="s">Data Transfer Pricing</h3>
+      <p>AWS 데이터 전송 요금은 데이터가 이동하는 방향과 위치, 서비스에 따라 달라집니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>전송 유형</th>
+              <th>일반적인 요금 특성</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Data Transfer In</td>
+              <td>인터넷에서 AWS로 들어오는 데이터 전송은 일반적으로 무료입니다.</td>
+            </tr>
+            <tr>
+              <td>Data Transfer Out</td>
+              <td>AWS에서 인터넷으로 나가는 데이터 전송은 일반적으로 요금이 발생합니다.</td>
+            </tr>
+            <tr>
+              <td>Same Region</td>
+              <td>동일 리전 내 서비스 간 전송은 서비스와 전송 경로에 따라 무료 또는 유료입니다.</td>
+            </tr>
+            <tr>
+              <td>Cross-AZ</td>
+              <td>서로 다른 AZ 간 데이터 전송에 요금이 발생할 수 있습니다.</td>
+            </tr>
+            <tr>
+              <td>Cross-Region</td>
+              <td>서로 다른 리전 간 데이터 전송은 일반적으로 요금이 발생합니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <h3>시험 포인트</h3>
+        <ul>
+          <li>장기 약정 없이 사용량에 따라 비용 지불 → Pay-as-you-go</li>
+          <li>장기 사용을 약정하고 할인 → Reserved Instances 또는 Savings Plans</li>
+          <li>중단을 허용할 수 있는 저비용 컴퓨팅 → Spot Instances</li>
+          <li>인터넷에서 AWS로 들어오는 데이터는 일반적으로 무료이지만, AWS에서 외부 인터넷으로 나가는 데이터는 일반적으로 유료입니다.</li>
+          <li>데이터 전송 요금은 서비스와 네트워크 경로에 따라 달라질 수 있습니다.</li>
+        </ul>
+      </div>
+    </section>
+    
+    <section
+      id="aws-budgets"
+      data-domain="4"
+      data-level="basic"
+    >
+      <h2 class="t">AWS Budgets</h2>
+      <p class="tag d4">도메인 4 요금 및 지원</p>
+
+      <p>사용자가 커스텀 예산을 설정하고, 실제 비용이나 사용량이 설정한 한도에 도달하거나 초과할 것으로 예상될 때 알림을 제공하는 비용 관리 서비스입니다.</p>
+
+      <h3 class="s">주요 기능</h3>
+      <dl class="def">
+        <dt>Cost Budget</dt>
+        <dd>사용자가 설정한 비용 예산을 기준으로 실제 지출 및 예상 지출을 추적합니다.</dd>
+
+        <dt>Usage Budget</dt>
+        <dd>특정 AWS 서비스의 사용량을 기준으로 예산을 설정하고 추적합니다.</dd>
+
+        <dt>Reservation Budget</dt>
+        <dd>Reserved Instances의 사용률 및 적용 범위를 추적합니다.</dd>
+
+        <dt>Savings Plans Budget</dt>
+        <dd>Savings Plans의 사용률 및 적용 범위를 추적합니다.</dd>
+      </dl>
+
+      <h3 class="s">Actual Cost와 Forecasted Cost</h3>
+      <ul class="pts">
+        <li>Actual Cost: 실제 발생한 비용을 기준으로 알림을 설정합니다.</li>
+        <li>Forecasted Cost: 예상 비용이 설정한 예산을 초과할 것으로 예측되면 알림을 제공합니다.</li>
+        <li>Email 및 Amazon SNS를 통한 알림을 구성할 수 있습니다.</li>
+      </ul>
+
+      <h3 class="s">Budget Actions</h3>
+      <p>예산 한도에 도달하거나 초과할 때 사전에 설정한 자동화 조치를 실행할 수 있습니다.</p>
+      <ul class="pts">
+        <li>IAM 정책을 적용하여 특정 작업을 제한할 수 있습니다.</li>
+        <li>SCP를 적용하여 조직 계정의 사용을 제한할 수 있습니다.</li>
+        <li>특정 EC2 또는 RDS 인스턴스 등의 리소스에 대해 사전에 정의한 조치를 실행할 수 있습니다.</li>
+      </ul>
+
+      <div class="note">
+        <h3>시험 포인트</h3>
+        <ul>
+          <li>사용자 지정 예산 설정 및 비용 초과 알림 → AWS Budgets</li>
+          <li>실제 비용과 예상 비용을 기준으로 알림 설정 가능</li>
+          <li>Budget Actions를 통한 자동화된 조치 가능</li>
+          <li>EC2 인스턴스의 적절한 성능이나 사양을 분석하여 추천하는 서비스는 아닙니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section
+      id="cost-explorer"
+      data-domain="4"
+      data-level="basic"
+    >
+      <h2 class="t">AWS Cost Explorer</h2>
+      <p class="tag d4">도메인 4 요금 및 지원</p>
+
+      <p>AWS에서 발생한 과거 비용과 사용량을 시각화하고 분석하는 서비스입니다. 비용 추세를 파악하고 향후 지출을 예측하여 비용 관리에 활용할 수 있습니다.</p>
+
+      <h3 class="s">주요 기능</h3>
+      <ul class="pts">
+        <li>서비스별, 계정별, 리전별 비용 분석</li>
+        <li>시간에 따른 AWS 비용 및 사용량 변화 확인</li>
+        <li>과거 비용 패턴 및 사용량 추세 분석</li>
+        <li>향후 최대 18개월의 비용 예측(Forecast)</li>
+        <li>필터와 그룹화를 활용한 세부 비용 분석</li>
+      </ul>
+
+      <h3 class="s">Cost Explorer와 AWS Budgets 비교</h3>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>AWS Budgets</th>
+              <th>Cost Explorer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>주요 목적</td>
+              <td>예산 설정 및 알림</td>
+              <td>비용 시각화 및 분석</td>
+            </tr>
+            <tr>
+              <td>주요 기능</td>
+              <td>비용 한도 및 초과 알림</td>
+              <td>과거 비용 분석 및 미래 예측</td>
+            </tr>
+            <tr>
+              <td>핵심 키워드</td>
+              <td>Budget, Threshold, Alert</td>
+              <td>Visualize, Analyze, Forecast</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <h3>시험 포인트</h3>
+        <ul>
+          <li>과거 AWS 비용을 그래프로 분석 → Cost Explorer</li>
+          <li>향후 비용 추세를 예측 → Cost Explorer</li>
+          <li>비용이 설정한 예산을 초과할 때 알림 → AWS Budgets</li>
+        </ul>
+      </div>
+    </section>
+
+    <section
+      id="cost-usage-reports"
+      data-domain="4"
+      data-level="basic"
+    >
+      <h2 class="t">AWS Cost and Usage Reports (CUR)</h2>
+      <p class="tag d4">도메인 4 요금 및 지원</p>
+
+      <p>AWS 사용량과 비용에 대한 상세 데이터를 제공하는 보고서입니다. AWS에서 제공하는 가장 세분화된 비용 및 사용량 데이터를 기반으로 상세한 비용 분석과 정산 작업을 수행할 수 있습니다.</p>
+
+      <h3 class="s">주요 특징</h3>
+      <ul class="pts">
+        <li>서비스, 계정, 리전, 사용 유형 등 다양한 기준으로 상세 비용 확인</li>
+        <li>시간별, 일별 또는 월별 보고서 생성</li>
+        <li>Cost Allocation Tags를 활용한 비용 구분 가능</li>
+        <li>Amazon S3 버킷으로 보고서 전달</li>
+        <li>Amazon Athena, Amazon Redshift 등의 분석 도구와 연동 가능</li>
+      </ul>
+
+      <h3 class="s">Cost Explorer와 CUR 비교</h3>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>Cost Explorer</th>
+              <th>Cost and Usage Reports</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>목적</td>
+              <td>비용 시각화 및 추세 분석</td>
+              <td>상세 비용 및 사용량 데이터 제공</td>
+            </tr>
+            <tr>
+              <td>형태</td>
+              <td>그래프 및 대시보드</td>
+              <td>상세 보고서 파일</td>
+            </tr>
+            <tr>
+              <td>활용</td>
+              <td>비용 추세 및 예측</td>
+              <td>세부 정산 및 별도 데이터 분석</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <h3>시험 포인트</h3>
+        <ul>
+          <li>가장 상세한 AWS 비용 및 사용량 데이터 → CUR</li>
+          <li>Amazon S3에 저장되는 상세 청구 보고서 → CUR</li>
+          <li>Athena를 사용한 상세 비용 분석 → CUR 데이터를 S3에 저장한 후 분석</li>
+        </ul>
+      </div>
+    </section>
+
+    <section
+      id="cost-allocation-tags"
+      data-domain="4"
+      data-level="basic"
+    >
+      <h2 class="t">Cost Allocation Tags</h2>
+      <p class="tag d4">도메인 4 요금 및 지원</p>
+
+      <p>AWS 리소스에 태그를 지정하여 프로젝트, 부서, 팀 또는 애플리케이션별로 비용을 구분하고 추적할 수 있도록 하는 기능입니다.</p>
+
+      <h3 class="s">태그 구성 예시</h3>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>Tag Key</th>
+              <th>Tag Value</th>
+              <th>활용 목적</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Project</td>
+              <td>WebHosting</td>
+              <td>프로젝트별 비용 추적</td>
+            </tr>
+            <tr>
+              <td>Department</td>
+              <td>Development</td>
+              <td>부서별 비용 구분</td>
+            </tr>
+            <tr>
+              <td>Environment</td>
+              <td>Production</td>
+              <td>운영 환경별 비용 분석</td>
+            </tr>
+            <tr>
+              <td>Owner</td>
+              <td>Team-A</td>
+              <td>담당 팀별 비용 확인</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="s">주요 특징</h3>
+      <ul class="pts">
+        <li>User-defined Tags: 사용자가 직접 생성하고 지정하는 태그</li>
+        <li>AWS-generated Tags: AWS가 생성하고 관리하는 태그</li>
+        <li>Billing and Cost Management 콘솔에서 비용 할당 태그를 활성화해야 비용 분석에 활용할 수 있습니다.</li>
+        <li>Cost Explorer 및 Cost and Usage Reports에서 태그별 비용을 분석할 수 있습니다.</li>
+      </ul>
+
+      <div class="note">
+        <h3>시험 포인트</h3>
+        <ul>
+          <li>프로젝트 또는 부서별 AWS 비용 추적 → Cost Allocation Tags</li>
+          <li>태그를 생성하는 것만으로 비용 분석에 자동 반영되는 것은 아니며, 비용 할당 태그 활성화가 필요합니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section
+      id="aws-marketplace"
+      data-domain="4"
+      data-level="basic"
+    >
+      <h2 class="t">AWS Marketplace</h2>
+      <p class="tag d4">도메인 4 요금 및 지원</p>
+
+      <p>AWS 고객이 타사 소프트웨어, 데이터 제품 및 관련 서비스를 검색하고 구매하여 AWS 환경에 배포할 수 있도록 지원하는 디지털 마켓플레이스입니다.</p>
+
+      <h3 class="s">주요 상품 유형</h3>
+      <dl class="def">
+        <dt>AMI</dt>
+        <dd>Amazon Machine Image 형태로 제공되는 소프트웨어를 EC2 인스턴스에 배포할 수 있습니다.</dd>
+
+        <dt>SaaS</dt>
+        <dd>Software as a Service 형태로 제공되는 소프트웨어를 구독하여 사용할 수 있습니다.</dd>
+
+        <dt>Containers</dt>
+        <dd>컨테이너 기반 소프트웨어와 솔루션을 사용할 수 있습니다.</dd>
+
+        <dt>Data Products</dt>
+        <dd>데이터 및 데이터 관련 제품을 구매하거나 구독할 수 있습니다.</dd>
+
+        <dt>Professional Services</dt>
+        <dd>일부 제품과 관련된 구축, 구현 및 전문 서비스를 찾을 수 있습니다.</dd>
+      </dl>
+
+      <div class="note">
+        <h3>시험 포인트</h3>
+        <ul>
+          <li>AWS에서 타사 소프트웨어를 구매하고 배포 → AWS Marketplace</li>
+          <li>보안, 분석, 데이터베이스 등 다양한 외부 소프트웨어를 검색하고 활용할 수 있습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <p class="group">AWS Support 및 계정 상태</p>
+
+    <section
+      id="aws-support-center"
+      data-domain="4"
+      data-level="basic"
+    >
+      <h2 class="t">AWS Support Center</h2>
+      <p class="tag d4">도메인 4 요금 및 지원</p>
+
+      <p>AWS 고객이 AWS Support 팀에 문의를 제출하고 답변을 확인하며, 지원 사례(Support Case)를 관리하는 창구입니다.</p>
+
+      <h3 class="s">주요 기능</h3>
+      <ul class="pts">
+        <li>기술적인 문제에 대한 지원 요청</li>
+        <li>계정 및 결제 관련 문의</li>
+        <li>서비스 할당량(Service Quotas) 증가 요청</li>
+        <li>기존 Support Case의 진행 상태 확인 및 관리</li>
+      </ul>
+
+      <h3 class="s">Support Case</h3>
+      <p>Open a case 또는 Create a support case는 AWS Support Center에서 문제를 설명하고 지원 사례를 생성하는 행위입니다.</p>
+      <ul class="pts">
+        <li>Basic Support에서는 기술 지원 Case를 생성할 수 없습니다.</li>
+        <li>Basic Support에서도 계정 및 결제 관련 문의는 가능합니다.</li>
+        <li>기술 지원 Case의 이용 가능 여부와 지원 채널은 Support Plan에 따라 달라집니다.</li>
+      </ul>
+
+      <div class="note">
+        <h3>시험 포인트</h3>
+        <ul>
+          <li>AWS 기술 지원 문의 제출 및 Case 관리 → AWS Support Center</li>
+          <li>Basic Support는 기술 지원 Case를 제공하지 않지만 계정 및 결제 지원은 가능합니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section
+      id="aws-support-plans"
+      data-domain="4"
+      data-level="basic"
+    >
+      <h2 class="t">AWS Support Plans</h2>
+      <p class="tag d4">도메인 4 요금 및 지원</p>
+
+      <p>AWS Support Plan은 AWS 사용 중 발생하는 기술적 문제와 계정 관련 문제에 대해 지원을 제공하는 체계입니다. 지원 채널, Trusted Advisor 검사 범위, 응답 목표 및 전문 지원 수준은 플랜에 따라 다릅니다.</p>
+
+      <h3 class="s">최신 Support Plan 체계</h3>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>플랜</th>
+              <th>주요 대상</th>
+              <th>핵심 특징</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Basic</td>
+              <td>모든 AWS 계정</td>
+              <td>계정 및 결제 지원, 기본적인 기술 자료와 일부 Trusted Advisor 검사</td>
+            </tr>
+            <tr>
+              <td>Business Support+</td>
+              <td>프로덕션 워크로드</td>
+              <td>24/7 기술 지원, 전체 Trusted Advisor 검사</td>
+            </tr>
+            <tr>
+              <td>Enterprise Support</td>
+              <td>비즈니스 핵심 워크로드</td>
+              <td>지정 TAM 및 24/7 기술 지원</td>
+            </tr>
+            <tr>
+              <td>Unified Operations</td>
+              <td>미션 크리티컬 워크로드</td>
+              <td>고급 운영 지원 및 신속한 사고 대응 체계</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="s">Support Plan별 핵심 특징</h3>
+      <dl class="def">
+        <dt>Basic Support</dt>
+        <dd>
+          모든 AWS 계정에 기본으로 제공됩니다.
+          <ul>
+            <li>계정 및 결제 관련 지원</li>
+            <li>AWS 공식 문서, 백서, 기술 자료 이용</li>
+            <li>일부 Trusted Advisor 검사 이용</li>
+            <li>기술 지원 Case 생성 불가</li>
+          </ul>
+        </dd>
+
+        <dt>Business Support+</dt>
+        <dd>
+          프로덕션 워크로드를 운영하는 고객을 위한 기술 지원 플랜입니다.
+          <ul>
+            <li>24/7 기술 지원</li>
+            <li>전화, 채팅, 웹을 통한 지원</li>
+            <li>전체 Trusted Advisor 검사 이용</li>
+            <li>중요도에 따른 최초 응답 목표 제공</li>
+          </ul>
+        </dd>
+
+        <dt>Enterprise Support</dt>
+        <dd>
+          비즈니스 핵심 워크로드를 운영하는 기업을 위한 지원 플랜입니다.
+          <ul>
+            <li>24/7 기술 지원</li>
+            <li>지정 Technical Account Manager(TAM)</li>
+            <li>아키텍처 및 운영 관련 기술 지원</li>
+            <li>전체 Trusted Advisor 검사 이용</li>
+          </ul>
+        </dd>
+
+        <dt>Unified Operations</dt>
+        <dd>
+          미션 크리티컬 워크로드를 운영하는 고객을 위한 고급 운영 지원 체계입니다. 신속한 사고 대응과 전문적인 운영 지원을 제공합니다.
+        </dd>
+      </dl>
+
+      <h3 class="s">레거시 Support Plan 명칭</h3>
+      <p>기존 AWS Support Plan 자료 및 일부 시험 대비 자료에서는 Developer Support와 Business Support라는 명칭을 사용할 수 있습니다.</p>
+      <ul class="pts">
+        <li>Developer Support: 개발 및 테스트 환경을 위한 기존 이메일 기반 기술 지원 플랜</li>
+        <li>Business Support: 프로덕션 워크로드를 위한 기존 24/7 기술 지원 플랜</li>
+        <li>기존 Developer Support 및 Business Support는 새로운 플랜 체계로 전환되는 레거시 플랜입니다.</li>
+      </ul>
+
+      <h3 class="s">Support Plan과 Trusted Advisor</h3>
+      <ul class="pts">
+        <li>Basic Support: 일부 핵심 Trusted Advisor 검사 이용</li>
+        <li>유료 기술 지원 플랜: 전체 Trusted Advisor 검사 이용</li>
+      </ul>
+
+      <div class="note">
+        <h3>시험 포인트</h3>
+        <ul>
+          <li>모든 계정에 기본 포함 → Basic Support</li>
+          <li>기술 지원 Case 생성 및 24/7 기술 지원 → 유료 기술 지원 플랜</li>
+          <li>지정된 기술 계정 관리자 → Enterprise Support의 TAM</li>
+          <li>지원 응답 시간은 최초 응답 목표이며 문제 해결 완료 시간을 의미하지 않습니다.</li>
+          <li>기존 Developer / Business 플랜과 새로운 Business Support+를 혼동하지 않도록 주의합니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section
+      id="trusted-advisor"
+      data-domain="4"
+      data-level="basic"
+    >
+      <h2 class="t">AWS Trusted Advisor</h2>
+      <p class="tag d4">도메인 4 요금 및 지원</p>
+
+      <p>AWS 모범 사례(Best Practices)를 기반으로 사용자의 AWS 환경을 분석하고 비용 절감, 성능 향상, 보안 강화 및 장애 방지를 위한 권장 사항을 제공하는 서비스입니다.</p>
+
+      <h3 class="s">주요 검사 영역</h3>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>검사 영역</th>
+              <th>주요 목적</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cost Optimization</td>
+              <td>불필요한 비용 및 리소스 최적화</td>
+            </tr>
+            <tr>
+              <td>Performance</td>
+              <td>성능 개선 권장 사항</td>
+            </tr>
+            <tr>
+              <td>Security</td>
+              <td>보안 설정 및 위험 요소 확인</td>
+            </tr>
+            <tr>
+              <td>Fault Tolerance</td>
+              <td>장애 대비 및 복구 능력 개선</td>
+            </tr>
+            <tr>
+              <td>Service Limits</td>
+              <td>AWS 서비스 할당량 및 제한 확인</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="s">주요 활용 사례</h3>
+      <ul class="pts">
+        <li>사용하지 않는 리소스 확인 및 비용 절감</li>
+        <li>보안 그룹의 위험한 설정 점검</li>
+        <li>서비스 할당량 초과 위험 확인</li>
+        <li>장애 대비 및 내결함성 개선 권장</li>
+        <li>성능 최적화를 위한 구성 개선 권장</li>
+      </ul>
+
+      <h3 class="s">AWS Budgets와 비교</h3>
+      <ul class="pts">
+        <li>AWS Budgets: 사용자가 설정한 예산과 비용 한도를 추적하고 알림 제공</li>
+        <li>Trusted Advisor: AWS 환경을 분석하여 모범 사례에 따른 개선 사항을 권장</li>
+      </ul>
+
+      <div class="note">
+        <h3>시험 포인트</h3>
+        <ul>
+          <li>AWS 모범 사례를 기반으로 환경을 분석하고 권장 사항 제공 → Trusted Advisor</li>
+          <li>비용, 성능, 보안, 장애 방지 및 서비스 제한 검사</li>
+          <li>Trusted Advisor의 검사 범위는 Support Plan에 따라 달라집니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section
+      id="aws-health-dashboard"
+      data-domain="4"
+      data-level="basic"
+    >
+      <h2 class="t">AWS Health Dashboard</h2>
+      <p class="tag d4">도메인 4 요금 및 지원</p>
+
+      <p>AWS 서비스 상태 및 사용자 계정에 영향을 줄 수 있는 이벤트를 확인하는 대시보드입니다.</p>
+
+      <h3 class="s">Service health</h3>
+      <ul class="pts">
+        <li>AWS 서비스 전반의 공개된 상태 이벤트를 제공합니다.</li>
+        <li>특정 AWS 계정에 국한되지 않는 공개 서비스 장애 및 운영 이슈를 확인할 수 있습니다.</li>
+        <li>AWS 계정에 로그인하지 않아도 확인할 수 있습니다.</li>
+      </ul>
+
+      <h3 class="s">Your account health</h3>
+      <ul class="pts">
+        <li>로그인한 AWS 계정에 영향을 주는 이벤트를 확인할 수 있습니다.</li>
+        <li>특정 리소스에 영향을 주는 인프라 문제 및 예정된 유지보수 정보를 제공합니다.</li>
+        <li>계정별 조치가 필요한 이벤트를 확인할 수 있습니다.</li>
+      </ul>
+
+      <h3 class="s">Service health와 Your account health 비교</h3>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>Service health</th>
+              <th>Your account health</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>대상</td>
+              <td>AWS 서비스 전반의 공개 이벤트</td>
+              <td>본인 계정에 영향을 주는 이벤트</td>
+            </tr>
+            <tr>
+              <td>로그인</td>
+              <td>불필요</td>
+              <td>필요</td>
+            </tr>
+            <tr>
+              <td>주요 목적</td>
+              <td>AWS 서비스 상태 확인</td>
+              <td>내 리소스에 영향을 주는 문제 확인</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <h3>시험 포인트</h3>
+        <ul>
+          <li>AWS 서비스 전반의 공개 장애 확인 → Service health</li>
+          <li>특정 AWS 계정에 영향을 주는 이벤트 확인 → Your account health</li>
+        </ul>
+      </div>
+    </section>
+
+    <section
+      id="aws-health-api"
+      data-domain="4"
+      data-level="basic"
+    >
+      <h2 class="t">AWS Health API</h2>
+      <p class="tag d4">도메인 4 요금 및 지원</p>
+
+      <p>AWS Health 이벤트를 프로그래밍 방식으로 조회하고 모니터링할 수 있도록 지원하는 API입니다.</p>
+
+      <h3 class="s">주요 기능</h3>
+      <ul class="pts">
+        <li>AWS 서비스 장애 및 운영 이벤트 조회</li>
+        <li>특정 계정에 영향을 주는 Health 이벤트 확인</li>
+        <li>Amazon EventBridge와 연동하여 이벤트 기반 알림 구성</li>
+        <li>운영 자동화 및 장애 대응 프로세스 구축</li>
+      </ul>
+
+      <div class="note">
+        <h3>시험 포인트</h3>
+        <ul>
+          <li>콘솔에서 AWS 상태 및 이벤트 확인 → AWS Health Dashboard</li>
+          <li>프로그램을 통해 Health 이벤트 조회 및 자동화 → AWS Health API</li>
+        </ul>
+      </div>
+    </section>
+
+    <section
+      id="aws-trust-safety"
+      data-domain="4"
+      data-level="basic"
+    >
+      <h2 class="t">AWS Trust & Safety</h2>
+      <p class="tag d4">도메인 4 요금 및 지원</p>
+
+      <p>AWS 환경에서 발생하는 악용 행위 및 AWS 정책 위반 문제를 신고하고 대응하는 지원 체계입니다.</p>
+
+      <h3 class="s">주요 활용 사례</h3>
+      <ul class="pts">
+        <li>AWS 리소스를 이용한 스팸 활동 신고</li>
+        <li>피싱 및 악성 콘텐츠 신고</li>
+        <li>AWS Acceptable Use Policy 위반 관련 신고</li>
+        <li>악용 행위 및 부적절한 AWS 리소스 사용에 대한 신고</li>
+      </ul>
+
+      <div class="note">
+        <h3>시험 포인트</h3>
+        <ul>
+          <li>AWS 리소스의 악용 및 정책 위반 신고 → AWS Trust & Safety</li>
+          <li>일반적인 AWS 기술 장애 문의를 처리하는 Support Center와 구분합니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <p class="group">AWS 기술 자료 및 파트너</p>
+
+    <section
+      id="aws-technical-resources"
+      data-domain="4"
+      data-level="basic"
+    >
+      <h2 class="t">AWS Technical Resources</h2>
+      <p class="tag d4">도메인 4 요금 및 지원</p>
+
+      <p>AWS 서비스를 학습하고 기술적인 문제를 해결하거나 클라우드 아키텍처를 설계할 때 활용할 수 있는 공식 자료 및 커뮤니티입니다.</p>
+
+      <dl class="def">
+        <dt>AWS re:Post</dt>
+        <dd>AWS 관련 기술 질문과 답변을 공유하는 커뮤니티 기반 지식 플랫폼입니다. 다른 사용자 및 전문가와 기술 정보를 공유하고 문제 해결 방법을 찾을 수 있습니다.</dd>
+
+        <dt>AWS Knowledge Center</dt>
+        <dd>AWS 사용자가 자주 겪는 문제와 질문에 대한 공식적인 해결 방법을 제공하는 지식 저장소입니다.</dd>
+
+        <dt>AWS Documentation</dt>
+        <dd>AWS 서비스의 기능, 구성 방법, API 및 사용 절차를 설명하는 공식 기술 문서입니다.</dd>
+
+        <dt>AWS Whitepapers</dt>
+        <dd>클라우드 아키텍처, 보안, 운영 및 설계 원칙 등에 대한 기술적 가이드를 제공합니다.</dd>
+
+        <dt>AWS Blogs</dt>
+        <dd>새로운 서비스와 기능, 기술 활용 사례 및 AWS 관련 최신 소식을 제공합니다.</dd>
+
+        <dt>AWS Prescriptive Guidance</dt>
+        <dd>클라우드 마이그레이션, 아키텍처 설계 및 기술 구현을 위한 구체적인 지침과 권장 사항을 제공합니다.</dd>
+      </dl>
+
+      <div class="note">
+        <h3>시험 포인트</h3>
+        <ul>
+          <li>AWS 사용자와 전문가가 질문 및 답변 공유 → re:Post</li>
+          <li>자주 발생하는 문제에 대한 공식 해결 자료 → Knowledge Center</li>
+          <li>AWS 서비스의 공식 설명 및 사용 방법 → Documentation</li>
+          <li>아키텍처 및 기술 구현을 위한 상세 가이드 → Prescriptive Guidance</li>
+        </ul>
+      </div>
+    </section>
+
+    <section
+      id="aws-partner-network"
+      data-domain="4"
+      data-level="basic"
+    >
+      <h2 class="t">AWS Partner Network (APN)</h2>
+      <p class="tag d4">도메인 4 요금 및 지원</p>
+
+      <p>AWS와 협력하는 기업 및 조직들의 글로벌 파트너 네트워크입니다. AWS 고객이 클라우드 도입, 구축, 운영 및 기술 솔루션을 활용할 수 있도록 지원합니다.</p>
+
+      <h3 class="s">주요 파트너 유형</h3>
+      <dl class="def">
+        <dt>Consulting Partners</dt>
+        <dd>AWS 클라우드 도입, 마이그레이션, 아키텍처 설계 및 컨설팅 서비스를 제공합니다.</dd>
+
+        <dt>Technology Partners</dt>
+        <dd>AWS와 연동되는 소프트웨어, 기술 제품 및 솔루션을 제공합니다.</dd>
+      </dl>
+
+      <h3 class="s">활용 사례</h3>
+      <ul class="pts">
+        <li>클라우드 마이그레이션 및 구축 컨설팅</li>
+        <li>보안 및 데이터 분석 솔루션 도입</li>
+        <li>AWS 환경의 운영 및 관리 지원</li>
+      </ul>
+
+      <div class="note">
+        <h3>시험 포인트</h3>
+        <ul>
+          <li>AWS와 협력하는 외부 기업 및 기술 솔루션 네트워크 → AWS Partner Network</li>
+          <li>컨설팅 및 구축 서비스를 제공하는 파트너와 기술 솔루션을 제공하는 파트너를 구분합니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section
+      id="aws-professional-services"
+      data-domain="4"
+      data-level="basic"
+    >
+      <h2 class="t">AWS Professional Services</h2>
+      <p class="tag d4">도메인 4 요금 및 지원</p>
+
+      <p>AWS 전문가가 고객의 클라우드 도입, 마이그레이션 및 디지털 전환 프로젝트를 지원하는 전문 컨설팅 서비스입니다.</p>
+
+      <h3 class="s">주요 지원 영역</h3>
+      <ul class="pts">
+        <li>클라우드 마이그레이션 및 현대화</li>
+        <li>AWS 아키텍처 설계 및 개선</li>
+        <li>클라우드 운영 및 관리 체계 구축</li>
+        <li>대규모 클라우드 전환 프로젝트 지원</li>
+      </ul>
+
+      <div class="note">
+        <h3>시험 포인트</h3>
+        <ul>
+          <li>AWS 전문가의 직접적인 전문 컨설팅 및 프로젝트 지원 → AWS Professional Services</li>
+          <li>AWS와 협력하는 외부 기업의 서비스 네트워크 → AWS Partner Network</li>
+        </ul>
+      </div>
+    </section>
+
+    <section
+      id="aws-solutions-architects"
+      data-domain="4"
+      data-level="basic"
+    >
+      <h2 class="t">AWS Solutions Architects</h2>
+      <p class="tag d4">도메인 4 요금 및 지원</p>
+
+      <p>AWS 고객의 요구사항에 맞는 클라우드 아키텍처 설계와 기술적 방향을 제시하는 전문가입니다.</p>
+
+      <h3 class="s">주요 역할</h3>
+      <ul class="pts">
+        <li>고객의 비즈니스 및 기술 요구사항 분석</li>
+        <li>적절한 AWS 서비스 선택과 아키텍처 설계 지원</li>
+        <li>Well-Architected Framework 기반 설계 검토</li>
+        <li>클라우드 환경의 성능, 보안, 안정성 및 비용 최적화에 대한 기술적 조언</li>
+      </ul>
+
+      <div class="note">
+        <h3>시험 포인트</h3>
+        <ul>
+          <li>AWS 아키텍처 설계 및 기술적 가이드 → Solutions Architects</li>
+          <li>대규모 클라우드 프로젝트에 대한 전문 컨설팅 → Professional Services</li>
+        </ul>
+      </div>
+    </section>
+
+    <p class="group">AWS 추가 프로그램</p>
+
+    <section
+      id="aws-activate"
+      data-domain="4"
+      data-level="basic"
+    >
+      <h2 class="t">AWS Activate</h2>
+      <p class="tag d4">도메인 4 요금 및 지원</p>
+
+      <p>스타트업이 AWS를 활용하여 사업을 시작하고 성장할 수 있도록 지원하는 프로그램입니다.</p>
+
+      <h3 class="s">주요 지원</h3>
+      <ul class="pts">
+        <li>AWS 사용 크레딧</li>
+        <li>클라우드 기술 및 교육 자료</li>
+        <li>스타트업의 AWS 활용을 위한 기술 및 사업 지원 리소스</li>
+      </ul>
+
+      <div class="note">
+        <h3>시험 포인트</h3>
+        <ul>
+          <li>스타트업을 위한 AWS 크레딧 및 지원 프로그램 → AWS Activate</li>
+        </ul>
+      </div>
+    </section>
+
+    <section
+      id="aws-iq"
+      data-domain="4"
+      data-level="basic"
+    >
+      <h2 class="t">AWS IQ</h2>
+      <p class="tag d4">도메인 4 요금 및 지원</p>
+
+      <p>AWS 고객이 AWS 관련 프로젝트를 수행할 전문가를 찾고 협업할 수 있도록 지원하는 서비스입니다.</p>
+
+      <h3 class="s">활용 사례</h3>
+      <ul class="pts">
+        <li>AWS 인프라 구축 및 구성</li>
+        <li>클라우드 마이그레이션</li>
+        <li>데이터베이스 및 아키텍처 설계</li>
+        <li>AWS 환경의 기술적 문제 해결</li>
+      </ul>
+
+      <div class="note">
+        <h3>학습 참고</h3>
+        <p>AWS IQ는 핵심 SAA-C03 서비스보다는 보조적인 개념입니다. 실제 이용 가능 여부와 서비스 제공 범위는 별도로 확인해야 합니다.</p>
+      </div>
+    </section>
+
+    <section
+      id="aws-managed-services"
+      data-domain="4"
+      data-level="basic"
+    >
+      <h2 class="t">AWS Managed Services (AMS)</h2>
+      <p class="tag d4">도메인 4 요금 및 지원</p>
+
+      <p>AWS 인프라의 운영 및 관리를 AWS에 위임할 수 있도록 지원하는 서비스입니다.</p>
+
+      <h3 class="s">주요 지원</h3>
+      <ul class="pts">
+        <li>AWS 인프라 운영 및 관리</li>
+        <li>모니터링 및 운영 자동화</li>
+        <li>보안 및 규정 준수 지원</li>
+        <li>장애 대응 및 운영 관리</li>
+      </ul>
+
+      <div class="note">
+        <h3>시험 포인트</h3>
+        <ul>
+          <li>AWS 인프라의 운영 및 관리를 전문적으로 지원 → AWS Managed Services</li>
+          <li>기업이 직접 모든 운영 업무를 수행하기 어려운 경우 고려할 수 있습니다.</li>
+        </ul>
+      </div>
     </section>
 
     <section 
